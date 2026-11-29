@@ -68,6 +68,8 @@ static func _valid_common(data: Dictionary) -> bool:
 	return true
 
 static func _valid_v2(data: Dictionary) -> bool:
+	if not data.get("developer_endgame", false) is bool:
+		return false
 	if not data.get("rooms") is Dictionary or data.rooms.size() != HEADQUARTERS.rooms.size():
 		return false
 	for room: HeadquartersRoom in HEADQUARTERS.rooms:

@@ -464,3 +464,18 @@ adb install -r build/android/kenyalang-rangers-quick-deploy-debug.apk
 2. Tap the free Post card, then its highlighted tile. Try an invalid tile, an occupied tile and Android Back. Check the preview and that failed or cancelled placements spend no Tokens. Tap Patrolman, tap a path tile, choose a direction and tap Deploy.
 3. On a profile with unbuilt Mechanical, open Headquarters and look for **Start here · HQ tips** above the rooms. Tap it, then tap **Open Mechanical** before browsing other tips. Verify that Funds are spent only when the room purchase is confirmed.
 4. Repeat at 130% text and record how the gestures feel on the phone. The candidate has passed host touch and save-update tests. [QA evidence](../docs/qa/ANDROID_QUICK_DEPLOY_AND_HQ_TIPS.md)
+
+## Android Main Menu Exit and Developer endgame
+
+Install the signed candidate over the previous development build with a test profile. The package and debug signer match the previous APK.
+
+```sh
+adb devices -l
+adb install -r build/android/kenyalang-rangers-developer-endgame-debug.apk
+```
+
+1. Tap **Exit Game** in the Main Menu footer and check that the app closes. Start it again and check that the Leader and Funds load.
+2. Open **Settings → Developer** and tap **Unlock endgame profile** once on a test profile. Check that **Endgame profile active** appears immediately.
+3. Open Story and start Final Interception without having cleared the earlier missions on that profile. Check Level 5 rooms, the Level 100 roster, and that earned Chaos trophies are exactly as before. Exit, then reopen to verify the profile remains active.
+
+[Host and Android payload evidence](../docs/qa/EXIT_AND_DEVELOPER_ENDGAME.md)

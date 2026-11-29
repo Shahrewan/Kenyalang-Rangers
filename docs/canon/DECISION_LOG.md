@@ -403,3 +403,7 @@ The owner directed active skill indicators to be compact orbs beside the charact
 
 - Start an upward card drag after 4 logical pixels and retain the 14-pixel dead zone for scrolling. A card tap also permits a tile tap. Both methods use the same placement validation and explicit melee confirmation. [Touch and save evidence](../qa/ANDROID_QUICK_DEPLOY_AND_HQ_TIPS.md)
 - Use **Start here · HQ tips** as the first full-width action before Mechanical is built. The first tip names the Mechanical unlock and shows **Open Mechanical** above lesson navigation.
+
+### Main Menu Exit and Developer endgame · 2026-11-29
+
+- Expose **Exit Game** on the Main Menu and use normal shutdown. **Unlock endgame profile** applies once to the local Campaign profile through the normal save transaction. It grants access to every Story operation, maximum room and deployable levels, full ownership, and Records enhancements. Mission and quiz completions, Funds, and all Chaos trophy and score records continue to use their respective play and settlement rules. [Verification](../qa/EXIT_AND_DEVELOPER_ENDGAME.md)

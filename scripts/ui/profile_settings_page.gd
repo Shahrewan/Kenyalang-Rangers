@@ -112,6 +112,23 @@ func _add_developer_controls(card: Container) -> void:
 	controls.add_child(remove)
 	_funds_feedback = StoryUI.label("", 18, StoryUI.AMBER)
 	card.add_child(_funds_feedback)
+	card.add_child(StoryUI.label("Open all missions and max out rooms, Rangers and Facilities. Chaos trophies are earned through play.", 18, StoryUI.BEIGE))
+	var unlocked := developer_progress.developer_endgame_enabled()
+	var endgame := StoryUI.action("Endgame profile active" if unlocked else "Unlock endgame profile", true)
+	endgame.name = "DeveloperUnlockEndgame"
+	endgame.custom_minimum_size.y = 64
+	endgame.disabled = unlocked
+	card.add_child(endgame)
+	var endgame_feedback := StoryUI.label("", 18, StoryUI.AMBER)
+	card.add_child(endgame_feedback)
+	endgame.pressed.connect(func() -> void:
+		if developer_progress.unlock_developer_endgame():
+			endgame.text = "Endgame profile active"
+			endgame.disabled = true
+			endgame_feedback.text = ""
+		else:
+			endgame_feedback.text = "Could not save the endgame unlock. Check local storage."
+	)
 
 func _adjust_funds(direction: int) -> void:
 	var text := _funds_amount.text.strip_edges()
