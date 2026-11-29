@@ -54,6 +54,7 @@ func _ready() -> void:
 		chapters.add_child(StoryUI.label("Quiz questions await an approved bank.", 20, StoryUI.BEIGE))
 	var available := progress.records_chapters()
 	var enhanced := progress.records_enhancements()
+	var perfect_chapters: Array = progress.snapshot().encyclopaedia.perfect_chapters
 	var existing := RecordsQuiz.new(progress, catalog)
 	for id: String in EducationCatalog.CHAPTERS:
 		var mapping: Array = EducationCatalog.CHAPTERS[id]
@@ -89,7 +90,8 @@ func _ready() -> void:
 			var level := EducationCatalog.CHAPTERS.keys().find(id) + 2
 			card.add_child(StoryUI.label("Requires Records Lv.%d" % level, 17, StoryUI.BEIGE))
 		elif StringName(id) in enhanced:
-			card.add_child(StoryUI.label("Enhancement earned", 17, StoryUI.BEIGE))
+			var status := "Enhancement earned" if id in perfect_chapters else "Enhancement active · Developer"
+			card.add_child(StoryUI.label(status, 17, StoryUI.BEIGE))
 	_notice = StoryUI.label("", 18, StoryUI.AMBER)
 	_notice.hide()
 	add_child(_notice)

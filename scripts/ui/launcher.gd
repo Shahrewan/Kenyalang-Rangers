@@ -115,6 +115,7 @@ func show_menu() -> void:
 	var profile := _profile()
 	page.get_node("%ProfileSummary").text = "Leader %s   ·   %s Funds" % [profile.leader_name, StoryUI.funds(profile.funds)]
 	page.get_node("%OpenCampaign").pressed.connect(show_story)
+	page.get_node("%ExitGame").pressed.connect(get_tree().quit)
 	for button: Button in [page.get_node("%OpenHeadquarters"), page.get_node("%OpenChaos"),
 			page.get_node("%OpenSettings"), page.get_node("%Garden"), page.get_node("%OpenFAQ")]:
 		button.disabled = first_contact_trial

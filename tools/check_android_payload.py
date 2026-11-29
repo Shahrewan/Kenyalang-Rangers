@@ -48,6 +48,7 @@ def main():
     parser.add_argument("--onboarding", action="store_true", help="Check the Chapter 1 coaching and Headquarters tour from the APK")
     parser.add_argument("--audio", action="store_true", help="Resolve and mix exported SFX and check the production audio bindings")
     parser.add_argument("--soundtrack", action="store_true", help="Check exported looping music, volume and offline credits")
+    parser.add_argument("--developer-endgame", action="store_true", help="Check endgame saves and the Main Menu Exit action")
     parser.add_argument("--logs", type=Path, default=ROOT / "build/qa/c24/payload")
     args = parser.parse_args()
     args.logs.mkdir(parents=True, exist_ok=True)
@@ -109,8 +110,13 @@ def main():
             runners += ("c36_audio_integration_test",)
         if args.soundtrack:
             runners += ("c38_soundtrack_test",)
+        if args.developer_endgame:
+            runners += ("developer_endgame_test",)
         for name in runners:
             run(name, name, pack, ["--script", ROOT / f"tests/unit/{name}.gd"])
+        if args.developer_endgame:
+            run("main-menu-exit", "main-menu-exit", pack,
+                ["--script", ROOT / "tests/unit/developer_endgame_test.gd", "--", "--exit"])
         seed_packs = {"fresh": pack}
         if args.previous:
             old = work / "previous.zip"

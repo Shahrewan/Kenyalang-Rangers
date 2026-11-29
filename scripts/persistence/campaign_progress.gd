@@ -31,6 +31,25 @@ func adjust_developer_funds(change: int) -> bool:
 	FundsWallet.apply(next, change)
 	return _commit(next)
 
+func developer_endgame_enabled() -> bool:
+	return _data.get("developer_endgame", false)
+
+func unlock_developer_endgame() -> bool:
+	if not can_play():
+		return false
+	var next := snapshot()
+	next.developer_endgame = true
+	for room: HeadquartersRoom in HEADQUARTERS.rooms:
+		if room_level(room.id) < HeadquartersCatalog.MAX_LEVEL:
+			next.rooms[String(room.id)] = HeadquartersCatalog.MAX_LEVEL
+	for spec: DeploymentSpec in DeployableLevels.catalog(true) + DeployableLevels.catalog(false):
+		var id := String(spec.id)
+		if id not in next.owned:
+			next.owned.append(id)
+		if deployable_level(spec.id) < DeployableLevels.MAX_LEVEL:
+			next.deployable_levels[id] = DeployableLevels.MAX_LEVEL
+	return next == _data or _commit(next)
+
 func set_leader_name(value: String) -> bool:
 	var cleaned := value.strip_edges().substr(0, 24)
 	if cleaned.is_empty():
@@ -59,7 +78,8 @@ func records_chapters() -> PackedStringArray:
 
 func records_enhancements() -> Array[StringName]:
 	var result: Array[StringName] = []
-	for chapter: String in _data.encyclopaedia.perfect_chapters:
+	var chapters: Variant = records_chapters() if developer_endgame_enabled() else _data.encyclopaedia.perfect_chapters
+	for chapter: String in chapters:
 		result.append(StringName(chapter))
 	return result
 
@@ -148,7 +168,7 @@ func record_for(id: StringName) -> Dictionary:
 func access_error(operation: StoryOperation) -> String:
 	if not is_visible(operation):
 		return "Requires Control Lv.%d" % operation.min_control_level
-	if not operation.prerequisite.is_empty() and not record_for(operation.prerequisite).get("cleared", false):
+	if not developer_endgame_enabled() and not operation.prerequisite.is_empty() and not record_for(operation.prerequisite).get("cleared", false):
 		return "Clear %s first" % operation.prerequisite
 	return ""
 
