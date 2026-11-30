@@ -206,13 +206,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 autowrap_mode = 3
 
-[node name="ConfirmSkill" type="Button" parent="Content/PlacementControls"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-custom_minimum_size = Vector2(130, 48)
-text = "Confirm skill"
-
 [node name="CancelSkill" type="Button" parent="Content/PlacementControls"]
 unique_name_in_owner = true
 visible = false

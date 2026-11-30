@@ -95,7 +95,7 @@
     {
       "id": "hint.c1_03.skill",
       "condition": "first_ranger_skill_ready",
-      "text": "Release a quick tap to use a ready skill. Confirm a target if prompted.",
+      "text": "Tap a unit to use its ready skill. If it needs a target, tap a valid tile to use it.",
       "status": "approved_c26_placeholder"
     },
     {

@@ -407,3 +407,8 @@ The owner directed active skill indicators to be compact orbs beside the charact
 ### Main Menu Exit and Developer endgame · 2026-11-29
 
 - Expose **Exit Game** on the Main Menu and use normal shutdown. **Unlock endgame profile** applies once to the local Campaign profile through the normal save transaction. It grants access to every Story operation, maximum room and deployable levels, full ownership, and Records enhancements. Mission and quiz completions, Funds, and all Chaos trophy and score records continue to use their respective play and settlement rules. [Verification](../qa/EXIT_AND_DEVELOPER_ENDGAME.md)
+
+### Specialist melee and direct skill targeting · 2026-11-30
+
+- Woods Tracker, Saboteurist and Strike Team deploy without choosing a facing. Their ground basic attacks reach their footprint and every adjacent tile, including diagonals, with their existing target restrictions, damage and cadence. Patrolman, Guard Veteran and Barricade Ops keep their directional placement and forward coverage.
+- Tapping a deployed unit arms its targeted skill. A clean tap on an eligible tile immediately casts it. The **Cancel** button dismisses targeting without spending the charge or kit. The normal skill validator checks the target at the time of the tap. [Verification](../qa/SPECIALIST_MELEE_AND_TARGETING.md)

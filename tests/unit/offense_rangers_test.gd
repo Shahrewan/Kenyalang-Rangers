@@ -205,13 +205,20 @@ func _sandbox_touch() -> void:
 	var hp := enemy.hp
 	var aim := _at(board, enemy.grid_cell())
 	_tap(_at(board, Vector2i(2, 0)))
-	_check(state.armed == SCOUT.id and scene.get_node("%ConfirmSkill").visible, "Tapping the enhanced Scout offers a real confirmation control")
+	_check(state.armed == SCOUT.id and scene.get_node("%CancelSkill").visible and not scene.has_node("%ConfirmSkill"),
+		"Tapping the enhanced Scout arms Focus with Cancel as the only control")
 	_drag(aim, aim + Vector2(24, 0))
-	_check(enemy.hp == hp and state.pending_target == DeploymentState.NO_CELL, "An unconfirmed target drag leaves the enemy and Focus charge untouched")
+	_check(enemy.hp == hp and state.pending_target == DeploymentState.NO_CELL, "Dragging over a target leaves Focus unused")
+	var aim_edge := board.tile_size() * 0.5
+	_drag(_at(board, enemy.grid_cell(), aim_edge + 1.0), _at(board, enemy.grid_cell(), aim_edge - 1.0))
+	_check(enemy.hp == hp and state.placed[SCOUT.id].skill_charges == 1, "A short swipe across a tile boundary cannot cast Focus")
+	_tap(_at(board, Vector2i(2, 2)))
+	_check(state.armed == SCOUT.id and state.pending_target == DeploymentState.NO_CELL and state.placed[SCOUT.id].skill_charges == 1,
+		"Tapping a covered tile without a valid enemy leaves Focus armed and unspent")
 	_tap(aim)
-	_check(enemy.hp == hp and state.pending_target == enemy.grid_cell(), "A target tap selects the cell without firing")
-	scene.get_node("%ConfirmSkill").pressed.emit()
-	_check(enemy.hp == hp - 24 and enemy.immobilized_until > battle.clock.tick, "Sandbox confirmation commits the Scout's actual damage and status")
+	_check(enemy.hp == hp - 24 and enemy.immobilized_until > battle.clock.tick and state.pending_target == DeploymentState.NO_CELL,
+		"One target tap commits the Scout's damage and immobilization")
+	_check(state.armed.is_empty() and state.placed[SCOUT.id].skill_charges == 0, "Focus disarms and spends exactly one charge")
 	scene.get_node("%Pause").pressed.emit()
 	var tick := battle.clock.tick
 	_frames(battle, 180)

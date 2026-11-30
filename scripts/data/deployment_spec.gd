@@ -38,3 +38,6 @@ func uses_ground() -> bool:
 
 func is_melee() -> bool:
 	return uses_ground()
+
+func requires_facing() -> bool:
+	return is_melee()

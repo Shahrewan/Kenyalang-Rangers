@@ -223,7 +223,6 @@ func _all_deployables() -> void:
 	await _layout()
 	var directional: Array[StringName] = [
 		&"ranger.patrolman", &"ranger.guard_veteran", &"ranger.barricade_ops",
-		&"ranger.woods_tracker", &"ranger.saboteurist", STRIKE,
 	]
 	for spec: DeploymentSpec in roster.entries:
 		field._restart()
@@ -242,8 +241,8 @@ func _all_deployables() -> void:
 			_check(state.tokens == tokens and not state.occupancy.has(tile) and state.cooldown_ticks(spec.id) == 0,
 				"%s pending placement is transactional" % spec.label)
 			await _tap(controller._face_right)
-			if spec.id == STRIKE:
-				_check(field._board.preview_coverage() == [tile + Vector2i(2, 0)], "Strike Team coverage starts beyond its second ground cell")
+			if spec.kind == DeploymentSpec.Kind.GROUND_PAIR:
+				_check(field._board.preview_coverage() == [tile + Vector2i(2, 0)], "Barricade Ops covers the tile beyond its second ground cell")
 				state.tokens = 0
 				await _tap(controller._deploy_button)
 				_check(state.occupancy.is_empty() and state.tokens == 0 and "Need" in controller._hint.text,
@@ -252,10 +251,10 @@ func _all_deployables() -> void:
 				await _drop(field, spec.id, tile)
 				await _tap(controller._face_right)
 				var other := DeployableLevels.definition(PATROL)
-				_check(state.deploy(other, tile + Vector2i.RIGHT, -1).is_empty(), "Fixture uses a legal Patrolman to invalidate Strike Team's second cell")
+				_check(state.deploy(other, tile + Vector2i.RIGHT, -1).is_empty(), "Fixture uses a legal Patrolman to invalidate the second cell")
 				var after_other := state.tokens
 				await _tap(controller._deploy_button)
-				_check(state.occupancy.size() == 1 and state.tokens == after_other and not state.placed.has(STRIKE),
+				_check(state.occupancy.size() == 1 and state.tokens == after_other and not state.placed.has(spec.id),
 					"Confirm revalidates the entire footprint and preserves its existing occupant")
 				state.retreat(PATROL)
 				state.tokens = tokens
@@ -283,7 +282,7 @@ func _legal_anchor(state: DeploymentState, spec: DeploymentSpec) -> Vector2i:
 	for at in cells:
 		if at in state.map.spawns or at == state.map.tunnel:
 			continue
-		if spec.id == STRIKE and at.x + 2 >= state.map.size.x:
+		if spec.kind == DeploymentSpec.Kind.GROUND_PAIR and at.x + 2 >= state.map.size.x:
 			continue
 		if state.placement_error(spec, at).is_empty():
 			return at

@@ -31,10 +31,12 @@ func prompt(dragging: DeploymentSpec, choosing_facing: bool) -> String:
 			if _battle.deployment.posts_deployed == 0:
 				return "Place on two raised tiles side by side. The first Post is free and instant."
 			return "Place on two raised tiles side by side. A repeat Post costs Tokens and takes time to build."
-		if dragging.kind == DeploymentSpec.Kind.GROUND_PAIR:
+		if dragging.requires_facing() and dragging.kind == DeploymentSpec.Kind.GROUND_PAIR:
 			return "Cover two ground tiles side by side, then choose which way to face."
-		if dragging.is_melee():
+		if dragging.requires_facing():
 			return "Place on the path, then choose which way to face."
+		if dragging.is_melee():
+			return "Check the highlighted tiles around this Specialist’s footprint."
 		if dragging.kind == DeploymentSpec.Kind.ELEVATED:
 			return "Use a raised tile. Check that the tinted range covers your target area."
 		if dragging.kind == DeploymentSpec.Kind.FACILITY_PAIR:
@@ -50,13 +52,13 @@ func prompt(dragging: DeploymentSpec, choosing_facing: bool) -> String:
 		return _placement(POST, Vector2i(1, 0), "Place your free first Logistics Post across two raised tiles to earn Tokens.")
 	if _stage.stage_id == &"C1-03":
 		if not _battle.deployment.armed.is_empty():
-			return "Choose an eligible highlighted tile and tap Confirm skill. Cancel keeps the charge."
+			return "Tap an eligible highlighted tile to use the skill. Cancel keeps the charge."
 		for unit: DeploymentState.Placement in _battle.deployment.placed.values():
 			if unit.skill_charges <= 0 or unit.spec.skill == DeploymentSpec.Skill.NONE:
 				continue
 			var skill := BattleSkillStatus.read(unit, _battle.deployment)
 			if skill != null and skill.mode == BattleSkillStatus.Mode.READY:
-				return "%s is ready. Use a quick tap and Confirm the target if asked." % unit.spec.label
+				return "%s is ready. Use a quick tap, then tap a highlighted tile if the skill needs a target." % unit.spec.label
 		if _on_field(SCOUT) or _on_field(PATROL):
 			if _can_guide_to(MEDIC, Vector2i(6, 2)):
 				cells.assign([Vector2i(6, 2)])

@@ -401,15 +401,17 @@ func coverage(spec: DeploymentSpec, anchor: Vector2i, facing: int, placement_id 
 		var tower := _completed_tower(anchor)
 		if tower != null and (tower.mounted_ranger.is_empty() or tower.mounted_ranger == placement_id):
 			reach += tower.facility.mount_range_bonus
-	if spec.is_melee():
+	if spec.requires_facing():
 		var front := anchor
 		if facing > 0 and spec.kind == DeploymentSpec.Kind.GROUND_PAIR:
 			front += Vector2i.RIGHT
 		for distance in range(1, reach + 1):
 			cells.append(front + Vector2i(facing * distance, 0))
 	else:
+		# Radial melee covers the entire footprint and its neighboring tiles.
+		var last: Vector2i = spec.footprint(anchor).back() if spec.is_melee() else anchor
 		for y in range(-reach, reach + 1):
-			for x in range(-reach, reach + 1):
+			for x in range(-reach, last.x - anchor.x + reach + 1):
 				cells.append(anchor + Vector2i(x, y))
 	var bounds := Rect2i(Vector2i.ZERO, map.size)
 	return cells.filter(func(cell: Vector2i) -> bool: return bounds.has_point(cell))
@@ -447,6 +449,14 @@ func confirm_target(resolve: Callable = Callable()) -> bool:
 		last_skill_error = "Choose a tile in range."
 		return false
 	return _activate_skill(unit, armed, pending_target, resolve)
+
+func tap_target(cell: Vector2i, resolve: Callable = Callable()) -> bool:
+	if not select_target(cell):
+		last_skill_error = "Choose a tile in range."
+		return false
+	var activated := confirm_target(resolve)
+	pending_target = NO_CELL
+	return activated
 
 func skill_block_reason(unit: Placement) -> String:
 	if unit == null or unit.spec.skill == DeploymentSpec.Skill.NONE:

@@ -14,7 +14,6 @@ const Portrait := preload("res://scripts/ui/deployment_portrait.gd")
 @onready var _scroll: ScrollContainer = %TrayScroll
 @onready var _tray: HBoxContainer = %DeploymentTray
 @onready var _hint: Label = %PlacementFeedback
-@onready var _confirm: Button = %ConfirmSkill
 @onready var _cancel: Button = %CancelSkill
 @onready var _retreat: Button = %Retreat
 
@@ -60,7 +59,6 @@ var _selected_card: DeploymentSpec
 var _placement_tap_cell := DeploymentState.NO_CELL
 
 func _ready() -> void:
-	_confirm.pressed.connect(_confirm_skill)
 	_cancel.pressed.connect(_cancel_skill)
 	_retreat.pressed.connect(_retreat_ranger)
 	_skill_detail = StoryUI.label("", 18, StoryUI.CREAM)
@@ -133,7 +131,7 @@ func _resize_cards() -> void:
 	for card in _cards:
 		card.custom_minimum_size = minimum
 	var hit := StoryUI.android_touch_minimum(_tray)
-	for button: Button in [_face_left, _face_right, _deploy_button, _dismiss_facing, _retreat, _confirm, _cancel]:
+	for button: Button in [_face_left, _face_right, _deploy_button, _dismiss_facing, _retreat, _cancel]:
 		button.custom_minimum_size = Vector2(maxf(92, hit.x), maxf(60, hit.y))
 
 func _build_facing_picker() -> void:
@@ -360,7 +358,7 @@ func _show_placement_preview(spec: DeploymentSpec, cell: Vector2i) -> void:
 		_hint.text = "Aim at a highlighted tile."
 		return
 	var error := state.placement_error(spec, cell)
-	_hint.text = ("Release to choose facing." if spec.is_melee() else "Release to deploy.") if error.is_empty() else error
+	_hint.text = ("Release to choose facing." if spec.requires_facing() else "Release to deploy.") if error.is_empty() else error
 
 func _tray_clip() -> Rect2:
 	var clip := _scroll.get_global_rect()
@@ -400,14 +398,15 @@ func _release(at: Vector2) -> void:
 			else:
 				_show_retreat(_gesture.unit)
 		DeploymentGesture.Release.TARGET:
-			if state.select_target(cell):
-				_hint.text = "Confirm the selected tile."
-			else:
-				_show_local_error("Choose a tile in range.", at)
-				_hint.text = "Choose a highlighted tile, then confirm."
+			if cell != _board.cell_at(_press_at):
+				return
+			var fired := _simulation.tap_skill_target(cell) if _simulation.deployment == state else state.tap_target(cell)
+			if not fired:
+				_show_local_error(state.last_skill_error, at)
+				_hint.text = state.last_skill_error
 
 func _place_card(spec: DeploymentSpec, cell: Vector2i, at: Vector2) -> bool:
-	if not spec.is_melee():
+	if not spec.requires_facing():
 		return _deploy(spec, cell, 1, at)
 	var error := state.placement_error(spec, cell)
 	if not error.is_empty():
@@ -536,7 +535,7 @@ func _show_retreat(id: StringName) -> void:
 	_hint.text = "Cancel to refund the paid Tokens." if building else "Choose Retreat to remove this Ranger."
 	if unit.arrival_tick > 0:
 		_hint.text = "Incoming · both ground tiles reserved. Retreat powers up the next drop."
-	elif unit.spec.is_melee():
+	elif unit.spec.requires_facing():
 		_hint.text = "Blocking %d · Attacks %s" % [unit.blocking_count, "left" if unit.facing < 0 else "right"]
 
 func _hide_retreat() -> void:
@@ -567,19 +566,7 @@ func _tap_skill(id: StringName) -> void:
 	elif not preview_skills or not state.quick_tap(id):
 		return
 	if not state.armed.is_empty():
-		_hint.text = "Tap a covered tile, then confirm the skill."
-
-func _confirm_skill() -> void:
-	var unit: DeploymentState.Placement = state.placed.get(state.armed)
-	if unit == null:
-		return
-	var cell := state.pending_target if state.pending_target != DeploymentState.NO_CELL else unit.anchor
-	var live := unit.ranger != null or unit.facility != null
-	var fired := _simulation.confirm_skill_target() if live else state.confirm_target()
-	if not fired:
-		_show_local_error(state.last_skill_error, _board.get_global_transform_with_canvas() * _board.cell_center(cell))
-		_hint.text = state.last_skill_error
-	_refresh()
+		_hint.text = "Tap a highlighted tile to use the skill."
 
 func _cancel_skill() -> void:
 	state.cancel_skill()
@@ -630,9 +617,7 @@ func _refresh_controls() -> void:
 	if _retreat.visible and (not state.placed.has(_retreat_unit) or (_retreat.text == "Cancel build" and state.build_ticks_left(_retreat_unit) == 0)):
 		_hide_retreat()
 	var armed := not state.armed.is_empty() and not choosing
-	_confirm.visible = armed
 	_cancel.visible = armed
-	_confirm.disabled = not state.clock.is_running() or state.pending_target == DeploymentState.NO_CELL
 	_cancel.disabled = not state.clock.is_running()
 
 func _refresh_tray() -> void:

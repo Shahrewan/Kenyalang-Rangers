@@ -285,14 +285,12 @@ func _draw_deployments() -> void:
 					draw_line(Vector2(mark.end.x, mark.position.y), Vector2(mark.position.x, mark.end.y), border, 3.0)
 		if first_contact_field != null and not preview_spec.is_ranger() and valid:
 			first_contact_field.draw_facility_preview(preview_spec, preview_cell)
-		if preview_spec.is_melee() and preview_facing != 0:
+		if preview_spec.requires_facing() and preview_facing != 0:
 			_draw_facing_preview(border)
 	var armed: DeploymentState.Placement = deployments.placed.get(deployments.armed)
 	if armed != null:
 		for cell in deployments.coverage(armed.spec, armed.anchor, armed.facing, armed.id):
 			draw_rect(_tile_rect(cell), Color(0.55, 0.82, 0.88, 0.33))
-		if deployments.pending_target != DeploymentState.NO_CELL:
-			draw_rect(_tile_rect(deployments.pending_target), Color("#E8F9FF"), false, 4.0)
 	for id: StringName in deployments.placed:
 		var unit := deployments.placed[id]
 		var remaining := deployments.build_ticks_left(id)
@@ -321,7 +319,7 @@ func _draw_deployments() -> void:
 			if unit.facility != null and remaining == 0:
 				draw_rect(_tile_rect(cell).grow(-13.0), color)
 			draw_rect(_tile_rect(cell), Color("#D3B681"), false, 2.0)
-		if unit.spec.is_melee():
+		if unit.spec.requires_facing():
 			_draw_direction(unit.anchor, unit.facing, Color("#F3EBDD"))
 		if show_combat_hp:
 			var center := cell_center(unit.anchor)
@@ -360,7 +358,7 @@ func _tile_rect(cell: Vector2i) -> Rect2:
 	return Rect2(grid_origin() + Vector2(cell) * tile_size(), Vector2.ONE * tile_size()).grow(-3.0)
 
 func preview_coverage() -> Array[Vector2i]:
-	if preview_spec == null or preview_cell == DeploymentState.NO_CELL or (preview_spec.is_melee() and preview_facing == 0):
+	if preview_spec == null or preview_cell == DeploymentState.NO_CELL or (preview_spec.requires_facing() and preview_facing == 0):
 		return []
 	return deployments.coverage(preview_spec, preview_cell, preview_facing)
 

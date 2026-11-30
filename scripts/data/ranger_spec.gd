@@ -46,5 +46,8 @@ enum FieldKit { NONE, TRACKER, SABOTEUR, STRIKE }
 func is_melee() -> bool:
 	return uses_ground() and not ground_ranged
 
+func requires_facing() -> bool:
+	return is_melee() and ranger_class != RangerClass.SPECIALIST
+
 func has_expanded_field_kit() -> bool:
 	return field_kit != FieldKit.NONE or (active_skill != null and active_skill.effect in [RangerSkill.Effect.HOWL, RangerSkill.Effect.SCAN])

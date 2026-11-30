@@ -479,3 +479,16 @@ adb install -r build/android/kenyalang-rangers-developer-endgame-debug.apk
 3. Open Story and start Final Interception without having cleared the earlier missions on that profile. Check Level 5 rooms, the Level 100 roster, and that earned Chaos trophies are exactly as before. Exit, then reopen to verify the profile remains active.
 
 [Host and Android payload evidence](../docs/qa/EXIT_AND_DEVELOPER_ENDGAME.md)
+
+## Android Specialist melee and direct skill targeting
+
+Keep the signed `kenyalang-rangers-developer-endgame-debug.apk` as the baseline until the candidate passes handset checks. Use an authorized USB-connected test phone. Verify the debug signer before an in-place update. Use an existing test save with the three Specialists and the relevant Records enhancements or activate **Unlock endgame profile** on a disposable profile.
+
+```sh
+adb devices -l
+adb install -r build/android/kenyalang-rangers-specialist-targeting-debug.apk
+```
+
+1. Start an operation with Woods Tracker, Saboteurist, Strike Team and Patrolman. Try both fast card drags and card-then-tile taps. Check that all three Specialists deploy directly and show surrounding attack coverage while dragging. Check both cells of Strike Team and use a Technology enemy for Saboteurist's basic attack test. Deploy Patrolman with the existing facing and **Deploy** controls.
+2. Arm Scout's **Focus**, Medic's **Emergency Treatment** or a stored Medic Cabin kit. Tap an eligible tile and check that the effect fires once immediately. Arm another charge or kit, tap **Cancel**, and check that the stock is unchanged. Repeat with an empty or out-of-range tile and a swipe across a valid tile. Try both 1× and 2×.
+3. Pause or background while aiming, then return and check that an interrupted gesture cannot cast. Repeat at 130% text. Fully exit and relaunch. Check that the existing Leader, Funds, units and Story progress still load. Record the phone model, Android version, APK hash and results. [QA evidence](../docs/qa/SPECIALIST_MELEE_AND_TARGETING.md)

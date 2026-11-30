@@ -390,3 +390,7 @@
 ### Main Menu Exit and Developer endgame · 2026-11-29
 
 - The Main Menu offers **Exit Game**, and the Developer panel can activate a complete endgame roster and all Story access in one tap. Host tests covered shutdown, save failures, cold reload and existing trophies. Physical Android verification remains pending. [QA and captures](../qa/EXIT_AND_DEVELOPER_ENDGAME.md)
+
+### Specialist melee and direct skill targeting · 2026-11-30
+
+- Deploy Woods Tracker, Saboteurist and Strike Team directly. Their basic attack coverage includes the neighboring tiles around the full footprint. A valid target tile tap now spends one skill charge or Medic Cabin kit. Touch and Android build evidence are in the QA report. Keep the previous signed build available until handset checks pass. [QA](../qa/SPECIALIST_MELEE_AND_TARGETING.md) · [Roster and abilities](../reference/ROSTER_ABILITIES.md)

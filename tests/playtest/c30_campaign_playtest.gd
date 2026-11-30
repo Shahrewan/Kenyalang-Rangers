@@ -364,7 +364,7 @@ func _deploy(sim: BattleSimulation, entries: Array[DeploymentSpec]) -> bool:
 		for cell: Vector2i in cells:
 			if not state.footprint_error(spec, cell).is_empty():
 				continue
-			for side in ([-1, 1] if spec.is_melee() else [-1]):
+			for side in ([-1, 1] if spec.requires_facing() else [-1]):
 				var coverage := state.coverage(spec, cell, side)
 				var score := weight + _site_score(spec, coverage, cell, sim)
 				if score >= 0.0 and score > best:
@@ -461,7 +461,7 @@ func _site_score(spec: DeploymentSpec, coverage: Array[Vector2i], cell: Vector2i
 					path_proximity += 1.0
 		return -path_proximity * 0.45 - cell.x * 0.03
 	var score := 0.0
-	var correctly_facing := not spec.is_melee()
+	var correctly_facing := not spec.requires_facing()
 	for route: BattleRoute in sim._stage.routes:
 		for index in range(1, route.cells.size()):
 			if route.cells[index] in coverage:
