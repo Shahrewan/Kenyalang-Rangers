@@ -132,6 +132,9 @@ func tap_unit(id: StringName) -> bool:
 func confirm_skill_target() -> bool:
 	return deployment != null and deployment.confirm_target(_use_skill)
 
+func tap_skill_target(cell: Vector2i) -> bool:
+	return deployment != null and deployment.tap_target(cell, _use_skill)
+
 func _use_skill(unit: DeploymentState.Placement, target: Vector2i) -> String:
 	if unit.facility != null:
 		return facility_combat.use_skill(unit, target, deployment)

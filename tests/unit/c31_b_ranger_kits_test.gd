@@ -22,6 +22,7 @@ func _run() -> void:
 	_tracker()
 	_saboteur()
 	_strike()
+	_specialist_melee()
 	await _ownership()
 	print("C31-B Ranger field kits: %d checks, %d failures" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)
@@ -144,7 +145,8 @@ func _saboteur() -> void:
 	_check(tech.tech_interference_until == 120 and ordinary.tech_interference_until == 0,
 		"Initial pulse disrupts technology without suppressing ordinary enemies")
 	_step(sim, 1)
-	_check(tech.hp == 382 and ordinary.hp == 400, "Basic attack deals 18 HP and ignores even higher-Danger organic foes")
+	_check(tech.hp == 400 and at_edge.hp == 382 and ordinary.hp == 400,
+		"Basic attack deals 18 HP to the leading technological enemy on either side")
 	var outside := _enemy(sim, 4, Vector2i(8, 3), 4, true)
 	_step(sim, 118)
 	_check(outside.tech_interference_until == 0, "Pulse does not grow early")
@@ -152,7 +154,7 @@ func _saboteur() -> void:
 	_check(outside.tech_interference_until == 240 and sim.ranger_combat.movement_scale(outside, sim.clock.tick) == 1.0,
 		"Pulse grows at two seconds and does not freeze movement")
 	var tokens := state.tokens
-	_check(state.retreat(SABOTEUR) and state.tokens == tokens + spec.cost / 2 and tech.hp == 362 and ordinary.hp == 380 and at_edge.hp == 380,
+	_check(state.retreat(SABOTEUR) and state.tokens == tokens + spec.cost / 2 and tech.hp == 380 and ordinary.hp == 380 and at_edge.hp == 362,
 		"Retreat refunds half the paid cost and deals 20 nearby AoE to both enemy kinds")
 	_check(tech.stunned_until == 240 and at_edge.stunned_until == 240 and ordinary.stunned_until == 0 and outside.hp == 400,
 		"Retreat freezes only nearby technological foes for two seconds")
@@ -214,6 +216,26 @@ func _strike() -> void:
 	var calibrated := BattleModifiers.new([&"B05"]).deployable(spec) as RangerSpec
 	_check(calibrated.field_damage == 88 and calibrated.arrival_damage_step == 44,
 		"The existing Ranger damage buff applies to Strike arrival at every rank")
+
+func _specialist_melee() -> void:
+	var anchor := Vector2i(6, 3)
+	for id: StringName in [TRACKER, SABOTEUR, STRIKE]:
+		var sim := _battle()
+		var state := sim.deployment
+		var spec := DeployableLevels.definition(id)
+		var right := anchor.x + spec.footprint(anchor).size()
+		var covered := state.coverage(spec, anchor, 0)
+		_check(spec.is_melee() and not spec.requires_facing() and state.coverage(spec, anchor, -1) == covered
+			and state.coverage(spec, anchor, 1) == covered and Vector2i(5, 2) in covered and Vector2i(right, 4) in covered,
+			"%s covers both sides and diagonals across its footprint with no facing" % spec.label)
+		state.deploy(spec, anchor, -1)
+		if id == STRIKE:
+			_step(sim, 120)
+		var ground := _enemy(sim, 1, Vector2i(right, 3), 1, true)
+		var aerial := _enemy(sim, 2, Vector2i(right, 3), 5, true, true)
+		_step(sim, CombatClock.ticks_for(spec.attack_seconds))
+		_check(ground.hp == 400 - spec.attack_damage and aerial.hp == 400,
+			"%s basic attack hits ground behind its art orientation and excludes aerial targets" % spec.label)
 
 func _ownership() -> void:
 	var content := CampaignContent.new()

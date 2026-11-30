@@ -19,7 +19,7 @@ const MISSIONS := {
 	],
 	&"C1-03": [
 		["Bring Combat Medic", "Equip Combat Medic with a blocker, a damage dealer, and Logistics Post. Put the Medic on a raised tile beside the path. Compare its highlighted square with the position of the ally you want to heal."],
-		["Use skills deliberately", "Check the small skill orb near the unit. A ready mark means a charge can be used. Quick tap an immediate skill. For a targeted skill such as Emergency Treatment, quick tap the Medic, tap an eligible hurt ally’s tile, and choose Confirm skill."],
+		["Use skills deliberately", "A ready mark on the skill orb means a charge is available. Tap a unit to use an immediate skill. For Emergency Treatment, tap the Medic to aim, then tap an injured or affected Ranger’s tile to use it. Tap Cancel to stop aiming."],
 		["Read charge and cooldown", "Some skills recharge; others have limited uses. A locked orb may mean a Records requirement or an effect blocking skills. Scout’s Focus requires its Records enhancement. A card cooldown controls placement, separately from the unit’s skill."],
 		["Retreat and place again", "Hold a Ranger until Retreat appears, then tap Retreat. You release its tile and can use the same card again once its cooldown ends and you can pay. A second copy may also be placed on free tiles once the type cooldown ends."],
 		["Watch the entrance", "Contraband Runners close gaps quickly. Put blockers in front of your ranged coverage. A messenger can appear in the story without being a combat enemy."],

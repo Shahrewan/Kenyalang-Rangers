@@ -168,17 +168,20 @@ func _touch_scene() -> void:
 	_touch(elevated, false)
 	var fired: Array = []
 	state.skill_fired.connect(func(id: StringName, cell: Vector2i) -> void: fired.append([id, cell]))
-	var confirm: Button = scene.get_node("%ConfirmSkill")
-	_check(state.armed == &"scout" and confirm.visible and confirm.disabled, "Native short tap arms Scout with confirmation disabled")
+	var cancel: Button = scene.get_node("%CancelSkill")
+	_check(state.armed == &"scout" and cancel.visible, "Native short tap arms Scout and offers Cancel")
 	_drag(elevated, ground)
-	_check(confirm.disabled and state.pending_target == DeploymentState.NO_CELL and fired.is_empty(), "An unconfirmed touch drag does not select or activate")
+	_check(state.pending_target == DeploymentState.NO_CELL and fired.is_empty(), "A touch drag does not select or activate")
+	cancel.pressed.emit()
+	_check(state.armed.is_empty() and fired.is_empty(), "Cancel stops aiming without firing")
+	_touch(elevated, true)
+	_touch(elevated, false)
 	var target := board.get_global_transform_with_canvas() * board.cell_center(Vector2i(8, 3))
 	_touch(target, true)
+	_check(fired.is_empty(), "Touch down does not fire before the target tap is complete")
 	_touch(target, false)
 	await process_frame
-	_check(not confirm.disabled, "Tap on a covered tile enables explicit confirmation")
-	confirm.pressed.emit()
-	_check(state.armed.is_empty() and state.pending_target == DeploymentState.NO_CELL and fired == [[&"scout", Vector2i(8, 3)]], "Confirmed target fires once and clears the armed skill")
+	_check(state.armed.is_empty() and state.pending_target == DeploymentState.NO_CELL and fired == [[&"scout", Vector2i(8, 3)]], "The tile tap fires once and clears the armed skill")
 	scene.queue_free()
 
 func _drag(from: Vector2, to: Vector2) -> void:

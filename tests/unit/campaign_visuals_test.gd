@@ -118,7 +118,7 @@ func _ranger(spec: DeploymentSpec) -> void:
 	_check(actor != null and actor.rig.scene_file_path == _catalog.actor(spec.id).rig and actor.clip == &"Deploy"
 		and _catalog.badge(spec.id) != null, spec.label + " uses its unique rig, badge and Deploy animation")
 	if actor != null:
-		_check(actor.unit.facing == -1 and actor.rig.facing_locked == spec.is_melee(),
+		_check(actor.unit.facing == -1 and actor.rig.facing_locked == spec.requires_facing(),
 			spec.label + " art follows selected facing and the existing melee lock")
 		var phase := actor.phase
 		board.battle.clock.dialogue_open = true

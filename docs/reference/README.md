@@ -12,3 +12,5 @@ The existing GDD submission includes an academic cover with personal details and
 For Codex, create precise, approved text specifications in `docs/canon/` and keep the source inventory in `docs/production/SOURCE_INVENTORY.md` up to date.
 
 The soundtrack and sound-effect attribution records are in [Music and audio credits](MUSIC_CREDITS.md). The educational source list remains in `data/education/references.json`.
+
+See the [Ranger and Facility field reference](ROSTER_ABILITIES.md) for the current deployable stats, abilities and controls.

@@ -304,12 +304,11 @@ func _observe_support(field: CampaignBattle, seen: Dictionary) -> void:
 	if medic.skill_charges == 0 or patrol.hp == patrol.spec.max_hp:
 		return
 	field._refresh()
-	var cue := field._tip.text.contains("quick tap") and field._tip.text.contains("Confirm")
+	var cue := field._tip.text.contains("quick tap") and field._tip.text.contains("tile")
 	_tap(field, medic.anchor)
 	var armed := state.armed == medic.id
-	_tap(field, patrol.anchor)
 	var was_unspent := medic.skill_charges > 0
-	field.get_node("%ConfirmSkill").pressed.emit()
+	_tap(field, patrol.anchor)
 	seen.skill = cue and armed and was_unspent and medic.skill_charges == 0 and art.rangers[MEDIC].clip == &"Skill"
 
 func _terminal_support(app: Control) -> void:

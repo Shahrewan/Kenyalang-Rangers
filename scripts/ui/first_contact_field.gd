@@ -247,7 +247,7 @@ func _deployed(unit: DeploymentState.Placement) -> void:
 		var actor := _make_actor(scene)
 		actor.unit = unit
 		actor.rig.set_facing(unit.facing)
-		actor.rig.facing_locked = unit.spec.is_melee()
+		actor.rig.facing_locked = unit.spec.requires_facing()
 		_attach_companion(actor, registration.get("companion_attachment", {}))
 		rangers[unit.id] = actor
 		_play(actor, &"Deploy")
@@ -325,7 +325,7 @@ func _ranger_attack(unit: DeploymentState.Placement, target_id: int, clip: Strin
 		var muzzle: Vector2 = actor.rig.get_global_transform().affine_inverse() * (bone.global_transform * effect.socket_offset)
 		effect.origin = Vector2(unit.anchor) + Vector2(0.5, 0.5 + _foot_offset(actor)) + muzzle / 80.0
 	elif (full_pack or unit.ranger.has_expanded_field_kit()) and unit.spec.id != &"ranger.patrolman":
-		if not unit.spec.is_melee():
+		if not unit.spec.requires_facing():
 			actor.rig.set_facing(-1 if position.x < unit.anchor.x else 1)
 		_socket_effect(actor, "enemy_hit", Vector2(unit.anchor), "attack_fx", 18)
 		if unit.spec.id in [&"ranger.k9_ranger", &"ranger.kenyalang_seer"]:

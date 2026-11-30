@@ -163,7 +163,7 @@ func _ranger_damage(spec: DeploymentSpec) -> bool:
 func _reachable_enemy(spec: DeploymentSpec, within: Array[Vector2i] = []) -> bool:
 	for anchor: Vector2i in _spots[spec]:
 		var covered := _state.coverage(spec, anchor, -1)
-		if spec.is_melee():
+		if spec.requires_facing():
 			covered.append_array(_state.coverage(spec, anchor, 1))
 		for item in _encounters:
 			if spec is RangerSpec and spec.technological_only and not item.enemy.technological:
