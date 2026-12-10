@@ -210,7 +210,7 @@ func _deploy_beacon(plan: OperationPlan) -> bool:
 		if state.deploy(spec, cell, 1).is_empty():
 			var unit := state.placed[FIREBREAK]
 			return spec.level == 20 and unit.hp == 231 and spec.heat_slow_percent == 42 and unit.paid_cost == 30 \
-				and state.build_ticks_left(FIREBREAK) == 360 and state.cooldown_ticks(FIREBREAK) == 2400
+				and state.build_ticks_left(FIREBREAK) == 360 and state.cooldown_ticks(FIREBREAK) == 3000
 	return false
 
 func _legacy_story() -> void:

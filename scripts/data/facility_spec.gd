@@ -33,6 +33,7 @@ enum Role {
 @export_group("Strategist effects")
 @export var detection_radius: int
 @export var mount_range_bonus: int
+@export var mount_attack_rate_scale := 1.0
 @export var heat_slow_percent: int
 @export var discount_tokens: int
 

@@ -174,7 +174,8 @@ func _settlement(content: CampaignContent) -> void:
 	_check(profile.record_for(&"C1-01").perfect and profile.snapshot().funds == 10657, "Unreadable primary recovers the last readable profile")
 
 func _medic(content: CampaignContent) -> void:
-	var stage := content.operation(&"C1-01").stage
+	var stage := content.operation(&"C1-01").stage.duplicate() as BattleStage
+	stage.opening_delay_seconds = 120.0
 	var sim := BattleSimulation.new(stage)
 	var medic := _unit(content, &"ranger.combat_medic") as RangerSpec
 	var patrol := _unit(content, &"ranger.patrolman")
@@ -197,7 +198,9 @@ func _medic(content: CampaignContent) -> void:
 	_check(sim.deployment.deploy(patrol, second_tile, -1).is_empty(), "A second Patrolman joins the Medic's range")
 	var second := sim.deployment.placed[sim.deployment.interaction_id(second_tile)]
 	second.hp -= 60
-	sim.clock.advance_frame()
+	ally.hp = patrol.max_hp
+	for frame in CombatClock.ticks_for(medic.attack_seconds):
+		sim.clock.advance_frame()
 	_check(ally.hp == patrol.max_hp and second.hp == patrol.max_hp - 60 + medic.heal_hp, "Medic heals the injured copy through its placement ID")
 
 func _enemy(operation: StoryOperation, id: StringName) -> BattleEnemyDefinition:

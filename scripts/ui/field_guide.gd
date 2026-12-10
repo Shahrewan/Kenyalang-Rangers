@@ -13,7 +13,7 @@ const HEADQUARTERS_TUTORIAL := "Headquarters tips"
 const DEPLOY_TOPIC := "How do I deploy and retreat?"
 const ESCAPE_TOPIC := "What happens when enemies escape?"
 const TOPICS := {
-	DEPLOY_TOPIC: "Tap a card, then tap a highlighted tile to place it. You can also drag a card onto the field. Swipe across the tray to see more cards. For a Ranger that needs a direction, choose Face left or Face right, then Deploy. Specialist melee reaches tiles around the unit. Use the same card again after cooldown. Tap a deployed unit to use an immediate skill or start aiming. Tap a valid tile to use an aimed skill, or Cancel to stop aiming. Hold a Ranger to reveal Retreat, then tap it.",
+	DEPLOY_TOPIC: "Tap a card, then tap a highlighted tile to place it. You can also drag a card onto the field. Swipe across the tray to see more cards. Melee Rangers turn automatically and hit eligible enemies together on the closest target tile. Use the same card again after cooldown. Tap a deployed unit to use an immediate skill or start aiming. Tap a valid tile to use an aimed skill, or Cancel to stop aiming. Hold a Ranger to reveal Retreat, then tap it.",
 	ESCAPE_TOPIC: "Combat enemies that reach the tree-veiled tunnel reduce Operational Integrity. At zero Integrity the operation ends in defeat. Pause to inspect the waves and active enemies.",
 	"Where do I earn and spend Funds?": "Claim stored Funds in Finance. Operations and side activities can pay Funds. Use them for Headquarters rooms and deployable upgrades. Logistic Tokens pay for deployment during a battle.",
 	"How does the garden grow offline?": "Build Ecology to open two plots. Water halfway through the in-game growth time. Collect the mature tree to free the plot. The tree stays in the garden.",

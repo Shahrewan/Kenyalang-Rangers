@@ -27,7 +27,7 @@
     "position_speed_attack_escape_source": "c12_catalogue_provisional",
     "heat": null
   },
-  "warnings_and_teaching": "Lock melee facing, heal from elevation and read the effective HP of ordinary ranged threats.",
+  "warnings_and_teaching": "Use radial melee coverage, heal from elevation and read the effective HP of ordinary ranged threats.",
   "waves": [
     {
       "wave": 1,
@@ -97,7 +97,7 @@
     {
       "id": "hint.c1_04.facing",
       "condition": "first_ground_ranger_selected",
-      "text": "Drop a melee Ranger on a legal tile, choose Face left or Face right, then tap Deploy. That direction stays locked.",
+      "text": "Drop a melee Ranger on a legal tile. They automatically attack the nearest enemy tile in range.",
       "status": "approved_c26_placeholder"
     },
     {
@@ -128,7 +128,7 @@
         {
           "speaker_id": "speaker.leader",
           "pose_key": "steady",
-          "text": "Set your blockers' facing before you release them. If you brought the Medic, put them where they can reach the frontline."
+          "text": "Place blockers where their melee range covers the approach. If you brought the Medic, put them where they can reach the frontline."
         }
       ]
     },
@@ -182,7 +182,7 @@
         {
           "speaker_id": "speaker.leader",
           "pose_key": "reassuring",
-          "text": "Let's check which Rangers were exposed and whether the frontline was facing the right approach."
+          "text": "Let's check which Rangers were exposed and whether the frontline covered the right approach."
         }
       ]
     }

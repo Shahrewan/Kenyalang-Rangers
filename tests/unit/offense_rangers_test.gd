@@ -121,30 +121,30 @@ func _guard_charges() -> void:
 	_check(not state.deploy(GUARD, Vector2i(2, 0), 1).is_empty() and state.tokens == 100, "Guard requires ground and preserves Tokens on an invalid drop")
 	state.deploy(GUARD, anchor, -1)
 	var guard := state.placed[GUARD.id]
-	_check(guard.skill_charges == 4 and guard.facing == -1 and state.coverage(GUARD, anchor, guard.facing) == [Vector2i(2, 1), Vector2i(1, 1)], "Guard deploys with four charges and two fixed front tiles")
-	_check(not battle.tap_ranger(GUARD.id) and guard.skill_charges == 4, "Guard does not spend a charge against an empty front")
+	_check(guard.skill_charges == 4 and state.can_attack(guard, Vector2i(1, 1), false) and state.can_attack(guard, Vector2i(4, 2), false), "Guard has four charges and radial range two")
+	_check(not battle.tap_ranger(GUARD.id) and guard.skill_charges == 4, "Guard does not spend a charge with no target in range")
 	var blocked := _enemy(battle, 100, 2.49)
 	var passing := _enemy(battle, 101, 2.487)
 	var near := _enemy(battle, 102, 1.0)
 	var rear := _enemy(battle, 103, 4.2)
 	var air := _enemy(battle, 104, 2.49, false, true)
+	for enemy in [blocked, passing, near, rear, air]:
+		enemy.definition.tiles_per_second = 0
 	_frames(battle, 1)
-	_check(blocked.blocked_by == GUARD.id and passing.blocked_by.is_empty() and air.blocked_by.is_empty(), "Guard blocks one ground enemy while the next ground enemy and Aerial can pass")
-	_check(blocked.hp == 468 and near.hp == 468 and rear.hp == 500 and air.hp == 500 and guard.next_attack_tick == 121, "Guard basic deals 32 to both front tiles and excludes rear and Aerial")
+	_check(blocked.blocked_by == GUARD.id and passing.blocked_by.is_empty() and air.blocked_by.is_empty(), "Guard blocks one ground enemy and excludes air")
+	_check(blocked.hp == 468 and passing.hp == 468 and near.hp == 500 and rear.hp == 500 and air.hp == 500
+		and guard.next_attack_tick == 121, "Guard basic hits both targets on the nearest tile")
 	_frames(battle, 99)
 	for charge in range(4):
 		_check(battle.tap_ranger(GUARD.id) and guard.skill_charges == 3 - charge, "Guard can use charge %d out of four" % (charge + 1))
-	_check(not battle.tap_ranger(GUARD.id) and blocked.hp == 284 and near.hp == 284 and rear.hp == 500 and air.hp == 500, "Each Guard charge deals 46 frontal HP and a fifth tap deals none")
-	_check(guard.next_attack_tick == 220 and guard.skill_recharge_tick == 880 and near.stunned_until == 160, "Guard charge resets the basic swing and starts one sequential recharge deadline")
-	var held := near.distance
-	_frames(battle, 59)
-	_check(near.distance == held and guard.hp == 230, "Stun prevents both movement and a blocked enemy's due attack")
-	_frames(battle, 1)
-	_check(near.distance > held and guard.hp == 224, "Stun expires and both movement and combat resume")
-	_frames(battle, 59)
+	_check(not battle.tap_ranger(GUARD.id) and blocked.hp == 284 and passing.hp == 284
+		and near.hp == 500 and rear.hp == 500 and air.hp == 500, "Guard charges affect only the selected tile")
+	_check(guard.next_attack_tick == 220 and guard.skill_recharge_tick == 880 and blocked.stunned_until == 130,
+		"Guard resets the swing, stuns for 30 ticks and starts sequential recharge")
+	_frames(battle, 119)
 	_check(blocked.hp == 284, "Guard skips the previously scheduled basic swing")
 	_frames(battle, 1)
-	_check(blocked.hp == 252, "Guard basic swing resumes at the reset deadline")
+	_check(blocked.hp == 252 and passing.hp == 252, "Guard basic resumes at the reset deadline")
 	battle.clock.paused = true
 	_frames(battle, 780)
 	_check(battle.clock.tick == 220 and guard.skill_charges == 0, "Paused time cannot replenish Guard charges")
@@ -197,9 +197,7 @@ func _sandbox_touch() -> void:
 	_drag(tray.get_child(0).get_global_rect().get_center(), _at(board, Vector2i(2, 0)))
 	_drag(tray.get_child(1).get_global_rect().get_center(), _at(board, Vector2i(2, 2)))
 	_drag(tray.get_child(2).get_global_rect().get_center(), _at(board, Vector2i(3, 1), -16.0))
-	scene.find_child("FaceLeft", true, false).pressed.emit()
-	scene.find_child("ConfirmDeploy", true, false).pressed.emit()
-	_check(state.placed.size() == 3 and state.tokens == 54 and state.placed[GUARD.id].facing == -1, "Synthetic touch deploys the Offense roster with the chosen Guard facing")
+	_check(state.placed.size() == 3 and state.tokens == 54, "Synthetic touch deploys the Offense roster directly")
 	_frames(battle, 824)
 	var enemy := battle.active[1]
 	var hp := enemy.hp

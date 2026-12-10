@@ -2,7 +2,7 @@ class_name RangerSpec
 extends DeploymentSpec
 
 enum RangerClass { OFFENSE, DEFENSE, SUPPORT, SPECIALIST }
-enum AttackPattern { SINGLE, SPLASH, FRONTAL, BOUNCE }
+enum AttackPattern { SINGLE = 0, SPLASH = 1, BOUNCE = 3 }
 enum FieldKit { NONE, TRACKER, SABOTEUR, STRIKE }
 
 @export var ranger_class: RangerClass
@@ -23,6 +23,8 @@ enum FieldKit { NONE, TRACKER, SABOTEUR, STRIKE }
 @export var field_kit: FieldKit
 @export var arrival_seconds: float
 @export var pulse_seconds: float
+@export var max_interference_radius: int
+@export var net_refund_minimum: int
 @export var field_radius: int
 @export var field_status_seconds: float
 @export var field_damage: int
@@ -42,12 +44,10 @@ enum FieldKit { NONE, TRACKER, SABOTEUR, STRIKE }
 @export var repair_hp: int
 @export var repair_seconds: float
 @export var repair_range: int
+@export var facility_output_bonus_percent: int
 
 func is_melee() -> bool:
 	return uses_ground() and not ground_ranged
-
-func requires_facing() -> bool:
-	return is_melee() and ranger_class != RangerClass.SPECIALIST
 
 func has_expanded_field_kit() -> bool:
 	return field_kit != FieldKit.NONE or (active_skill != null and active_skill.effect in [RangerSkill.Effect.HOWL, RangerSkill.Effect.SCAN])

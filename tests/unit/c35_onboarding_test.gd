@@ -74,8 +74,8 @@ func _first_contact() -> void:
 		"Lesson begins at the first action")
 	await _capture("first-contact-lesson")
 	await _tap(lesson._next)
-	_check(lesson._body.text.contains("Face left") and lesson._body.text.contains("Deploy"),
-		"Lesson explains explicit facing before battle")
+	_check(lesson._body.text.contains("ground tile") and lesson._body.text.contains("Patrolman"),
+		"Lesson explains direct ground placement before battle")
 	await _tap(lesson._prev)
 	_check(lesson._index == 0, "Previous repeats the first action")
 	await _tap_named(_app._screen, "StartOperation")
@@ -104,9 +104,9 @@ func _first_contact() -> void:
 	_check(sim.deployment.deploy(entries[SCOUT], Vector2i(5, 2), -1).is_empty(), "Place the Scout at its legal mark")
 	_advance(field, 1800)
 	field._refresh()
-	_check(field._tip.text.contains("Face left") and field._board.tutorial_cells == [Vector2i(6, 3)],
-		"Patrolman instruction includes the exact direction and ground tile")
-	_check(sim.deployment.deploy(entries[PATROL], Vector2i(6, 3), -1).is_empty(), "Place the Patrolman with the taught facing")
+	_check(field._tip.text.contains("marked path tile") and field._board.tutorial_cells == [Vector2i(6, 3)],
+		"Patrolman instruction highlights the ground tile")
+	_check(sim.deployment.deploy(entries[PATROL], Vector2i(6, 3), -1).is_empty(), "Place Patrolman on the taught tile")
 	field._refresh()
 	await _capture("defending-the-bend")
 	field.operation_plan.show_hints = false

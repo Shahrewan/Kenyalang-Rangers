@@ -31,6 +31,7 @@ func _run() -> void:
 	_attacks_in_combat()
 	_medic_stock()
 	_mechanic_repair()
+	_mechanic_output()
 	_relay_cooldowns()
 	_sonic_turret()
 	_electric_turret()
@@ -174,6 +175,22 @@ func _mechanic_repair() -> void:
 	_frames(battle, 180)
 	_check(state.placed[barricade.id].hp == 510 and state.placed[GUARD.id].hp == 130, "Mechanic repairs Barricade Ops and leaves ordinary Rangers to healing")
 
+func _mechanic_output() -> void:
+	var battle := _encounter()
+	var state := battle.deployment
+	state.deploy(MECHANIC, Vector2i(1, 2), 1)
+	state.placed[MECHANIC.id].next_attack_tick = 1000
+	state.deploy(SONIC, Vector2i(1, 0), 1)
+	var enemy := _enemy(battle, 100, 1.0)
+	_frames(battle, 420)
+	_check(enemy.hp == 486 and is_equal_approx(enemy.sonic_speed_scale, 0.5975)
+		and enemy.sonic_slow_until == 420 + CombatClock.ticks_for(1.5 * 1.15),
+		"Nearby Mechanic improves real turret damage and Sonic slow magnitude and duration")
+	state.retreat(MECHANIC.id)
+	_frames(battle, 168)
+	_check(enemy.hp == 474 and is_equal_approx(enemy.sonic_speed_scale, 0.65),
+		"Next turret attack returns to normal after Mechanic retreats")
+
 func _relay_cooldowns() -> void:
 	var battle := _encounter()
 	var state := battle.deployment
@@ -203,7 +220,7 @@ func _relay_cooldowns() -> void:
 	state.retreat(GUARD.id)
 	state.deploy(CABIN, Vector2i(5, 0), 1)
 	_frames(battle, 60)
-	_check(state.cooldown_ticks(GUARD.id) == CombatClock.ticks_for(GUARD.redeploy_seconds) - 240 and state.cooldown_ticks(CABIN.id) == 2400, "Dispatch reduces existing Ranger and Facility deployment cooldowns")
+	_check(state.cooldown_ticks(GUARD.id) == CombatClock.ticks_for(GUARD.redeploy_seconds) - 240 and state.cooldown_ticks(CABIN.id) == 3000, "Dispatch reduces existing Ranger and Facility deployment cooldowns")
 	_check(state.build_ticks_left(CABIN.id) == 300 and scout.skill_recharge_tick == 1440, "Dispatch leaves construction and active-skill timers alone")
 
 func _sonic_turret() -> void:
@@ -281,16 +298,18 @@ func _tower_slots_and_detection() -> void:
 	_check(not hidden.is_targetable(battle.clock.tick) and hidden.hp == 500, "An unfinished Tower provides no detection")
 	_frames(battle, 1)
 	_check(hidden.is_targetable(battle.clock.tick) and hidden.hp == 500, "A completed Tower reveals without dealing damage")
-	_check(not state.deploy(SCOUT, above, 1).is_empty() and state.deploy(SCOUT, anchor, 1).is_empty(), "The base mounts an eligible Ranger and the clearance cell stays reserved")
+	_check(not state.deploy(SCOUT, above, 1).is_empty() and not state.deploy(MECHANIC, anchor, 1).is_empty()
+		and state.deploy(SCOUT, anchor, 1).is_empty(), "Only Scout mounts the base and clearance stays reserved")
 	var rider := state.placed[SCOUT.id]
 	_check(tower.mounted_ranger == SCOUT.id and rider.mount_tower == TOWER.id and state.interaction_id(anchor) == SCOUT.id, "The mount shares the elevated base and receives Ranger taps")
 	_check(not state.deploy(MECHANIC, anchor, 1).is_empty() and state.occupancy.size() == 2 and state.tokens == 223, "The mount cannot accept a second Ranger")
 	_frames(battle, 1)
-	_check(hidden.hp == 476 and hidden.grid_cell().x == 2, "The mounted Ranger hits from its extended square range")
+	_check(hidden.hp == 476 and hidden.grid_cell().x == 2 and rider.next_attack_tick == battle.clock.tick + 134, "Mounted Scout hits at extended range at 90% attack rate")
 	state.receive_hit(TOWER.id, 420, EnemyAttackProfile.Kind.SIEGE)
-	_check(not state.occupancy.has(above) and state.occupancy[anchor] == SCOUT.id and rider.mount_tower.is_empty() and rider.hp == 100, "Siege destruction frees clearance and dismounts the Ranger onto the legal elevated base")
+	_check(not state.occupancy.has(above) and not state.occupancy.has(anchor) and not state.placed.has(SCOUT.id)
+		and rider.hp == 0 and state.cooldown_ticks(SCOUT.id) == CombatClock.ticks_for(SCOUT.redeploy_seconds), "Tower destruction defeats Scout and frees both cells")
 	_frames(battle, 1)
-	_check(not hidden.is_targetable(battle.clock.tick) and not state.can_attack(rider, hidden.grid_cell(), false), "Tower destruction removes detection and the range extension")
+	_check(not hidden.is_targetable(battle.clock.tick) , "Tower destruction removes detection")
 
 func _firebreak_heat() -> void:
 	var battle := _encounter(20.0)

@@ -88,7 +88,7 @@ func _prepare_campaign() -> void:
 	%DialogueText.text = (
 		"Operations Manager: Our patrol spotted movement at the old chokepoint.\n\n"
 		+ "Deploy the free Starter Post across two raised tiles. D01 yields 9 Tokens per 10 combat seconds.\n"
-		+ "Place Scout Sniper on a raised tile near the bend. Place Patrolman on the path facing the entry.\n"
+		+ "Place Scout Sniper on a raised tile near the bend. Place Patrolman on the path to intercept enemies.\n"
 		+ "Rangers attack automatically. Keep Integrity above zero through both waves."
 	)
 
@@ -301,16 +301,6 @@ func _refresh() -> void:
 	if %HeatRow.visible:
 		%HeatGauge.value = battle.heat
 		%HeatLabel.text = "Heat %d/%d" % [floori(battle.heat), roundi(stage.heat_capacity)]
-	var warned := battle.recon_entries()
-	if not warned.is_empty() and not %ReconNotice.visible:
-		sound_requested.emit("recon")
-	%ReconNotice.visible = not warned.is_empty()
-	if %ReconNotice.visible:
-		var names := PackedStringArray()
-		for entry in warned:
-			var index := stage.map.spawns.find(entry)
-			names.append("Entry" if stage.map.spawns.size() == 1 else "Entry %s" % char(65 + index))
-		%ReconNotice.text = "Wave %d in %d s · %s" % [battle.wave_number, battle.recon_seconds_left(), ", ".join(names)]
 	if campaign:
 		_update_campaign_tip()
 	if battle.outcome != BattleSimulation.Outcome.RUNNING:
@@ -363,7 +353,7 @@ func _update_campaign_tip() -> void:
 	elif battle.deployment.posts_deployed == 0:
 		_tip.text = "Drag the free Starter Post onto two raised tiles."
 	elif battle.deployment.placed.size() < 3:
-		_tip.text = "Cover the bend with Scout. Block the lower path with a left-facing Patrolman."
+		_tip.text = "Cover the bend with Scout. Block the lower path with Patrolman."
 	else:
 		_tip.text = "Hold a Ranger to retreat. Pause to review the field."
 

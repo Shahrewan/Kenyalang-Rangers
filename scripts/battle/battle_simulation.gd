@@ -33,6 +33,7 @@ var deployment: DeploymentState:
 var clock := CombatClock.new()
 var effects: BattleModifiers
 var integrity := 100
+var integrity_shields: int
 var heat := 0.0
 var defeated := 0
 var configured_defeated := 0
@@ -65,6 +66,7 @@ var _announced_wave := 0
 func _init(stage: BattleStage) -> void:
 	_stage = stage
 	effects = BattleModifiers.new(stage.modifier_ids)
+	integrity_shields = int(effects.amount(&"integrity_shields"))
 	expected_enemy_count = stage.enemy_count()
 	ranger_combat = RangerCombat.new(clock, active)
 	ranger_combat.hit.connect(damage_enemy)
@@ -112,6 +114,9 @@ func record_cinematic_withdrawal() -> void:
 
 func lose_integrity(amount: int) -> void:
 	if amount <= 0 or not clock.is_running():
+		return
+	if integrity_shields > 0:
+		integrity_shields -= 1
 		return
 	integrity = maxi(0, integrity - amount)
 	if integrity == 0:
@@ -174,22 +179,7 @@ func _has_weakness(enemy: BattleEnemy) -> bool:
 		return true
 	if deployment == null:
 		return false
-	var disruption := facility_combat.disruption_at(deployment, enemy.grid_cell(), clock.tick)
-	return disruption != null and disruption.outgoing_reduction_percent > 0
-
-func recon_entries() -> Array[Vector2i]:
-	var entries: Array[Vector2i] = []
-	var lead := CombatClock.ticks_for(effects.amount(&"recon_seconds"))
-	if lead <= 0 or clock.stopped or _groups.is_empty() or _group_index != 0 or _spawned_in_group != 0 or _next_spawn_tick - clock.tick > lead:
-		return entries
-	for group in _groups:
-		var cell: Vector2i = _stage.routes[group.route_index].cells.front()
-		if cell not in entries:
-			entries.append(cell)
-	return entries
-
-func recon_seconds_left() -> int:
-	return ceili(float(_next_spawn_tick - clock.tick) / CombatClock.TICKS_PER_SECOND)
+	return facility_combat.has_disruption(deployment, enemy.grid_cell(), clock.tick)
 
 func _announce_first_spawn(tick: int) -> void:
 	if wave_number > _announced_wave and tick >= _next_spawn_tick:
@@ -216,10 +206,13 @@ func _step(tick: int, seconds: float) -> void:
 			var fatal := enemy.definition.escape_causes_defeat or _is_capture_target(enemy)
 			if enemy.boss != null:
 				escaped_boss_id = enemy.definition.enemy_id
+			var prior_integrity := integrity
 			if fatal:
 				fatal_escape_id = enemy.definition.enemy_id
-			var prior_integrity := integrity
-			lose_integrity(integrity if fatal else enemy.definition.escape_penalty)
+				integrity = 0
+				_finish(Outcome.LOST)
+			else:
+				lose_integrity(enemy.definition.escape_penalty)
 			enemy_resolved.emit(id, true)
 			enemy_outcome_presented.emit(enemy, true, integrity < prior_integrity)
 			if not clock.is_running():
@@ -336,6 +329,9 @@ func _spawn(tick: int) -> void:
 func _register_enemy(definition: BattleEnemyDefinition, route: BattleRoute, tick: int, reinforcement := false) -> void:
 	var id := _next_id
 	_next_id += 1
+	if id <= int(effects.amount(&"recon_enemy_count")):
+		definition = definition.duplicate() as BattleEnemyDefinition
+		definition.max_hp = maxi(1, roundi(definition.max_hp * effects.scale(&"recon_hp_percent")))
 	var enemy := BattleEnemy.new(definition, route, tick)
 	enemy.reinforcement = reinforcement
 	if definition.concealed:

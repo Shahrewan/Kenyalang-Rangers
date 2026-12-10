@@ -12,9 +12,6 @@ var show_combat_hp := false
 var deployments: DeploymentState
 var preview_spec: DeploymentSpec
 var preview_cell := DeploymentState.NO_CELL
-var preview_facing := 0
-var preview_badge: Texture2D
-var preview_locked := false
 var first_contact_field: FirstContactField
 var tutorial_cells: Array[Vector2i] = []
 
@@ -137,16 +134,10 @@ func _draw() -> void:
 			var faint := Color("#887356")
 			draw_line(back + perpendicular * cell * 0.06, tip, faint, 2.0, true)
 			draw_line(tip, back - perpendicular * cell * 0.06, faint, 2.0, true)
-	var forecast: Array[Vector2i] = []
-	if battle != null:
-		forecast = battle.recon_entries()
 	for i in battle_map.spawns.size():
 		var spawn := battle_map.spawns[i]
 		var label := "Entry" if battle_map.spawns.size() == 1 else "Entry %s" % char(65 + i)
 		_draw_gate(origin + Vector2(spawn) * cell, cell, label, Color("#894534"))
-		if spawn in forecast:
-			var edge := Rect2(origin + Vector2(spawn) * cell, Vector2.ONE * cell).grow(-2.0)
-			draw_rect(edge, Color("#e8b957"), false, 3.0)
 	var tunnel := origin + Vector2(battle_map.tunnel) * cell
 	_draw_gate(tunnel, cell, "Tunnel", Color("#15241C"))
 	for offset in [0.21, 0.50, 0.79]:
@@ -250,13 +241,13 @@ func _draw_gate(at: Vector2, cell: float, label: String, color: Color) -> void:
 
 
 func _draw_deployments() -> void:
-	if not preview_locked and battle != null and battle.clock.is_running():
+	if battle != null and battle.clock.is_running():
 		for cell in tutorial_cells:
 			var bounds := _tile_rect(cell)
 			if first_contact_field != null:
 				first_contact_field.terrain("KRT_51", bounds)
 			draw_rect(bounds.grow(-1.0), Color("#ffe195"), false, 4.0)
-	if preview_spec != null and not preview_locked:
+	if preview_spec != null:
 		var candidates := battle_map.ground if preview_spec.uses_ground() else battle_map.elevated
 		for cell in candidates:
 			if deployments.placement_error(preview_spec, cell).is_empty():
@@ -285,8 +276,6 @@ func _draw_deployments() -> void:
 					draw_line(Vector2(mark.end.x, mark.position.y), Vector2(mark.position.x, mark.end.y), border, 3.0)
 		if first_contact_field != null and not preview_spec.is_ranger() and valid:
 			first_contact_field.draw_facility_preview(preview_spec, preview_cell)
-		if preview_spec.requires_facing() and preview_facing != 0:
-			_draw_facing_preview(border)
 	var armed: DeploymentState.Placement = deployments.placed.get(deployments.armed)
 	if armed != null:
 		for cell in deployments.coverage(armed.spec, armed.anchor, armed.facing, armed.id):
@@ -319,8 +308,6 @@ func _draw_deployments() -> void:
 			if unit.facility != null and remaining == 0:
 				draw_rect(_tile_rect(cell).grow(-13.0), color)
 			draw_rect(_tile_rect(cell), Color("#D3B681"), false, 2.0)
-		if unit.spec.requires_facing():
-			_draw_direction(unit.anchor, unit.facing, Color("#F3EBDD"))
 		if show_combat_hp:
 			var center := cell_center(unit.anchor)
 			if unit.spec.footprint(unit.anchor).size() == 2:
@@ -358,34 +345,6 @@ func _tile_rect(cell: Vector2i) -> Rect2:
 	return Rect2(grid_origin() + Vector2(cell) * tile_size(), Vector2.ONE * tile_size()).grow(-3.0)
 
 func preview_coverage() -> Array[Vector2i]:
-	if preview_spec == null or preview_cell == DeploymentState.NO_CELL or (preview_spec.requires_facing() and preview_facing == 0):
+	if preview_spec == null or preview_cell == DeploymentState.NO_CELL:
 		return []
-	return deployments.coverage(preview_spec, preview_cell, preview_facing)
-
-func _draw_facing_preview(color: Color) -> void:
-	var side := tile_size()
-	var center := cell_center(preview_cell)
-	center.x += side * 0.5 * (preview_spec.footprint(preview_cell).size() - 1)
-	if preview_badge != null:
-		var radius := side * 0.39
-		var pivot := center - Vector2(0, side * 0.10)
-		draw_set_transform(pivot, 0.0, Vector2(preview_facing, 1))
-		draw_texture_rect(preview_badge, Rect2(-Vector2.ONE * radius, Vector2.ONE * radius * 2), false, Color(1, 1, 1, 0.8))
-		draw_set_transform(Vector2.ZERO)
-	var start := center + Vector2(0, side * 0.31)
-	var tip := start + Vector2(preview_facing * side * 0.59, 0)
-	tip.x = clampf(tip.x, 6.0, size.x - 6.0)
-	var wing := Vector2(preview_facing * side * 0.16, side * 0.11)
-	var width := maxf(3.5, side * 0.065)
-	for stroke in [width + 3.0, width]:
-		var paint := Color("#1c2b22") if stroke > width else color
-		draw_line(start, tip, paint, stroke, true)
-		draw_line(tip, tip - wing, paint, stroke, true)
-		draw_line(tip, tip - Vector2(wing.x, -wing.y), paint, stroke, true)
-
-func _draw_direction(cell: Vector2i, facing: int, color: Color) -> void:
-	var center := cell_center(cell)
-	var tip := center + Vector2(facing * 10, 0)
-	draw_line(center - Vector2(facing * 10, 0), tip, color, 3.0, true)
-	draw_line(tip, tip - Vector2(facing * 7, 6), color, 3.0, true)
-	draw_line(tip, tip - Vector2(facing * 7, -6), color, 3.0, true)
+	return deployments.coverage(preview_spec, preview_cell, 1)

@@ -78,7 +78,7 @@
     {
       "id": "hint.c1_02.block",
       "condition": "first_ground_ranger_selected",
-      "text": "Place a blocker on the path facing the approach.",
+      "text": "Place a blocker on the path to intercept the approach.",
       "status": "approved_c26_placeholder"
     },
     {

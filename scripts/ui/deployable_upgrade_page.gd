@@ -151,6 +151,8 @@ func _append_ranger_stats(stats: PackedStringArray, spec: RangerSpec) -> void:
 		stats.append("%d HP healed per action" % spec.heal_hp)
 	if spec.repair_hp > 0:
 		stats.append("%d HP repaired per action" % spec.repair_hp)
+	if spec.facility_output_bonus_percent > 0:
+		stats.append("+%d%% Facility output within %d tiles" % [spec.facility_output_bonus_percent, spec.repair_range])
 	var skill := spec.active_skill
 	if skill != null and (skill.damage > 0 or skill.healing > 0):
 		var status := " (Records locked)" if skill.requires_records and not records_earned else ""

@@ -239,7 +239,7 @@ func _post(battle: BattleSimulation, base_yield: float, tag: String) -> void:
 	_check(first_pay == floori(base_yield * 1.2 + 0.000001)
 		and total_pay == floori(base_yield * 3.6 + 0.000001)
 		and state.placed[&"facility.logistics_post#1"].yield_remainder
-			== roundi(fposmod(base_yield * 3.6 + 0.000001, 1.0) * LogisticsRules.YIELD_DENOMINATOR),
+			== roundi(base_yield * 3.6 * LogisticsRules.YIELD_DENOMINATOR * 100) % (LogisticsRules.YIELD_DENOMINATOR * 100),
 		tag + " free Post pays the exact carry curve across three cycles with B15")
 
 func _post_average(level: int) -> float:

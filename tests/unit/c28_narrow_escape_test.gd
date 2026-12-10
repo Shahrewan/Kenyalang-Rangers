@@ -10,9 +10,8 @@ const TURRET := &"facility.sonic_turret"
 const MESSENGER := "dialogue.c1_03.messenger"
 const NORMAL := [[SCOUT, Vector2i(5, 2)], [PATROL, Vector2i(6, 3)], [MEDIC, Vector2i(6, 2)],
 	[TURRET, Vector2i(5, 0)], [SCOUT, Vector2i(1, 2)], [PATROL, Vector2i(9, 3)], [SCOUT, Vector2i(8, 2)]]
-const PERFECT := [[PATROL, Vector2i(10, 3)], [SCOUT, Vector2i(5, 2)], [SCOUT, Vector2i(9, 2)],
-	[SCOUT, Vector2i(1, 2)], [PATROL, Vector2i(9, 3)], [TURRET, Vector2i(5, 0)],
-	[SCOUT, Vector2i(8, 2)], [MEDIC, Vector2i(8, 0)]]
+const PERFECT := [[PATROL, Vector2i(6, 3)], [SCOUT, Vector2i(5, 2)], [TURRET, Vector2i(5, 0)],
+	[MEDIC, Vector2i(6, 2)], [SCOUT, Vector2i(1, 2)], [PATROL, Vector2i(9, 3)], [SCOUT, Vector2i(9, 2)]]
 
 var _checks := 0
 var _failures := 0
@@ -79,13 +78,13 @@ func _run() -> void:
 	app.show_story()
 	_story_node(app).pressed.emit()
 	var plan: OperationPlan = app._screen.plan
-	_check(plan.select_buff(BattleModifiers.CATALOG.definition(&"B13")) and plan.resolved().tokens == 35,
+	_check(plan.select_buff(BattleModifiers.CATALOG.definition(&"B13")) and plan.resolved().tokens == 75,
 		"The perfect replay equips the already unlocked Emergency Requisition")
 	app._screen._refresh_plan()
 	var perfect := await _play(app, "perfect", PERFECT.duplicate())
 	_check(perfect.outcome == "Perfect clear" and perfect.integrity == 100 and perfect.escaped == 0 and perfect.defeated == 33
 		and perfect.settlement.awards == {"replay_funds": 1500, "first_perfect_funds": 25000}
-		and perfect.settlement.credited == 26500 and perfect.settlement.unlocked.is_empty(), "Perfect replay adds the new perfect award to the replay payment")
+		and perfect.settlement.credited == 26500 and perfect.settlement.unlocked.is_empty(), "Perfect replay adds the new perfect award to the replay payment (%s, %d escaped)" % [perfect.outcome, perfect.escaped])
 	var saved_funds := progress.funds()
 	app.free()
 	await process_frame
@@ -371,10 +370,6 @@ func _drop(field: CampaignBattle, id: StringName, tile: Vector2i) -> void:
 	drag.relative = target - start
 	root.push_input(drag, true)
 	_touch(target, false)
-	var facing := field.find_child("FaceLeft", true, false) as Button
-	if facing.is_visible_in_tree():
-		facing.pressed.emit()
-		field.find_child("ConfirmDeploy", true, false).pressed.emit()
 
 func _tap(field: CampaignBattle, cell: Vector2i) -> void:
 	var point := _at(field, cell)

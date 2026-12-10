@@ -16,7 +16,7 @@ func _run() -> void:
 	else:
 		root.size = Vector2i(960, 540)
 	var perfect := await _mission("perfect", Vector2i(5, 2), Vector2i(6, 3))
-	var normal := await _mission("normal", Vector2i(6, 4), Vector2i(7, 3))
+	var normal := await _mission("normal", Vector2i(6, 4), Vector2i(8, 3), 3000)
 	var failed := await _mission("failure")
 	_check(perfect.integrity == 100 and perfect.escaped == 0 and perfect.defeated == 14 and perfect.perfect
 		and perfect.settlement.credited == 15000, "Illustrated perfect clear settles both first awards")
@@ -26,7 +26,7 @@ func _run() -> void:
 		and failed.settlement.is_empty(), "Unopposed illustrated mission fails through ten actual escapes")
 	quit(1 if _failures > 0 else 0)
 
-func _mission(kind: String, scout := DeploymentState.NO_CELL, patrol := DeploymentState.NO_CELL) -> Dictionary:
+func _mission(kind: String, scout := DeploymentState.NO_CELL, patrol := DeploymentState.NO_CELL, patrol_tick := 1800) -> Dictionary:
 	var app := LAUNCHER.instantiate()
 	app.campaign_save_path = _path + "-" + kind + ".json"
 	app.save_path = _path + "-legacy.json"
@@ -72,7 +72,7 @@ func _mission(kind: String, scout := DeploymentState.NO_CELL, patrol := Deployme
 		for frame in 1200:
 			battle.clock.advance_frame()
 		_drag(_card(tray, "Scout Sniper"), board, scout, -1)
-		for frame in 600:
+		for frame in patrol_tick - 1200:
 			battle.clock.advance_frame()
 		_drag(_card(tray, "Patrolman"), board, patrol, -1)
 		_check(art.rangers[&"ranger.scout_sniper"].parts.size() == 19 and art.rangers[&"ranger.patrolman"].parts.size() == 17
@@ -157,9 +157,10 @@ func _clock_and_facing(battle: BattleSimulation, art: FirstContactField, patrol:
 	var actor := art.rangers[&"ranger.patrolman"]
 	var player: AnimationPlayer = actor.rig.player
 	var facing: Node2D = actor.rig.get_node("Facing")
-	_check(facing.transform.x.x == -1.0, "Left-facing Patrolman uses the mirrored visual basis")
+	actor.rig.set_facing(-1)
+	_check(facing.transform.x.x == -1.0, "Patrolman can mirror left")
 	actor.rig.set_facing(1)
-	_check(facing.transform.x.x == -1.0 and actor.unit.facing == -1, "Live Patrolman facing is locked")
+	_check(facing.transform.x.x == 1.0 and not actor.rig.facing_locked, "The melee rig can turn during battle")
 	var before := player.current_animation_position
 	battle.clock.paused = true
 	battle.clock.advance_frame()
@@ -217,11 +218,6 @@ func _drag(card: Control, board: BattleBoard, cell: Vector2i, facing: int) -> vo
 	release.position = target
 	release.pressed = false
 	root.push_input(release, true)
-	var field := board.get_parent().get_parent()
-	var choice := field.find_child("FaceLeft" if facing < 0 else "FaceRight", true, false) as Button
-	if choice.is_visible_in_tree():
-		choice.pressed.emit()
-		field.find_child("ConfirmDeploy", true, false).pressed.emit()
 
 func _check(ok: bool, message: String) -> void:
 	if ok:

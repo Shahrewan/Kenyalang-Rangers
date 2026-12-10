@@ -394,3 +394,8 @@
 ### Specialist melee and direct skill targeting · 2026-11-30
 
 - Deploy Woods Tracker, Saboteurist and Strike Team directly. Their basic attack coverage includes the neighboring tiles around the full footprint. A valid target tile tap now spends one skill charge or Medic Cabin kit. Touch and Android build evidence are in the QA report. Keep the previous signed build available until handset checks pass. [QA](../qa/SPECIALIST_MELEE_AND_TARGETING.md) · [Roster and abilities](../reference/ROSTER_ABILITIES.md)
+
+## Combat balance updates · 2026-12-10
+
+- Updated Ranger and Facility Resources, battle simulation, deployment UI, tutorial copy and the affected combat fixtures. The roster reference contains the current base and max-level values. [Roster reference](../reference/ROSTER_ABILITIES.md) · [Balance decisions](../canon/DECISION_LOG.md#combat-balance--2026-12-10)
+- A fresh headless Campaign cleared all 15 operations using legal deployments and earned purchases. C1-05 completed without escapes, C2-09 cleared all 138 enemies, and the returning C2-07 replay restored Firebreak ownership and awarded 6,500 Funds. Physical Android checks are pending.

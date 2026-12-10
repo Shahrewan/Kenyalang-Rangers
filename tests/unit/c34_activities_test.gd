@@ -211,8 +211,8 @@ func _guide() -> void:
 		break
 	if not _baseline:
 		var guidance := FieldGuide.TOPICS[FieldGuide.DEPLOY_TOPIC] as String
-		_check("Face left or Face right" in guidance and "Deploy" in guidance and "Cancel" in guidance,
-			"The Field Guide documents explicit facing and confirmation")
+		_check("closest target tile" in guidance and "highlighted tile" in guidance and "Cancel" in guidance,
+			"The Field Guide documents direct placement and radial melee")
 	_app._go_back()
 	_app._go_back()
 	_check(not is_instance_valid(_app._guide) and _app._route == &"menu", "Back restores the Main Menu from the guide")

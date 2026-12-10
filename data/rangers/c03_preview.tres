@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="patrolman"]
 script = ExtResource("2")
 id = &"patrolman"
+redeploy_seconds = 15.0
 label = "Patrolman"
 max_hp = 320
 attack_damage = 12
@@ -22,6 +23,7 @@ skill = 1
 [sub_resource type="Resource" id="two_cell"]
 script = ExtResource("2")
 id = &"two_cell"
+redeploy_seconds = 15.0
 label = "Two-cell Ranger"
 kind = 1
 cost = 14
@@ -32,6 +34,7 @@ skill = 0
 [sub_resource type="Resource" id="scout"]
 script = ExtResource("2")
 id = &"scout"
+redeploy_seconds = 15.0
 label = "Scout Sniper"
 attack_damage = 24
 attack_seconds = 2.0

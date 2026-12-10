@@ -48,12 +48,13 @@ func basic_attack(unit: DeploymentState.Placement, deployment: DeploymentState, 
 	var candidates := _candidates(unit, deployment)
 	if candidates.is_empty():
 		return
-	var primary := _leading(candidates, ranger != null and ranger.prioritizes_focus)
+	var melee := unit.spec.is_melee()
+	var primary := _closest(candidates, unit) if melee else _leading(candidates, ranger != null and ranger.prioritizes_focus)
 	var victims: Array[int] = [primary]
-	if ranger != null:
+	if melee:
+		victims = _inside(candidates, Rect2i(_enemies[primary].grid_cell(), Vector2i.ONE))
+	elif ranger != null:
 		match ranger.attack_pattern:
-			RangerSpec.AttackPattern.FRONTAL:
-				victims = candidates
 			RangerSpec.AttackPattern.BOUNCE:
 				var remaining: Array[int] = []
 				for id: int in _enemies:
@@ -146,10 +147,13 @@ func use_skill(unit: DeploymentState.Placement, target: Vector2i, deployment: De
 			fields.append(field)
 			for id in _inside(candidates, area):
 				hit.emit(id, skill.damage, unit)
-		RangerSkill.Effect.FRONTAL_STUN:
+		RangerSkill.Effect.MELEE_STUN:
 			unit.update_basic_interval(interval, _clock.tick)
 			unit.next_attack_tick = _clock.tick + interval
-			for id in candidates:
+			var primary := _closest(candidates, unit)
+			var area := Rect2i(_enemies[primary].grid_cell(), Vector2i.ONE)
+			attack_presented.emit(unit, primary, &"Attack")
+			for id in _inside(candidates, area):
 				var enemy := _enemies[id]
 				enemy.stunned_until = maxi(enemy.stunned_until, until)
 				hit.emit(id, skill.damage, unit)
@@ -210,9 +214,10 @@ func committed(unit: DeploymentState.Placement) -> void:
 			var target := _enemies[center]
 			var area := _square(target.grid_cell(), unit.ranger.field_radius)
 			var until := _clock.tick + CombatClock.ticks_for(unit.ranger.field_status_seconds)
-			for id in _inside(ids, area):
+			var caught := _inside(ids, area)
+			for id in caught:
 				_enemies[id].immobilized_until = maxi(_enemies[id].immobilized_until, until)
-			unit.net_landed = true
+			unit.net_targets = caught.size()
 			kit_presented.emit(unit, target.grid_position(), "tracker_net")
 			hit.emit(center, unit.ranger.field_damage, unit)
 		RangerSpec.FieldKit.SABOTEUR:
@@ -222,12 +227,14 @@ func withdrew(unit: DeploymentState.Placement, deployment: DeploymentState) -> v
 	var ranger := unit.ranger
 	match ranger.field_kit:
 		RangerSpec.FieldKit.TRACKER:
-			if unit.net_landed:
+			if unit.net_targets >= ranger.net_refund_minimum:
 				_refund(unit, deployment)
-				deployment.reduce_deployment_cooldowns(CombatClock.ticks_for(ranger.retreat_cooldown_reduction_seconds))
 				kit_presented.emit(unit, Vector2(unit.anchor), "wallet_credit")
+			if unit.net_targets > 0:
+				deployment.reduce_deployment_cooldowns(CombatClock.ticks_for(ranger.retreat_cooldown_reduction_seconds))
 		RangerSpec.FieldKit.SABOTEUR:
-			_refund(unit, deployment)
+			if unit.interference_radius >= ranger.max_interference_radius:
+				_refund(unit, deployment)
 			kit_presented.emit(unit, Vector2(unit.anchor), "emp")
 			var area := _square(unit.anchor, ranger.field_radius)
 			var until := _clock.tick + CombatClock.ticks_for(ranger.field_status_seconds)
@@ -277,7 +284,8 @@ func _arrive(unit: DeploymentState.Placement) -> void:
 func _interference_pulse(unit: DeploymentState.Placement, tick: int) -> void:
 	var interval := CombatClock.ticks_for(unit.ranger.pulse_seconds)
 	unit.next_utility_tick = tick + interval
-	unit.interference_radius = maxi(unit.ranger.field_radius, unit.interference_radius + 1)
+	unit.interference_radius = clampi(unit.interference_radius + 1,
+		unit.ranger.field_radius, unit.ranger.max_interference_radius)
 	var area := _square(unit.anchor, unit.interference_radius)
 	for enemy: BattleEnemy in _enemies.values():
 		if enemy.definition.technological and area.has_point(enemy.grid_cell()):
@@ -315,6 +323,19 @@ func _candidates(unit: DeploymentState.Placement, deployment: DeploymentState) -
 		if enemy.is_targetable(_clock.tick) and deployment.can_attack(unit, enemy.grid_cell(), enemy.definition.aerial):
 			result.append(id)
 	return result
+
+func _closest(ids: Array[int], unit: DeploymentState.Placement) -> int:
+	var chosen := ids.front() as int
+	var closest := INF
+	var footprint := unit.spec.footprint(unit.anchor)
+	for id in ids:
+		var position := _enemies[id].grid_position()
+		for cell in footprint:
+			var distance := position.distance_squared_to(Vector2(cell))
+			if distance < closest:
+				closest = distance
+				chosen = id
+	return chosen
 
 func _leading(ids: Array[int], prefer_focus := false) -> int:
 	var chosen := -1

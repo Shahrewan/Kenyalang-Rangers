@@ -7,14 +7,14 @@ signal room_requested(id: StringName)
 const MISSIONS := {
 	&"C1-01": [
 		["Your first three placements", "Tap the Logistics Post card marked Free, then tap the left of the two marked raised tiles. The Post earns Tokens every 10 combat seconds. Then place Scout Sniper on the marked raised tile and Patrolman on the marked path tile."],
-		["Tap or drag to place", "Tap a card and tap a highlighted tile, or drag a card up onto the field. Swipe straight across the tray to see more cards. When placing Patrolman, tap Face left, then Deploy. Enemies enter from the left."],
+		["Tap or drag to place", "Tap a card and tap a highlighted tile, or drag a card up onto the field. Swipe straight across the tray to see more cards. Place Patrolman on a ground tile along the enemy route."],
 		["How a battle is won", "Rangers attack automatically. Patrolman holds ground enemies in place so Scout can shoot them. A unit’s HP bar shows how much health is left. Keep enemies away from the wooded tunnel on the right."],
 		["Read the top bar", "Wave counts groups of enemies. Integrity starts at 100 and falls when enemies escape. At zero, you lose. Finish with no escapes for a perfect clear. Pause opens Enemy Intel. Stay at 1× while learning."],
 	],
 	&"C1-02": [
 		["Bring your own supply", "Open Headquarters → Mechanical if it is unbuilt. Build it with Funds, return to this plan, and check Logistics Post under Facilities. Keep Patrolman and Scout Sniper selected. A normal opening starts with zero Tokens."],
 		["Spend Tokens in battle", "The first equipped Logistics Post is free and works immediately. Most Facilities need two raised tiles side by side. Later Posts and other Facilities cost Tokens and take time to build. Hold an unfinished Facility for Cancel build to refund its paid Tokens."],
-		["Build a firing line", "Place Patrolman on the path facing incoming enemies. His forward tiles are his attack range. Scout covers a square around a raised tile. Overlap their coverage. Blocks are limited, so extra enemies can walk past a busy Ranger."],
+		["Build a firing line", "Place Patrolman on the path. He automatically strikes the closest occupied enemy tile in melee range. Scout covers a square around a raised tile. Overlap their coverage. Blocks are limited, so extra enemies can walk past a busy Ranger."],
 		["Read this operation", "This mission’s fixed effect speeds up the enemy. Pause to read the enemy names, HP, routes and counterplay. An escape lowers Integrity. You can still clear a regular operation with positive Integrity after all waves resolve."],
 	],
 	&"C1-03": [

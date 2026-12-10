@@ -25,7 +25,6 @@ var state: DeploymentState
 var mode := 0
 var preview_skills := true
 var _illustrated_cards := {}
-var _badges: Dictionary[StringName, Texture2D] = {}
 var _simulation: BattleSimulation
 var _gesture := DeploymentGesture.new()
 var _entries: Array[DeploymentSpec]
@@ -46,15 +45,6 @@ var _notice_until := 0
 var _painted_tick := -1
 var _skill_detail: Label
 var _inspected_unit: StringName
-var _facing_picker: HBoxContainer
-var _facing_caption: Label
-var _face_left: Button
-var _face_right: Button
-var _deploy_button: Button
-var _dismiss_facing: Button
-var _pending_spec: DeploymentSpec
-var _pending_cell := DeploymentState.NO_CELL
-var _pending_facing := 0
 var _selected_card: DeploymentSpec
 var _placement_tap_cell := DeploymentState.NO_CELL
 
@@ -68,7 +58,6 @@ func _ready() -> void:
 	_hint.get_parent().add_child(_skill_detail)
 	_hint.get_parent().move_child(_skill_detail, _hint.get_index() + 1)
 	_skill_detail.hide()
-	_build_facing_picker()
 	_local_notice = PanelContainer.new()
 	_local_notice.theme_type_variation = &"LightPanel"
 	_local_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -121,7 +110,6 @@ func illustrate(skin: FirstContactSkin) -> void:
 		else:
 			badge = assets.badge(id)
 		if badge != null:
-			_badges[id] = badge
 			var portrait = _cards[i].get_child(0).get_child(0)
 			portrait.badge = badge
 			portrait.queue_redraw()
@@ -131,38 +119,8 @@ func _resize_cards() -> void:
 	for card in _cards:
 		card.custom_minimum_size = minimum
 	var hit := StoryUI.android_touch_minimum(_tray)
-	for button: Button in [_face_left, _face_right, _deploy_button, _dismiss_facing, _retreat, _cancel]:
+	for button: Button in [_retreat, _cancel]:
 		button.custom_minimum_size = Vector2(maxf(92, hit.x), maxf(60, hit.y))
-
-func _build_facing_picker() -> void:
-	_facing_picker = StoryUI.row(_hint.get_parent(), 10)
-	_facing_picker.name = "FacingSelection"
-	_facing_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_facing_caption = StoryUI.label("", 19, StoryUI.AMBER)
-	_facing_caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_facing_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_facing_picker.add_child(_facing_caption)
-	var group := ButtonGroup.new()
-	_face_left = _facing_action("Face left  ←", "FaceLeft", _select_facing.bind(-1))
-	_face_right = _facing_action("Face right  →", "FaceRight", _select_facing.bind(1))
-	for choice: Button in [_face_left, _face_right]:
-		choice.toggle_mode = true
-		choice.button_group = group
-		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_deploy_button = _facing_action("Deploy", "ConfirmDeploy", _confirm_deployment, true)
-	_deploy_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_deploy_button.size_flags_stretch_ratio = 0.9
-	_dismiss_facing = _facing_action("Cancel", "CancelDeploy", cancel_pending_placement)
-	_dismiss_facing.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_dismiss_facing.size_flags_stretch_ratio = 0.65
-	_facing_picker.hide()
-
-func _facing_action(label: String, id: String, callback: Callable, primary := false) -> Button:
-	var button := StoryUI.action(label, primary)
-	button.name = id
-	button.pressed.connect(callback)
-	_facing_picker.add_child(button)
-	return button
 
 func setup(simulation: BattleSimulation, map: BattleMap, plan: OperationPlan = null) -> void:
 	_simulation = simulation
@@ -202,9 +160,6 @@ func setup(simulation: BattleSimulation, map: BattleMap, plan: OperationPlan = n
 func selected_card() -> DeploymentSpec:
 	return _gesture.dragging if _drag_to_field else _selected_card
 
-func is_choosing_facing() -> bool:
-	return _pending_spec != null
-
 func can_afford_ranger() -> bool:
 	for spec: DeploymentSpec in _offered.values():
 		if spec.is_ranger() and state.cost_for(spec) <= state.tokens and state.cooldown_ticks(spec.id) == 0:
@@ -217,7 +172,7 @@ func _process(_delta: float) -> void:
 	if state.clock.tick >= _notice_until or not state.clock.is_running():
 		_local_notice.hide()
 	if not state.clock.is_running():
-		if _pointer != NO_POINTER or _pending_spec != null or _selected_card != null or _retreat.visible or not state.armed.is_empty():
+		if _pointer != NO_POINTER or _selected_card != null or _retreat.visible or not state.armed.is_empty():
 			cancel_interaction()
 	elif _pointer != NO_POINTER and _gesture.reveal_hold(Time.get_ticks_msec()):
 		_show_retreat(_gesture.unit)
@@ -278,7 +233,7 @@ func _handle_emulated_mouse(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _is_field_gesture(at: Vector2) -> bool:
-	if _pending_spec != null or (_retreat.visible and _retreat.get_global_rect().has_point(at)):
+	if _retreat.visible and _retreat.get_global_rect().has_point(at):
 		return false
 	var cell := _board.cell_at(at)
 	return _tray_clip().has_point(at) or (_selected_card != null and cell != DeploymentState.NO_CELL) or not state.interaction_id(cell).is_empty() or (
@@ -358,7 +313,7 @@ func _show_placement_preview(spec: DeploymentSpec, cell: Vector2i) -> void:
 		_hint.text = "Aim at a highlighted tile."
 		return
 	var error := state.placement_error(spec, cell)
-	_hint.text = ("Release to choose facing." if spec.requires_facing() else "Release to deploy.") if error.is_empty() else error
+	_hint.text = "Release to deploy." if error.is_empty() else error
 
 func _tray_clip() -> Rect2:
 	var clip := _scroll.get_global_rect()
@@ -406,44 +361,7 @@ func _release(at: Vector2) -> void:
 				_hint.text = state.last_skill_error
 
 func _place_card(spec: DeploymentSpec, cell: Vector2i, at: Vector2) -> bool:
-	if not spec.requires_facing():
-		return _deploy(spec, cell, 1, at)
-	var error := state.placement_error(spec, cell)
-	if not error.is_empty():
-		_placement_failed(error, at)
-		return false
-	_pending_spec = spec
-	_pending_cell = cell
-	_select_facing(0)
-	return true
-
-func _select_facing(direction: int) -> void:
-	if _pending_spec == null or not state.clock.is_running():
-		return
-	if _pending_facing != direction:
-		sound_requested.emit("combat_facing_select")
-	_pending_facing = direction
-	_board.preview_spec = _pending_spec
-	_board.preview_cell = _pending_cell
-	_board.preview_facing = direction
-	_board.preview_badge = _badges.get(_pending_spec.id)
-	_board.preview_locked = true
-	_face_left.set_pressed_no_signal(direction == -1)
-	_face_right.set_pressed_no_signal(direction == 1)
-	_refresh()
-
-func _confirm_deployment() -> void:
-	if _pending_spec == null or _pending_facing == 0:
-		return
-	var spec := _pending_spec
-	var cell := _pending_cell
-	var facing := _pending_facing
-	_clear_pending()
-	_deploy(spec, cell, facing, _board.get_global_transform_with_canvas() * _board.cell_center(cell))
-	_refresh()
-
-func _deploy(spec: DeploymentSpec, cell: Vector2i, facing: int, at: Vector2) -> bool:
-	var error := state.deploy(spec, cell, facing)
+	var error := state.deploy(spec, cell, 1)
 	if error.is_empty():
 		_hint.text = "%s deployed." % spec.label
 		return true
@@ -455,31 +373,25 @@ func _placement_failed(error: String, at: Vector2) -> void:
 	_hint.text = "%s No Tokens spent." % error
 
 func cancel_pending_placement() -> bool:
-	if _pending_spec == null and _selected_card == null:
+	if _selected_card == null:
 		return false
 	_selected_card = null
-	_clear_pending()
+	_clear_preview()
 	_cancel_pointer()
 	sound_requested.emit("ui_cancel")
 	_hint.text = "Placement cancelled · no Tokens spent."
 	_refresh()
 	return true
 
-func _clear_pending() -> void:
-	_pending_spec = null
-	_pending_cell = DeploymentState.NO_CELL
-	_pending_facing = 0
-	_clear_preview()
-
 func cancel_interaction() -> void:
 	if state == null:
 		return
-	if _pending_spec != null or _selected_card != null or _gesture.dragging != null:
+	if _selected_card != null or _gesture.dragging != null:
 		sound_requested.emit("ui_cancel")
 	_hint.text = "Placement cancelled · no Tokens spent."
 	_selected_card = null
 	_cancel_pointer()
-	_clear_pending()
+	_clear_preview()
 	_hide_retreat()
 	state.cancel_skill()
 	_local_notice.hide()
@@ -504,16 +416,12 @@ func _cancel_pointer() -> void:
 	_pan_tray = false
 	_drag_to_field = false
 	_gesture.reset()
-	if _pending_spec == null:
-		_clear_preview()
-		_board.preview_spec = _selected_card
+	_clear_preview()
+	_board.preview_spec = _selected_card
 
 func _clear_preview() -> void:
 	_board.preview_spec = null
 	_board.preview_cell = DeploymentState.NO_CELL
-	_board.preview_facing = 0
-	_board.preview_badge = null
-	_board.preview_locked = false
 
 func _show_retreat(id: StringName) -> void:
 	_inspected_unit = id
@@ -535,8 +443,8 @@ func _show_retreat(id: StringName) -> void:
 	_hint.text = "Cancel to refund the paid Tokens." if building else "Choose Retreat to remove this Ranger."
 	if unit.arrival_tick > 0:
 		_hint.text = "Incoming · both ground tiles reserved. Retreat powers up the next drop."
-	elif unit.spec.requires_facing():
-		_hint.text = "Blocking %d · Attacks %s" % [unit.blocking_count, "left" if unit.facing < 0 else "right"]
+	elif unit.spec.block_capacity > 0:
+		_hint.text = "Blocking %d/%d · Choose Retreat to remove this Ranger." % [unit.blocking_count, unit.spec.block_capacity]
 
 func _hide_retreat() -> void:
 	_retreat.hide()
@@ -603,20 +511,14 @@ func _refresh() -> void:
 	_board.queue_redraw()
 
 func _refresh_controls() -> void:
-	var choosing := _pending_spec != null
-	_facing_picker.visible = choosing
-	_hint.visible = not choosing
-	if choosing:
-		_facing_caption.text = "%s · %d Tokens" % [_pending_spec.label, state.cost_for(_pending_spec)]
-		_deploy_button.disabled = _pending_facing == 0 or not state.clock.is_running()
 	var selected: DeploymentState.Placement = state.placed.get(_inspected_unit)
 	var inspected := BattleSkillStatus.read(selected, state)
-	_skill_detail.visible = inspected != null and not choosing
+	_skill_detail.visible = inspected != null
 	if inspected != null:
 		_skill_detail.text = inspected.detail()
 	if _retreat.visible and (not state.placed.has(_retreat_unit) or (_retreat.text == "Cancel build" and state.build_ticks_left(_retreat_unit) == 0)):
 		_hide_retreat()
-	var armed := not state.armed.is_empty() and not choosing
+	var armed := not state.armed.is_empty()
 	_cancel.visible = armed
 	_cancel.disabled = not state.clock.is_running()
 
@@ -683,7 +585,7 @@ func _deployed_card_detail(unit: DeploymentState.Placement) -> String:
 				var seconds := ceili(float(unit.next_utility_tick - state.clock.tick) / CombatClock.TICKS_PER_SECOND)
 				return "Pulse in %ds" % maxi(0, seconds)
 			FacilitySpec.Role.SENTRY_TOWER:
-				return "Mount open" if unit.mounted_ranger.is_empty() else "Ranger mounted"
+				return "Mount open" if unit.mounted_ranger.is_empty() else "Scout Sniper mounted"
 			FacilitySpec.Role.SPECIALIST_CALLTOWER:
 				if state.specialist_discount > 0:
 					return "−%d Tokens next Specialist" % state.specialist_discount

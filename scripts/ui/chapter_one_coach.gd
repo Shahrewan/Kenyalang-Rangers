@@ -22,21 +22,15 @@ func rest_started(completed: int) -> void:
 	if completed < _battle.wave_count:
 		_rest_end = _battle.clock.tick + CombatClock.ticks_for(_stage.waves[completed - 1].rest_after_seconds)
 
-func prompt(dragging: DeploymentSpec, choosing_facing: bool) -> String:
+func prompt(dragging: DeploymentSpec) -> String:
 	cells.clear()
-	if choosing_facing:
-		return "Choose the side the enemy is coming from. Check the arrow and tap Deploy."
 	if dragging != null and _stage.stage_id != &"C1-01":
 		if dragging.logistics_post:
 			if _battle.deployment.posts_deployed == 0:
 				return "Place on two raised tiles side by side. The first Post is free and instant."
 			return "Place on two raised tiles side by side. A repeat Post costs Tokens and takes time to build."
-		if dragging.requires_facing() and dragging.kind == DeploymentSpec.Kind.GROUND_PAIR:
-			return "Cover two ground tiles side by side, then choose which way to face."
-		if dragging.requires_facing():
-			return "Place on the path, then choose which way to face."
 		if dragging.is_melee():
-			return "Check the highlighted tiles around this Specialist’s footprint."
+			return "Check the highlighted tiles around this Ranger’s footprint."
 		if dragging.kind == DeploymentSpec.Kind.ELEVATED:
 			return "Use a raised tile. Check that the tinted range covers your target area."
 		if dragging.kind == DeploymentSpec.Kind.FACILITY_PAIR:
@@ -47,7 +41,7 @@ func prompt(dragging: DeploymentSpec, choosing_facing: bool) -> String:
 		if not _on_field(SCOUT):
 			return _placement(SCOUT, Vector2i(5, 2), "2 · Tap Scout Sniper, then the marked raised tile by the bend.")
 		if not _on_field(PATROL):
-			return _placement(PATROL, Vector2i(6, 3), "3 · Tap Patrolman, then the marked path tile. Choose Face left, then Deploy.")
+			return _placement(PATROL, Vector2i(6, 3), "3 · Tap Patrolman, then the marked path tile.")
 	elif _battle.deployment.posts_deployed == 0 and _offered.has(POST) and not _battle.deployment.rules.fixed_stockpile:
 		return _placement(POST, Vector2i(1, 0), "Place your free first Logistics Post across two raised tiles to earn Tokens.")
 	if _stage.stage_id == &"C1-03":
@@ -93,7 +87,7 @@ func prompt(dragging: DeploymentSpec, choosing_facing: bool) -> String:
 func _formation() -> String:
 	if _can_guide_to(PATROL, Vector2i(6, 3)):
 		cells.assign([Vector2i(6, 3)])
-		return "Place Patrolman on the marked path tile. Choose Face left and tap Deploy."
+		return "Place Patrolman on the marked path tile."
 	if _can_guide_to(SCOUT, Vector2i(5, 2)):
 		cells.assign([Vector2i(5, 2)])
 		return "Place Scout on the marked raised tile so its range covers this bend."

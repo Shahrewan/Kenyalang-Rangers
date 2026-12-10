@@ -13,6 +13,9 @@ const OPENINGS := {
 		[PATROL, Vector2i(9, 3), 1], [SCOUT, Vector2i(8, 2), 1]],
 	&"C1-03": [[POST, Vector2i(1, 0), 0], [SCOUT, Vector2i(5, 2), 1], [PATROL, Vector2i(6, 3), 1], [MEDIC, Vector2i(6, 2), 1],
 		[SONIC, Vector2i(5, 0), 1], [SCOUT, Vector2i(1, 2), 1], [PATROL, Vector2i(9, 3), 1], [SCOUT, Vector2i(8, 2), 1]],
+	&"C1-05": [[GUARD, Vector2i(5, 3), 0], [SCOUT, Vector2i(5, 2), 0], [MEDIC, Vector2i(6, 2), 0],
+		[SCOUT, Vector2i(6, 4), 1], [GUARD, Vector2i(6, 3), 1], [SCOUT, Vector2i(9, 2), 1],
+		[MEDIC, Vector2i(8, 2), 1], [PATROL, Vector2i(9, 3), 1]],
 }
 
 var _shop_log: Array[Dictionary] = []
@@ -33,9 +36,9 @@ func _run() -> void:
 			printerr("FAIL required HQ gate before %s with %d Funds" % [id, progress.funds()])
 			break
 		_tactical = true
-		_expanded = id not in [&"C2-05", &"C2-10"]
+		_expanded = id not in [&"C1-05", &"C2-05", &"C2-10"]
 		_late_policy = "heat" if id == &"C2-08" else ("convoy" if id == &"C2-09" else "")
-		_trial_buffs.assign([&"B02", &"B07"] if id == &"C2-08" else ([&"B05", &"B07"] if id == &"C2-09" else []))
+		_trial_buffs.assign([&"B02", &"B07"] if id == &"C2-08" else ([&"B05", &"B13"] if id == &"C2-09" else []))
 		var plan := _select_plan(operation, progress, not OPENINGS.has(id))
 		var previous_owned: Array = progress.snapshot().owned
 		var before := progress.funds()

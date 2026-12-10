@@ -492,3 +492,10 @@ adb install -r build/android/kenyalang-rangers-specialist-targeting-debug.apk
 1. Start an operation with Woods Tracker, Saboteurist, Strike Team and Patrolman. Try both fast card drags and card-then-tile taps. Check that all three Specialists deploy directly and show surrounding attack coverage while dragging. Check both cells of Strike Team and use a Technology enemy for Saboteurist's basic attack test. Deploy Patrolman with the existing facing and **Deploy** controls.
 2. Arm Scout's **Focus**, Medic's **Emergency Treatment** or a stored Medic Cabin kit. Tap an eligible tile and check that the effect fires once immediately. Arm another charge or kit, tap **Cancel**, and check that the stock is unchanged. Repeat with an empty or out-of-range tile and a swipe across a valid tile. Try both 1× and 2×.
 3. Pause or background while aiming, then return and check that an interrupted gesture cannot cast. Repeat at 130% text. Fully exit and relaunch. Check that the existing Leader, Funds, units and Story progress still load. Record the phone model, Android version, APK hash and results. [QA evidence](../docs/qa/SPECIALIST_MELEE_AND_TARGETING.md)
+
+### Combat balance phone check
+
+- In Story, tap a melee card then a legal ground tile, and drag a second melee card onto the path. Verify both deploy on release. Watch enemies approach from different directions and verify each swing damages only eligible enemies on the chosen tile.
+- In a Specialist sandbox, retreat Woods Tracker after netting two enemies and again after netting three. Repeat with Saboteurist just before and after six combat seconds. Check the Token counter and pause during the wait.
+- Place a Sonic Turret within two tiles of Outpost Mechanic. Compare damage and slow with the Mechanic present and after retreat. Build a Sentry Tower, mount Scout, and let a Siege enemy destroy the Tower. Check Scout's defeat, tile clearance and cooldown.
+- Equip Trail Reconnaissance in a wave with more than ten arrivals and inspect their HP. With Safe Extraction Plan equipped, check the shield counter through an escape or Heat overflow, then verify Integrity drops after the third shield is spent.

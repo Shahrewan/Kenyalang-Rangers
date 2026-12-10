@@ -56,8 +56,8 @@ func _k9() -> void:
 	var state := sim.deployment
 	var spec := DeployableLevels.definition(K9)
 	_check(not state.deploy(spec, Vector2i(5, 2), -1).is_empty(), "K9 uses ground placement despite having ranged coverage")
-	_check(state.deploy(spec, Vector2i(5, 3), -1).is_empty() and state.placed[K9].spec.block_capacity == 1,
-		"K9 occupies one ground tile and can block one")
+	_check(state.deploy(spec, Vector2i(5, 3), -1).is_empty() and state.placed[K9].spec.block_capacity == 2,
+		"K9 occupies one ground tile and can block two")
 	_check(state.occupancy.size() == 1 and not state.can_attack(state.placed[K9], Vector2i(6, 3), true),
 		"The dog reserves no cell and the rifle excludes aerial targets")
 	var ground := _enemy(sim, 1, Vector2i(6, 3))
@@ -116,20 +116,23 @@ func _tracker() -> void:
 	var main := _enemy(sim, 1, Vector2i(6, 3), 4)
 	var near := _enemy(sim, 2, Vector2i(5, 3))
 	var far := _enemy(sim, 3, Vector2i(8, 3), 3)
+	var third := _enemy(sim, 4, Vector2i(7, 3))
 	_check(state.deploy(spec, Vector2i(4, 3), -1).is_empty() and main.hp == 378 and near.hp == 400 and far.hp == 400,
 		"Tracker deals 22 HP only to the highest Danger net center")
-	_check(main.immobilized_until == 120 and near.immobilized_until == 120 and far.immobilized_until == 0,
+	_check(main.immobilized_until == 120 and near.immobilized_until == 120 and third.immobilized_until == 120 and far.immobilized_until == 0,
 		"Net immobilizes the center and nearby ground targets")
 	var tokens := state.tokens
 	_check(state.retreat(TRACKER) and state.tokens == tokens + spec.cost / 2 and main.hp == 378
-		and state.cooldown_ticks(scout.id) == 1200 and state.cooldown_ticks(TRACKER) == 480,
+		and state.cooldown_ticks(scout.id) == 1800 and state.cooldown_ticks(TRACKER) == 480,
 		"Qualified retreat refunds paid Tokens, reduces every deployed type timer and deals zero damage")
 	var unqualified := _battle()
 	var empty := unqualified.deployment
+	_enemy(unqualified, 1, Vector2i(6, 3))
+	_enemy(unqualified, 2, Vector2i(7, 3))
 	empty.deploy(spec, Vector2i(4, 3), 1)
 	tokens = empty.tokens
-	_check(empty.retreat(TRACKER) and empty.tokens == tokens and empty.cooldown_ticks(TRACKER) == 720,
-		"Retreat before landing any net grants no refund or cooldown reduction")
+	_check(empty.retreat(TRACKER) and empty.tokens == tokens and empty.cooldown_ticks(TRACKER) == 480,
+		"A two-enemy net retains the cooldown reduction but grants no refund")
 	var enhanced := DeployableLevels.with_records_stats(spec, [&"records_chapter.woods_tracker"])
 	_check(enhanced.max_hp > spec.max_hp and enhanced.redeploy_seconds < spec.redeploy_seconds,
 		"The existing Records chapter improves Tracker HP and own redeployment")
@@ -145,8 +148,8 @@ func _saboteur() -> void:
 	_check(tech.tech_interference_until == 120 and ordinary.tech_interference_until == 0,
 		"Initial pulse disrupts technology without suppressing ordinary enemies")
 	_step(sim, 1)
-	_check(tech.hp == 400 and at_edge.hp == 382 and ordinary.hp == 400,
-		"Basic attack deals 18 HP to the leading technological enemy on either side")
+	_check(tech.hp == 379 and at_edge.hp == 400 and ordinary.hp == 400,
+		"Basic attack picks the closest eligible Technology tile")
 	var outside := _enemy(sim, 4, Vector2i(8, 3), 4, true)
 	_step(sim, 118)
 	_check(outside.tech_interference_until == 0, "Pulse does not grow early")
@@ -154,10 +157,21 @@ func _saboteur() -> void:
 	_check(outside.tech_interference_until == 240 and sim.ranger_combat.movement_scale(outside, sim.clock.tick) == 1.0,
 		"Pulse grows at two seconds and does not freeze movement")
 	var tokens := state.tokens
-	_check(state.retreat(SABOTEUR) and state.tokens == tokens + spec.cost / 2 and tech.hp == 380 and ordinary.hp == 380 and at_edge.hp == 362,
-		"Retreat refunds half the paid cost and deals 20 nearby AoE to both enemy kinds")
+	_check(state.retreat(SABOTEUR) and state.tokens == tokens and tech.hp == 359 and ordinary.hp == 380 and at_edge.hp == 380,
+		"Early retreat grants no refund but still deals a 20-damage blast")
 	_check(tech.stunned_until == 240 and at_edge.stunned_until == 240 and ordinary.stunned_until == 0 and outside.hp == 400,
 		"Retreat freezes only nearby technological foes for two seconds")
+	var full := _battle()
+	full.deployment.deploy(spec, Vector2i(6, 3), 1)
+	_step(full, 359)
+	var unit := full.deployment.placed[SABOTEUR]
+	_check(unit.interference_radius == 3, "Interference stays below maximum just before six seconds")
+	_step(full, 1)
+	_check(unit.interference_radius == 4, "Interference reaches maximum at six seconds")
+	_step(full, 120)
+	tokens = full.deployment.tokens
+	_check(unit.interference_radius == 4 and full.deployment.retreat(SABOTEUR)
+		and full.deployment.tokens == tokens + spec.cost / 2, "Maximum range persists and earns the refund")
 
 func _strike() -> void:
 	var sim := _battle()
@@ -225,7 +239,7 @@ func _specialist_melee() -> void:
 		var spec := DeployableLevels.definition(id)
 		var right := anchor.x + spec.footprint(anchor).size()
 		var covered := state.coverage(spec, anchor, 0)
-		_check(spec.is_melee() and not spec.requires_facing() and state.coverage(spec, anchor, -1) == covered
+		_check(spec.is_melee() and state.coverage(spec, anchor, -1) == covered
 			and state.coverage(spec, anchor, 1) == covered and Vector2i(5, 2) in covered and Vector2i(right, 4) in covered,
 			"%s covers both sides and diagonals across its footprint with no facing" % spec.label)
 		state.deploy(spec, anchor, -1)
@@ -233,9 +247,12 @@ func _specialist_melee() -> void:
 			_step(sim, 120)
 		var ground := _enemy(sim, 1, Vector2i(right, 3), 1, true)
 		var aerial := _enemy(sim, 2, Vector2i(right, 3), 5, true, true)
+		var same_tile := _enemy(sim, 3, Vector2i(right, 3), 2, true)
+		var other_side := _enemy(sim, 4, Vector2i(5, 3), 1, true)
+		other_side.distance -= 0.3
 		_step(sim, CombatClock.ticks_for(spec.attack_seconds))
-		_check(ground.hp == 400 - spec.attack_damage and aerial.hp == 400,
-			"%s basic attack hits ground behind its art orientation and excludes aerial targets" % spec.label)
+		_check(ground.hp == 400 - spec.attack_damage and same_tile.hp == ground.hp and other_side.hp == 400 and aerial.hp == 400,
+			"%s hits both eligible enemies on the closest tile and leaves other tiles and air alone" % spec.label)
 
 func _ownership() -> void:
 	var content := CampaignContent.new()

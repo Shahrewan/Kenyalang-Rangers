@@ -29,7 +29,7 @@ func _blocking() -> void:
 		battle.active[id].distance = 6.49
 	battle.clock.advance_frame()
 	_check(battle.active[10].blocked_by == &"patrolman" and battle.active[11].blocked_by == &"patrolman" and battle.active[12].blocked_by.is_empty(), "Patrolman holds two enemies and the third advances")
-	_check(battle.active[12].hp == 88, "A left-facing Patrolman targets the furthest eligible ground enemy in front")
+	_check(battle.active[10].hp == 88 and battle.active[11].hp == 88 and battle.active[12].hp == 88, "Patrolman strikes all eligible enemies on the closest tile")
 	_frames(battle, 109)
 	_check(battle.deployment.placed[&"patrolman"].hp < 320, "Blocked enemies deal HP damage on combat time")
 
@@ -40,8 +40,8 @@ func _normal_clear_and_loss() -> void:
 	deployment.deploy(ROSTER.entries[5], Vector2i(1, 0), 1)
 	_frames(normal, 1200)
 	deployment.deploy(ROSTER.entries[2], Vector2i(6, 4), -1)
-	_frames(normal, 600)
-	deployment.deploy(ROSTER.entries[0], Vector2i(7, 3), -1)
+	_frames(normal, 1800)
+	deployment.deploy(ROSTER.entries[0], Vector2i(8, 3), -1)
 	_frames(normal, 12500)
 	_check(normal.outcome == BattleSimulation.Outcome.WON and normal.integrity == 90 and normal.escaped == 1 and normal.defeated == 13 and not normal.is_perfect(), "Alternate deployment earns a normal clear with one 10-Integrity escape")
 
@@ -109,7 +109,7 @@ func _campaign_flow() -> void:
 	_drag(tray.get_child(2), board, Vector2i(5, 2), 0)
 	_frames(battle, 600)
 	_drag(tray.get_child(0), board, Vector2i(6, 3), -8)
-	_check(state.placed.has(&"scout") and state.placed.has(&"patrolman") and state.placed[&"patrolman"].facing == -1, "Touch deploys Scout and a left-facing Patrolman")
+	_check(state.placed.has(&"scout") and state.placed.has(&"patrolman"), "Touch deploys Scout and Patrolman directly")
 
 	_frames(battle, 14000)
 	scene._physics_process(0.0)
@@ -152,10 +152,6 @@ func _drag(card: Control, board: BattleBoard, cell: Vector2i, offset: float) -> 
 	root.push_input(motion, true)
 	_touch(to, false)
 	var scene := board.get_parent().get_parent()
-	var facing := scene.find_child("FaceLeft", true, false) as Button
-	if facing.is_visible_in_tree():
-		facing.pressed.emit()
-		scene.find_child("ConfirmDeploy", true, false).pressed.emit()
 
 func _touch(at: Vector2, down: bool) -> void:
 	var pointer := InputEventScreenTouch.new()

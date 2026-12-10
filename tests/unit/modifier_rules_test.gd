@@ -84,7 +84,7 @@ func _stockpile() -> void:
 	setup.loadout = [_unit(&"ranger.patrolman")]
 	_rejected(setup.resolve([], [&"D05"]), "D05 requires a Post in the ordinary setup")
 	var activation := setup.resolve([&"B13"])
-	_check(activation.can_start() and activation.tokens == 35 and activation.modifier_points() == -200, "B13 enables a paid opening when no Post is equipped")
+	_check(activation.can_start() and activation.tokens == 75 and activation.modifier_points() == -200, "B13 enables a paid opening when no Post is equipped")
 	setup.loadout.append(post)
 	var paid := setup.loadout[0].duplicate() as DeploymentSpec
 	paid.cost = 121
@@ -115,7 +115,7 @@ func _applicability() -> void:
 	var trivial := E01.duplicate() as BattleEnemyDefinition
 	trivial.escape_penalty = 1
 	setup.stage = _single_stage(trivial)
-	_rejected(setup.resolve([&"B04"]), "A penalty already at the floor has no applicable reduction")
+	_check(setup.resolve([&"B04"]).can_start(), "Safe Extraction can absorb a one-point loss")
 	setup.stage = _single_stage(E11)
 	setup.stage.map = setup.stage.map.duplicate() as BattleMap
 	setup.stage.map.elevated = [Vector2i(1, 4), Vector2i(2, 4)]
@@ -137,15 +137,15 @@ func _applicability() -> void:
 func _stacking() -> void:
 	var setup := _setup()
 	var combined := setup.resolve([&"B02", &"B05", &"B09", &"B13", &"B14", &"B15"], [&"D01", &"D03", &"D14"])
-	_check(combined.can_start() and combined.tokens == 35 and combined.opening.yield_percent == 80, "Compatible yield changes add in percentage points")
+	_check(combined.can_start() and combined.tokens == 75 and combined.opening.yield_percent == 80, "Compatible yield changes add in percentage points")
 	var scout := _from_loadout(combined.entries, &"ranger.scout_sniper")
-	_check(scout.attack_damage == 34 and scout.max_hp == 75 and _unit(&"ranger.scout_sniper").max_hp == 100, "Damage and HP adjust once while source stats remain intact")
+	_check(scout.attack_damage == 34 and scout.max_hp == 85 and _unit(&"ranger.scout_sniper").max_hp == 100, "Damage and HP adjust once while source stats remain intact")
 	_check(is_equal_approx(combined.stage.heat_gain_scale, 1.05) and is_equal_approx(TRIAL.heat_gain_scale, 1.0), "Heat Surge and Fireline add once without modifying base stage data")
 	var expensive := _unit(&"ranger.patrolman").duplicate() as DeploymentSpec
 	expensive.cost = 50
 	var strained := BattleModifiers.new([&"D12"]).deployable(expensive)
 	_check(strained.cost == 55 and BattleModifiers.new([&"D12"]).deployable(_unit(&"ranger.scout_sniper")).cost == 14, "D12 rounds exact multiples and fractional costs correctly")
-	_check(BattleModifiers.new([&"B04", &"D15"]).escape_penalty(5) == 6, "D15 rounds up before applying the B04 reduction")
+	_check(BattleModifiers.new([&"B04", &"D15"]).escape_penalty(5) == 8, "D15 rounds up independently of the shield")
 	var recharge := setup.resolve([&"B07"], [&"D04"])
 	var guard := _from_loadout(recharge.entries, &"ranger.guard_veteran") as RangerSpec
 	_check(is_equal_approx(guard.active_skill.recharge_seconds, 13.0), "Cooldown duration and recovery resolve through separate factors")

@@ -221,7 +221,7 @@ func _update_training_tip() -> void:
 		_board.tutorial_cells = []
 		return
 	var controller := %DeploymentController as Node
-	_tip.text = _coach.prompt(controller.selected_card(), controller.is_choosing_facing())
+	_tip.text = _coach.prompt(controller.selected_card())
 	_board.tutorial_cells = _coach.cells
 
 func _publish_result() -> void:
