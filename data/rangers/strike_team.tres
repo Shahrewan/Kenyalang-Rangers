@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Growth"]
 script = ExtResource("GrowthScript")
 hp = 125
-attack_damage = 22
+attack_damage = 29
 field_damage = 96
 arrival_damage_step = 48
 
@@ -18,7 +18,7 @@ label = "Strike Team"
 ranger_class = 3
 kind = 1
 max_hp = 100
-attack_damage = 18
+attack_damage = 24
 attack_seconds = 2.0
 recruitment_stage = &"C2-06"
 cost = 16

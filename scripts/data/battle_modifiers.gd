@@ -79,8 +79,7 @@ func enemy(source: BattleEnemyDefinition) -> BattleEnemyDefinition:
 func escape_penalty(base: int) -> int:
 	if base <= 0:
 		return base
-	var penalty := ceili(base * scale(&"escape_increase_percent"))
-	return maxi(1, roundi(penalty * scale(&"escape_reduction_percent")))
+	return ceili(base * scale(&"escape_increase_percent"))
 
 func stage(base: BattleStage) -> BattleStage:
 	if ids.is_empty():

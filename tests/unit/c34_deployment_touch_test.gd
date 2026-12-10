@@ -130,7 +130,7 @@ func _first_contact() -> void:
 	_touch(scout_at, 0, true)
 	_touch(_at(field, Vector2i(5, 2)), 0, false)
 	await _layout()
-	_check(state.placed.has(SCOUT) and not controller._facing_picker.visible, "A fast Scout drop commits even without a delivered motion event")
+	_check(state.placed.has(SCOUT), "A fast Scout drop commits even without a delivered motion event")
 	_advance(field, 1800)
 	var before := state.tokens
 	var anchor := Vector2i(6, 3)
@@ -140,50 +140,13 @@ func _first_contact() -> void:
 	_touch(ground, 0, true)
 	_touch(ground, 0, false)
 	await _layout()
-	_check(controller.is_choosing_facing() and controller._pending_facing == 0 and state.tokens == before,
-		"The melee tap shortcut still waits for a direction and confirmation without spending")
-	await _tap(controller._dismiss_facing)
-	audio.clear()
-	await _drop(field, PATROL, anchor, 0.29)
-	_check(not audio.has("combat_deploy"), "Pending melee touch never cues deployment")
-	_check(controller._facing_picker.visible and controller._deploy_button.disabled and controller._pending_facing == 0
-		and field._board.preview_coverage().is_empty(), "Right-half drop asks for an explicit choice with no ghost direction selected")
-	_check(state.tokens == before and state.cooldown_ticks(PATROL) == 0 and not state.occupancy.has(anchor),
-		"Pending melee placement consumes no Tokens, cooldown or occupied cell")
-	var advancing := field.battle.clock.tick
-	_advance(field, advancing + 2)
-	_check(field.battle.clock.tick == advancing + 2, "Facing selection continues normal combat time")
-	await _tap(controller._face_right)
-	_check(field._board.preview_coverage() == [anchor + Vector2i.RIGHT] and field._board.preview_facing == 1
-		and controller._face_right.button_pressed, "Right option mirrors the ghost and highlights the right attack tile")
-	await _capture("face-right")
-	await _tap(controller._face_left)
-	_check(audio.count("combat_facing_select") == 2 and not audio.has("combat_deploy"), "Each changed direction cues a detent only")
-	_check(field._board.preview_coverage() == [anchor + Vector2i.LEFT] and field._board.preview_facing == -1
-		and controller._face_left.button_pressed and not controller._face_right.button_pressed,
-		"Left option changes preview and selected button before confirmation")
-	await _capture("face-left")
-	await _tap(controller._dismiss_facing)
-	_check(audio.has("ui_cancel") and not audio.has("combat_deploy"), "Cancel gives feedback without a committed cue")
-	_check(not controller._facing_picker.visible and state.tokens == before and not state.occupancy.has(anchor),
-		"Cancel clears the ghost without a charge")
-	await _drop(field, PATROL, anchor)
-	field.request_back()
-	_check(not controller._facing_picker.visible and not state.clock.paused, "Android Back closes pending choices before pausing")
-	await _drop(field, PATROL, anchor)
-	await _tap(controller._face_left)
+	_check(state.placed.has(PATROL) and state.tokens == before - state.placed[PATROL].paid_cost
+		and state.cooldown_ticks(PATROL) == CombatClock.ticks_for(38), "A native melee tap commits once with the new cooldown")
+	_check(audio.count("combat_deploy") == 1 and not audio.has("combat_facing_select"), "A melee tap emits one deploy cue")
 	field.suspend_interaction()
-	_check(not controller._facing_picker.visible and state.clock.paused and field._board.preview_spec == null
-		and state.tokens == before, "Suspending clears pending placement and opens safe pause")
+	_check(state.clock.paused and field._board.preview_spec == null, "Suspending clears the preview and opens safe pause")
 	await _capture("pause")
 	await _tap(_button(field, "ResumeOperation"))
-	await _drop(field, PATROL, anchor)
-	await _tap(controller._face_left)
-	await _tap(controller._deploy_button)
-	_check(audio.count("combat_deploy") == 1, "Real facing confirmation emits exactly one committed cue")
-	_check(state.placed.has(PATROL) and state.placed[PATROL].facing == -1
-		and state.tokens == before - state.placed[PATROL].paid_cost and state.cooldown_ticks(PATROL) > 0,
-		"Confirm spends exactly once and locks the explicitly selected facing")
 	await _capture("deployed")
 	for frame in 24000:
 		if state.clock.dialogue_open:
@@ -221,9 +184,6 @@ func _all_deployables() -> void:
 	var skin := FirstContactSkin.new()
 	controller.illustrate(skin)
 	await _layout()
-	var directional: Array[StringName] = [
-		&"ranger.patrolman", &"ranger.guard_veteran", &"ranger.barricade_ops",
-	]
 	for spec: DeploymentSpec in roster.entries:
 		field._restart()
 		field._board.illustrate_first_contact(skin, field.stage.stage_id)
@@ -235,44 +195,18 @@ func _all_deployables() -> void:
 		if tile == DeploymentState.NO_CELL:
 			continue
 		await _drop(field, spec.id, tile)
-		var needs_facing := spec.id in directional
-		_check(controller._facing_picker.visible == needs_facing, "%s follows its exact directional or direct role" % spec.label)
-		if needs_facing:
-			_check(state.tokens == tokens and not state.occupancy.has(tile) and state.cooldown_ticks(spec.id) == 0,
-				"%s pending placement is transactional" % spec.label)
-			await _tap(controller._face_right)
-			if spec.kind == DeploymentSpec.Kind.GROUND_PAIR:
-				_check(field._board.preview_coverage() == [tile + Vector2i(2, 0)], "Barricade Ops covers the tile beyond its second ground cell")
-				state.tokens = 0
-				await _tap(controller._deploy_button)
-				_check(state.occupancy.is_empty() and state.tokens == 0 and "Need" in controller._hint.text,
-					"Confirm revalidates affordability after the pending placement")
-				state.tokens = tokens
-				await _drop(field, spec.id, tile)
-				await _tap(controller._face_right)
-				var other := DeployableLevels.definition(PATROL)
-				_check(state.deploy(other, tile + Vector2i.RIGHT, -1).is_empty(), "Fixture uses a legal Patrolman to invalidate the second cell")
-				var after_other := state.tokens
-				await _tap(controller._deploy_button)
-				_check(state.occupancy.size() == 1 and state.tokens == after_other and not state.placed.has(spec.id),
-					"Confirm revalidates the entire footprint and preserves its existing occupant")
-				state.retreat(PATROL)
-				state.tokens = tokens
-				await _drop(field, spec.id, tile)
-				await _tap(controller._face_right)
-			await _tap(controller._deploy_button)
 		var placement: DeploymentState.Placement = state.placed.get(state.interaction_id(tile))
 		_check(placement != null and placement.spec.id == spec.id and
 			state.occupancy.size() == spec.footprint(tile).size() + spec.reserved(tile).size()
-			and state.tokens == tokens - placement.paid_cost and placement.facing == 1,
-			"%s commits one exact cost, facing and footprint" % spec.label)
+			and state.tokens == tokens - placement.paid_cost,
+			"%s commits one exact cost and footprint" % spec.label)
 		if spec.id == POST and placement != null:
 			_check(state.posts_deployed == 1 and placement.paid_cost == 0 and state.build_ticks_left(placement.id) == 0,
 				"First Logistics Post remains free and instant")
 		elif spec.id == STRIKE and placement != null:
 			var remaining := state.tokens
 			await _drop(field, spec.id, tile)
-			_check(not controller._facing_picker.visible and state.tokens == remaining and "Ready to deploy" in controller._hint.text,
+			_check(state.tokens == remaining and "Ready to deploy" in controller._hint.text,
 				"Repeated drop during the type cooldown provides feedback and spends nothing")
 	field.free()
 	await process_frame

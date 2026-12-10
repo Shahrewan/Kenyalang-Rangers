@@ -50,8 +50,10 @@ func _init(stage: BattleStage, entries: Array[DeploymentSpec], state: Deployment
 
 func error(modifier: BattleModifier) -> String:
 	match modifier.applies_to:
-		Scope.WAVES:
-			return _unless(_stage.opening_delay_seconds > 0 or _timed_rest(0.0), "Requires time before a populated wave.")
+		Scope.INTEGRITY_SHIELDS:
+			var ordinary_escape := _encounters.any(func(item: Encounter) -> bool:
+				return not item.enemy.escape_causes_defeat and item.enemy.enemy_id != _stage.capture_boss_id and item.enemy.escape_penalty > 0)
+			return _unless(ordinary_escape or (_has_heat() and _stage.heat_integrity_loss > 0), "Requires ordinary escape or Heat damage to Integrity.")
 		Scope.HEAT:
 			return _unless(_has_heat(), "Requires a Heat-enabled map and an enemy that generates Heat.")
 		Scope.CONCEALED:
@@ -163,8 +165,6 @@ func _ranger_damage(spec: DeploymentSpec) -> bool:
 func _reachable_enemy(spec: DeploymentSpec, within: Array[Vector2i] = []) -> bool:
 	for anchor: Vector2i in _spots[spec]:
 		var covered := _state.coverage(spec, anchor, -1)
-		if spec.requires_facing():
-			covered.append_array(_state.coverage(spec, anchor, 1))
 		for item in _encounters:
 			if spec is RangerSpec and spec.technological_only and not item.enemy.technological:
 				continue

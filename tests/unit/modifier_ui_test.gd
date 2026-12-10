@@ -59,7 +59,7 @@ func _story(app: Control) -> void:
 	for i in 301:
 		field.battle.clock.advance_frame()
 	field._refresh()
-	_check(field.get_node("%ReconNotice").visible and "5 s" in field.get_node("%ReconNotice").text and field.battle.active.is_empty(), "The field HUD shows recon before the first spawn")
+	_check(field.battle.effects.amount(&"recon_enemy_count") == 10 and field.battle.active.is_empty(), "Trail Recon is active before the first spawn")
 	field.battle.clock.paused = true
 	field._abandon()
 	app.show_story()
@@ -115,7 +115,7 @@ func _trial(app: Control) -> void:
 	_button(app, "StartOperation").pressed.emit()
 	field = app._screen as BattleScene
 	field.set_physics_process(false)
-	_check(field.battle.deployment.tokens == 35 and field.battle.deployment.rules.yield_percent == 90 and field.battle.effects.amount(&"disable_skills") == 1, "Second trial consumes Requisition and Silent Mobilization together")
+	_check(field.battle.deployment.tokens == 75 and field.battle.deployment.rules.yield_percent == 90 and field.battle.effects.amount(&"disable_skills") == 1, "Second trial consumes Requisition and Silent Mobilization together")
 	_check(app._campaign_progress.snapshot().chaos.personal_best == 0 and app._campaign_progress.funds() == CampaignSave.STARTING_FUNDS, "Modifier trial leaves the persistent wallet and Chaos records intact")
 
 func _button(app: Control, id: String) -> BaseButton:

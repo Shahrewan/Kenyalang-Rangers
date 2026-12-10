@@ -42,20 +42,11 @@ func draw_ground() -> void:
 			_board.draw_texture_rect(_skin.region("terrain", row.region), rect, false)
 			for edge: String in row.exposed_edge_art:
 				_board.draw_texture_rect(_skin.region("terrain", edge), rect, false)
-	var forecast: Array[Vector2i] = []
-	if _board.battle != null:
-		forecast = _board.battle.recon_entries()
 	for gate: Dictionary in layout.entries:
 		var at := Vector2i(FirstContactSkin.vector(gate.cell))
 		if at not in map.spawns:
 			continue
 		_turn(_assets.texture(gate.texture), at, FirstContactSkin.vector(gate.outgoing).angle(), cell)
-		if at in forecast:
-			_board.draw_rect(_tile(at).grow(-2.0), Color("#e8b957"), false, 3.0)
-			var marker := _assets.effect("entry_recon")
-			if marker != null:
-				_board.draw_texture_rect(marker, Rect2(_board.cell_center(at) - Vector2.ONE * cell * 0.44,
-					Vector2.ONE * cell * 0.33), false)
 	_board.draw_texture_rect(_skin.region("terrain", layout.exit.region), _tile(map.tunnel), false)
 	_woodland("ground")
 	_woodland("behind_actors")

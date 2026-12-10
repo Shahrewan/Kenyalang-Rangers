@@ -224,8 +224,9 @@ func _fight(operation: StoryOperation, plan: OperationPlan, progress: CampaignPr
 		elif sim.clock.tick % 30 == 0:
 			if _deploy(sim, resolved.entries) and first_ranger < 0 and _orders.back().ranger:
 				first_ranger = sim.clock.tick
+		if sim.clock.tick % 30 == 0:
 			skills += _skills(sim)
-			if _expanded:
+			if _expanded and not scripted:
 				_cycle_specialists(sim)
 		if _spawned.is_empty():
 			preparation_tokens = sim.deployment.tokens
@@ -364,14 +365,12 @@ func _deploy(sim: BattleSimulation, entries: Array[DeploymentSpec]) -> bool:
 		for cell: Vector2i in cells:
 			if not state.footprint_error(spec, cell).is_empty():
 				continue
-			for side in ([-1, 1] if spec.requires_facing() else [-1]):
-				var coverage := state.coverage(spec, cell, side)
-				var score := weight + _site_score(spec, coverage, cell, sim)
-				if score >= 0.0 and score > best:
-					best = score
-					choice = spec
-					destination = cell
-					facing = side
+			var coverage := state.coverage(spec, cell, facing)
+			var score := weight + _site_score(spec, coverage, cell, sim)
+			if score >= 0.0 and score > best:
+				best = score
+				choice = spec
+				destination = cell
 	if choice == null or not state.deploy(choice, destination, facing).is_empty():
 		return false
 	_orders.append({"id": choice.id, "ranger": choice.is_ranger(), "cell": [destination.x, destination.y], "facing": facing, "at": sim.clock.tick})
@@ -461,7 +460,6 @@ func _site_score(spec: DeploymentSpec, coverage: Array[Vector2i], cell: Vector2i
 					path_proximity += 1.0
 		return -path_proximity * 0.45 - cell.x * 0.03
 	var score := 0.0
-	var correctly_facing := not spec.requires_facing()
 	for route: BattleRoute in sim._stage.routes:
 		for index in range(1, route.cells.size()):
 			if route.cells[index] in coverage:
@@ -475,9 +473,6 @@ func _site_score(spec: DeploymentSpec, coverage: Array[Vector2i], cell: Vector2i
 					entry = mini(entry, index)
 			if entry < route.cells.size() and route.cells[entry - 1] in coverage:
 				score += float(route.cells.size() - entry) * 1.7 if (_tactical and sim._stage.heat_capacity > 0.0) or _frontline or _late_policy == "convoy" else float(entry) * 0.6
-				correctly_facing = true
-	if not correctly_facing:
-		return -1000.0
 	if spec.id == MEDIC:
 		for unit: DeploymentState.Placement in sim.deployment.placed.values():
 			if unit.spec.is_ranger() and unit.anchor in coverage:
@@ -521,7 +516,7 @@ func _cycle_specialists(sim: BattleSimulation) -> void:
 	for unit: DeploymentState.Placement in state.placed.values():
 		var withdraw := false
 		match unit.spec.id:
-			TRACKER: withdraw = unit.net_landed and unit.blocking_count == 0 and unit.next_attack_tick <= sim.clock.tick
+			TRACKER: withdraw = unit.net_targets > 0 and unit.blocking_count == 0 and unit.next_attack_tick <= sim.clock.tick
 			SABOTEUR:
 				withdraw = unit.hp * 3 < unit.spec.max_hp and sim.active.values().any(
 					func(enemy: BattleEnemy) -> bool: return unit.distance_to(enemy.grid_cell()) <= 1)

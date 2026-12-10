@@ -16,9 +16,9 @@ const ENDPOINTS := {
 	"combat_medic": [[110, 0, 24, 0, 0, 0, 0, 65], [138, 0, 29, 0, 0, 0, 0, 78]],
 	"kenyalang_seer": [[120, 13, 0, 0, 0, 0, 0, 0], [150, 16, 0, 0, 0, 0, 0, 0]],
 	"outpost_mechanic": [[140, 10, 0, 20, 0, 0, 0, 0], [175, 12, 0, 24, 0, 0, 0, 0]],
-	"woods_tracker": [[100, 22, 0, 0, 22, 0, 0, 0], [125, 26, 0, 0, 26, 0, 0, 0]],
-	"saboteurist": [[130, 18, 0, 0, 20, 0, 0, 0], [163, 22, 0, 0, 24, 0, 0, 0]],
-	"strike_team": [[100, 18, 0, 0, 80, 40, 0, 0], [125, 22, 0, 0, 96, 48, 0, 0]],
+	"woods_tracker": [[100, 25, 0, 0, 22, 0, 0, 0], [125, 30, 0, 0, 26, 0, 0, 0]],
+	"saboteurist": [[130, 21, 0, 0, 20, 0, 0, 0], [163, 25, 0, 0, 24, 0, 0, 0]],
+	"strike_team": [[100, 24, 0, 0, 80, 40, 0, 0], [125, 29, 0, 0, 96, 48, 0, 0]],
 }
 const SCOUT := &"ranger.scout_sniper"
 const PATROL := &"ranger.patrolman"
@@ -138,12 +138,12 @@ func _test_combat(spec: RangerSpec, expected: Array[int], tag: String) -> void:
 		SCOUT:
 			_scout(battle, target, expected, tag)
 		&"ranger.guard_veteran":
-			var neighbor := _enemy(battle, Vector2i(4, 1))
+			var neighbor := _enemy(battle, target.grid_cell())
 			_check(unit.skill_charges == 4 and battle.tap_unit(spec.id) and unit.skill_charges == 3
 				and neighbor.hp == 500 - expected[6] and target.hp == 500 - ordinary - expected[6]
-				and target.stunned_until == battle.clock.tick + 60 and unit.skill_recharge_tick == battle.clock.tick + 780
+				and target.stunned_until == battle.clock.tick + 30 and unit.skill_recharge_tick == battle.clock.tick + 780
 				and unit.next_attack_tick == battle.clock.tick + 120,
-				tag + " scales frontal skill damage and preserves stun, charges and cadence")
+				tag + " scales same-tile skill damage and uses a half-second stun")
 		&"ranger.crowd_controller":
 			var neighbor := _enemy(battle, Vector2i(1, 1))
 			_check(battle.tap_unit(spec.id) and neighbor.hp == 500 - expected[6]
@@ -169,8 +169,8 @@ func _test_combat(spec: RangerSpec, expected: Array[int], tag: String) -> void:
 			_check(target.tech_interference_until > battle.clock.tick and state.retreat(spec.id)
 				and target.hp == 500 - ordinary - expected[4] and neighbor.hp == 500 - expected[4]
 				and target.stunned_until == battle.clock.tick + 120 and neighbor.stunned_until == 0
-				and state.tokens == before + 6 and state.cooldown_ticks(spec.id) == 840,
-				tag + " scales retreat damage while keeping interference, stun, refund and cooldown")
+				and state.tokens == before and state.cooldown_ticks(spec.id) == 840,
+				tag + " scales early retreat damage and stun without granting a refund")
 
 func _scout(battle: BattleSimulation, target: BattleEnemy, expected: Array[int], tag: String) -> void:
 	var unit := battle.deployment.placed[SCOUT]
@@ -191,7 +191,7 @@ func _medic(battle: BattleSimulation, spec: RangerSpec, expected: Array[int], ta
 	var state := battle.deployment
 	state.deploy(DeployableLevels.definition(PATROL), GROUND, 1)
 	var ally := state.placed[PATROL]
-	var enemy := _enemy(battle, Vector2i(1, 1))
+	var enemy := _enemy(battle, Vector2i(0, 1))
 	state.receive_hit(PATROL, 160, EnemyAttackProfile.Kind.RANGED)
 	_advance(battle, 1)
 	var before := ally.hp
@@ -241,6 +241,7 @@ func _tracker(spec: RangerSpec, damage: int, tag: String) -> void:
 	var target := _enemy(battle, Vector2i(8, 3))
 	target.definition.danger = 4
 	var nearby := _enemy(battle, Vector2i(9, 3))
+	_enemy(battle, Vector2i(7, 3))
 	var aerial := _enemy(battle, Vector2i(8, 3))
 	aerial.definition.aerial = true
 	aerial.definition.danger = 5

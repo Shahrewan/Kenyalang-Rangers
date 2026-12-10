@@ -412,3 +412,11 @@ The owner directed active skill indicators to be compact orbs beside the charact
 
 - Woods Tracker, Saboteurist and Strike Team deploy without choosing a facing. Their ground basic attacks reach their footprint and every adjacent tile, including diagonals, with their existing target restrictions, damage and cadence. Patrolman, Guard Veteran and Barricade Ops keep their directional placement and forward coverage.
 - Tapping a deployed unit arms its targeted skill. A clean tap on an eligible tile immediately casts it. The **Cancel** button dismisses targeting without spending the charge or kit. The normal skill validator checks the target at the time of the tap. [Verification](../qa/SPECIALIST_MELEE_AND_TARGETING.md)
+
+### Combat balance · 2026-12-10
+
+- Add 10 combat seconds to non-Specialist Ranger and Facility redeploy cooldowns. The free first Logistics Post still skips its cooldown. Melee deploys directly and hits every eligible enemy on the closest target tile in radial range.
+- K9 Ranger blocks two. Guard Veteran's Stun prod lasts 0.5 s. Woods Tracker, Saboteurist and Strike Team gain basic damage. Tracker's net must catch at least three foes for the retreat refund. Saboteurist must reach radius four at six combat seconds.
+- An active Outpost Mechanic grants +15% Facility output within repair range. Use the strongest Mechanic effect. Output includes damage, slow, healing, Token yield, cooldown reduction, detection, Heat control, discounts and zone strengths. Build times, pulse intervals and placement footprints retain their authored values.
+- Scout Sniper alone mounts Sentry Tower for +1 attack range and 90% attack rate. Siege destruction defeats the mounted Scout.
+- Trail Reconnaissance halves the maximum HP of the first ten arrivals after other enemy HP tuning, including reinforcements in arrival order. Safe Extraction Plan absorbs three ordinary escape or Heat losses, one shield per event. Fatal escape objectives still end the operation. Field Endurance raises Ranger HP by 25%. Emergency Requisition supplies 75 extra starting Tokens with the existing Post yield penalty.

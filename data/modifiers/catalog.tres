@@ -7,10 +7,10 @@
 script = ExtResource("2")
 id = &"B01"
 display_name = "Trail Reconnaissance"
-description = "Warns of entry points up to 5 combat seconds before a wave."
+description = "The first 10 enemies spawn with 50% less maximum HP."
 chaos_points = -100
-applies_to = 0
-effects = Dictionary[StringName, float]({&"recon_seconds": 5.0})
+applies_to = 15
+effects = Dictionary[StringName, float]({&"recon_enemy_count": 10.0, &"recon_hp_percent": -50.0})
 
 [sub_resource type="Resource" id="B02"]
 script = ExtResource("2")
@@ -34,10 +34,10 @@ effects = Dictionary[StringName, float]({&"reveal_seconds": 3.0})
 script = ExtResource("2")
 id = &"B04"
 display_name = "Safe Extraction Plan"
-description = "Ordinary escape Integrity loss −25%, minimum 1. Escapes still count."
+description = "Absorbs the full Integrity loss from the next 3 ordinary escapes or Heat overflows. Escapes still count."
 chaos_points = -100
-applies_to = 3
-effects = Dictionary[StringName, float]({&"escape_reduction_percent": -25.0})
+applies_to = 24
+effects = Dictionary[StringName, float]({&"integrity_shields": 3.0})
 
 [sub_resource type="Resource" id="B05"]
 script = ExtResource("2")
@@ -79,10 +79,10 @@ effects = Dictionary[StringName, float]({&"weakness_damage_percent": 20.0})
 script = ExtResource("2")
 id = &"B09"
 display_name = "Field Endurance"
-description = "Ranger maximum HP +15%."
+description = "Ranger maximum HP +25%."
 chaos_points = -100
 applies_to = 8
-effects = Dictionary[StringName, float]({&"ranger_hp_percent": 15.0})
+effects = Dictionary[StringName, float]({&"ranger_hp_percent": 25.0})
 
 [sub_resource type="Resource" id="B10"]
 script = ExtResource("2")
@@ -115,10 +115,10 @@ effects = Dictionary[StringName, float]({&"brace_charges": 1.0})
 script = ExtResource("2")
 id = &"B13"
 display_name = "Emergency Requisition"
-description = "Start with 35 more Tokens. Logistics Post yield −30%."
+description = "Start with 75 more Tokens. Logistics Post yield −30%."
 chaos_points = -200
 applies_to = 12
-effects = Dictionary[StringName, float]({&"opening_tokens": 35.0, &"post_yield_percent": -30.0})
+effects = Dictionary[StringName, float]({&"opening_tokens": 75.0, &"post_yield_percent": -30.0})
 
 [sub_resource type="Resource" id="B14"]
 script = ExtResource("2")

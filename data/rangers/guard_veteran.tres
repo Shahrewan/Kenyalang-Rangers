@@ -11,7 +11,7 @@ effect = 2
 max_charges = 4
 recharge_seconds = 13.0
 damage = 46
-status_seconds = 1.0
+status_seconds = 0.5
 
 [sub_resource type="Resource" id="Growth"]
 script = ExtResource("GrowthScript")
@@ -23,7 +23,7 @@ skill_damage = 55
 script = ExtResource("1")
 growth = SubResource("Growth")
 id = &"ranger.guard_veteran"
-redeploy_seconds = 32.0
+redeploy_seconds = 42.0
 label = "Guard Veteran"
 recruitment_stage = &"C1-03"
 cost = 16
@@ -33,5 +33,4 @@ attack_seconds = 2.0
 block_capacity = 1
 attack_range = 2
 skill = 1
-attack_pattern = 2
 active_skill = SubResource("StunProd")

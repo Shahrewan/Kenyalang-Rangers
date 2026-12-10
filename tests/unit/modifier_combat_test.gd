@@ -29,20 +29,17 @@ func _recon_reveal_and_waves() -> void:
 	stage.opening_delay_seconds = 8.0
 	stage.waves = [_wave([_group(SMOKE, 0), _group(E01, 1)], 10.0), _wave([_group(E01, 1)])]
 	var battle := _battle(stage, [&"B01", &"B03", &"D06", &"D07", &"D13"])
-	_frames(battle, 180)
-	_check(battle.recon_entries().is_empty(), "Recon does not announce early")
-	_frames(battle, 1)
-	_check(battle.recon_entries() == stage.map.spawns and battle.recon_seconds_left() == 5, "Recon identifies both actual entry gates at five combat seconds")
+	_frames(battle, 181)
 	battle.clock.paused = true
 	_frames(battle, 60)
 	battle.clock.dialogue_open = true
 	battle.clock.paused = false
 	_frames(battle, 60)
-	_check(battle.clock.tick == 181 and battle.recon_seconds_left() == 5 and battle.active.is_empty(), "Pause and dialogue freeze recon and the incoming wave")
+	_check(battle.clock.tick == 181 and battle.active.is_empty(), "Pause and dialogue freeze the incoming wave")
 	battle.clock.dialogue_open = false
 	_frames(battle, 300)
 	var infiltrator := battle.active[1]
-	_check(battle.recon_entries().is_empty() and infiltrator.is_targetable(battle.clock.tick) and infiltrator.revealed_until == 661, "First arrival clears recon and gets a three-second reveal")
+	_check(infiltrator.hp == 75 and infiltrator.is_targetable(battle.clock.tick) and infiltrator.revealed_until == 661, "First arrival has half HP and a three-second reveal")
 	_check(infiltrator.smoke_until == 751, "D06 extends the actual initial smoke by two seconds")
 	_frames(battle, 95)
 	_check(battle.active.size() == 1, "D13 still respects the modified arrival interval")
@@ -55,9 +52,17 @@ func _recon_reveal_and_waves() -> void:
 	battle.defeat_enemy(1)
 	battle.defeat_enemy(2)
 	_frames(battle, 359)
-	_check(battle.active.is_empty() and battle.recon_entries() == [Vector2i(0, 3)], "Next populated wave warns at the retained rest and correct gate")
+	_check(battle.active.is_empty(), "No enemy arrives before the second wave rest ends")
 	_frames(battle, 1)
-	_check(battle.active.size() == 1 and battle.wave_number == 2, "D07 shortens the ten-second rest to six combat seconds")
+	_check(battle.active.size() == 1 and battle.wave_number == 2 and battle.active[3].hp == 50,
+		"D07 shortens the rest and Recon continues counting across waves")
+	var count_stage := _stage(E01)
+	count_stage.waves[0].groups[0].count = 11
+	count_stage.waves[0].groups[0].interval_seconds = 0.0
+	var counted := _battle(count_stage, [&"B01", &"D08"])
+	_frames(counted, 11)
+	_check(counted.active[1].hp == 58 and counted.active[10].hp == 58 and counted.active[11].hp == 115,
+		"Recon halves the tuned HP of exactly the first ten arrivals")
 
 func _damage_and_speed() -> void:
 	var battle := _battle(_stage(E01), [&"B05", &"B06", &"B09", &"B14", &"D03", &"D12"], 120)
@@ -65,7 +70,7 @@ func _damage_and_speed() -> void:
 	battle.deployment.deploy(scout, Vector2i(1, 0), -1)
 	_frames(battle, 1)
 	var soldier := battle.deployment.placed[scout.id]
-	_check(battle.deployment.tokens == 106 and soldier.hp == 75, "Effective D12 cost and shifted HP are used in the actual drop")
+	_check(battle.deployment.tokens == 106 and soldier.hp == 85, "Effective D12 cost and shifted HP are used in the actual drop")
 	_check(battle.active[1].hp == 66 and soldier.next_attack_tick == 109, "B05 and B14 raise real damage and B06 changes the next auto-attack")
 	_check(soldier.spec.attack_range == DeployableLevels.definition(scout.id).attack_range, "Damage and HP effects preserve attack geometry")
 	var aerial := _battle(_stage(DRONE), [&"D02", &"D08", &"D11"])
@@ -100,17 +105,17 @@ func _cooldown_and_silence() -> void:
 	building.stock = 1
 	_check(state.placed[guard.id].skill_charges == 0 and not silent.tap_ranger(guard.id) and "Silent Mobilization" in state.last_skill_error, "B15 blocks Ranger skills and grants no charges")
 	_check(not silent.tap_unit(cabin.id) and state.armed.is_empty() and building.stock == 1, "B15 blocks a Facility skill before arming or spending stock")
-	_check(state.retreat(guard.id) and state.cooldown_ticks(guard.id) == 1248, "B15 applies the 35% shorter redeploy cooldown")
-	_check(state.cooldown_ticks(cabin.id) == 1716 and state.build_ticks_left(cabin.id) == 360, "Facility cooldown shortens while construction time stays fixed")
+	_check(state.retreat(guard.id) and state.cooldown_ticks(guard.id) == 1638, "B15 applies the 35% shorter redeploy cooldown")
+	_check(state.cooldown_ticks(cabin.id) == 2106 and state.build_ticks_left(cabin.id) == 360, "Facility cooldown shortens while construction time stays fixed")
 
 func _logistics_and_siege() -> void:
 	var quiet := _stage(E01)
 	quiet.opening_delay_seconds = 40.0
 	var mixed := _battle(quiet, [&"B13", &"B15", &"D01"])
 	var post := _unit(mixed, &"facility.logistics_post")
-	_check(mixed.deployment.tokens == 35 and mixed.deployment.deploy(post, Vector2i(1, 0), 1).is_empty(), "B13's extra Tokens reach the live opening")
+	_check(mixed.deployment.tokens == 75 and mixed.deployment.deploy(post, Vector2i(1, 0), 1).is_empty(), "B13's extra Tokens reach the live opening")
 	_frames(mixed, 600)
-	_check(mixed.deployment.tokens == 43, "Requisition, Silent Mobilization and Thin Supply Line resolve to eight Tokens per payout")
+	_check(mixed.deployment.tokens == 83, "Requisition, Silent Mobilization and Thin Supply Line resolve to eight Tokens per payout")
 
 	var siege_stage := _stage(SIEGE)
 	var battle := _battle(siege_stage, [&"D09", &"D10"], 100)
@@ -148,6 +153,8 @@ func _support_and_weakness() -> void:
 	_check(unit.brace_charges == 0 and unit.knocked_down_until == 0, "B12 ignores the first actual Knockdown")
 	_frames(battle, 450)
 	_check(unit.knocked_down_until > battle.clock.tick, "The second Knockdown affects the same placement")
+	enemy.definition = enemy.definition.duplicate() as BattleEnemyDefinition
+	enemy.definition.tiles_per_second = 0.0
 	state.retreat(blocker.id)
 	_frames(battle, CombatClock.ticks_for(blocker.redeploy_seconds))
 	state.deploy(blocker, Vector2i(2, 1), -1)
@@ -194,7 +201,18 @@ func _heat_and_escape() -> void:
 	_check(is_equal_approx(battle.heat, IGNITION.heat_per_second * CombatClock.STEP_SECONDS * 1.05 * 0.60), "Heat modifiers combine once before Firebreak's runtime multiplier")
 	var normal := _battle(_stage(E01), [&"B04", &"D15"])
 	_escape(normal)
-	_check(normal.escaped == 1 and normal.integrity == 89 and not normal.is_perfect(), "The reduced ordinary penalty still records an escape")
+	_check(normal.escaped == 1 and normal.integrity == 100 and normal.integrity_shields == 2 and not normal.is_perfect(), "A shield absorbs the full ordinary penalty while recording the escape")
+	var protected := _battle(heated, [&"B04"])
+	for expected in [2, 1, 0]:
+		protected.lose_integrity(10)
+		_check(protected.integrity == 100 and protected.integrity_shields == expected, "Each loss uses exactly one shield")
+	protected.lose_integrity(10)
+	_check(protected.integrity == 90, "The fourth loss damages Integrity")
+	var heat_shield := _battle(heated, [&"B04"])
+	heat_shield.heat = heated.heat_capacity
+	_frames(heat_shield, 421)
+	_check(heat_shield.integrity == 100 and heat_shield.integrity_shields == 2 and heat_shield.heat == 0,
+		"Actual Heat overflow consumes a shield and resets Heat")
 	var fatal := _battle(_stage(FATAL), [&"B04", &"D15"])
 	_escape(fatal)
 	_check(fatal.integrity == 0 and fatal.fatal_escape_id == FATAL.enemy_id and fatal.outcome == BattleSimulation.Outcome.LOST, "Safe Extraction cannot soften a fatal escape")

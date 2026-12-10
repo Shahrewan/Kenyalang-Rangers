@@ -18,6 +18,7 @@ signal ranger_withdrew(unit: Placement)
 signal post_paid(unit: Placement)
 
 const NO_CELL := Vector2i(-1, -1)
+const SCOUT_ID := &"ranger.scout_sniper"
 
 class Placement:
 	var id: StringName
@@ -27,7 +28,7 @@ class Placement:
 	var stock := 0
 	var arrival_tick := 0
 	var arrival_rank := 0
-	var net_landed := false
+	var net_targets := 0
 	var interference_radius := 0
 	var next_utility_tick := 0
 	var records_enhanced: bool
@@ -189,13 +190,13 @@ func _advance(tick: int, _seconds: float) -> void:
 				present_skill_readiness(unit)
 		if not unit.spec.logistics_post or tick < unit.next_payout_tick:
 			continue
-		var amount := unit.yield_remainder + rules.post_yield_numerator(unit.spec.level)
-		var produced := floori(float(amount) / LogisticsRules.YIELD_DENOMINATOR)
+		var amount := unit.yield_remainder + rules.post_yield_numerator(unit.spec.level) * facility_output_percent(unit, tick)
+		var produced := floori(float(amount) / (100 * LogisticsRules.YIELD_DENOMINATOR))
 		tokens += produced
 		if produced > 0:
 			tokens_produced.emit()
 			post_paid.emit(unit)
-		unit.yield_remainder = amount % LogisticsRules.YIELD_DENOMINATOR
+		unit.yield_remainder = amount % (100 * LogisticsRules.YIELD_DENOMINATOR)
 		unit.next_payout_tick += LogisticsRules.PAYOUT_TICKS
 
 func present_skill_readiness(unit: Placement) -> void:
@@ -306,7 +307,7 @@ func _completed_tower(anchor: Vector2i) -> Placement:
 	return unit if unit.facility.role == FacilitySpec.Role.SENTRY_TOWER else null
 
 func _mountable_tower(spec: DeploymentSpec, anchor: Vector2i) -> Placement:
-	if spec.kind != DeploymentSpec.Kind.ELEVATED or spec.attack_damage <= 0:
+	if spec.id != SCOUT_ID:
 		return null
 	var tower := _completed_tower(anchor)
 	return tower if tower != null and tower.mounted_ranger.is_empty() else null
@@ -329,8 +330,8 @@ func _release_cells(id: StringName, unit: Placement) -> void:
 		tower.mounted_ranger = &""
 	var mounted: Placement = placed.get(unit.mounted_ranger)
 	if mounted != null:
-		mounted.mount_tower = &""
-		occupancy[unit.anchor] = unit.mounted_ranger
+		mounted.hp = 0
+		retreat(mounted.id)
 	placed.erase(id)
 	if armed == id:
 		cancel_skill()
@@ -392,34 +393,46 @@ func _restore_hp(unit: Placement, amount: int) -> int:
 		hp_restored.emit()
 	return restored
 
-func coverage(spec: DeploymentSpec, anchor: Vector2i, facing: int, placement_id := &"") -> Array[Vector2i]:
+func coverage(spec: DeploymentSpec, anchor: Vector2i, _facing: int, placement_id := &"") -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
-	var reach := spec.attack_range
+	var reach := _attack_reach(spec, anchor, placement_id)
 	if reach <= 0:
 		return cells
-	if spec.kind == DeploymentSpec.Kind.ELEVATED and spec.attack_damage > 0:
-		var tower := _completed_tower(anchor)
-		if tower != null and (tower.mounted_ranger.is_empty() or tower.mounted_ranger == placement_id):
-			reach += tower.facility.mount_range_bonus
-	if spec.requires_facing():
-		var front := anchor
-		if facing > 0 and spec.kind == DeploymentSpec.Kind.GROUND_PAIR:
-			front += Vector2i.RIGHT
-		for distance in range(1, reach + 1):
-			cells.append(front + Vector2i(facing * distance, 0))
-	else:
-		# Radial melee covers the entire footprint and its neighboring tiles.
-		var last: Vector2i = spec.footprint(anchor).back() if spec.is_melee() else anchor
-		for y in range(-reach, reach + 1):
-			for x in range(-reach, last.x - anchor.x + reach + 1):
-				cells.append(anchor + Vector2i(x, y))
+	var last: Vector2i = spec.footprint(anchor).back() if spec.is_melee() else anchor
+	for y in range(-reach, reach + 1):
+		for x in range(-reach, last.x - anchor.x + reach + 1):
+			cells.append(anchor + Vector2i(x, y))
 	var bounds := Rect2i(Vector2i.ZERO, map.size)
 	return cells.filter(func(cell: Vector2i) -> bool: return bounds.has_point(cell))
+
+func facility_output_percent(unit: Placement, tick: int) -> int:
+	var strongest := 0
+	for mechanic: Placement in placed.values():
+		if mechanic.ranger == null or mechanic.ranger.facility_output_bonus_percent <= strongest or not mechanic.can_act(tick):
+			continue
+		if unit.distance_to(mechanic.anchor) <= mechanic.ranger.repair_range:
+			strongest = mechanic.ranger.facility_output_bonus_percent
+	return 100 + strongest
 
 func can_attack(unit: Placement, cell: Vector2i, aerial: bool) -> bool:
 	if aerial and (unit.spec.is_melee() or not unit.spec.targets_aerial):
 		return false
-	return cell in coverage(unit.spec, unit.anchor, unit.facing, unit.id)
+	if not Rect2i(Vector2i.ZERO, map.size).has_point(cell):
+		return false
+	var reach := _attack_reach(unit.spec, unit.anchor, unit.id)
+	if reach <= 0:
+		return false
+	if unit.spec.is_melee():
+		return unit.distance_to(cell) <= reach
+	var delta := (unit.anchor - cell).abs()
+	return maxi(delta.x, delta.y) <= reach
+
+func _attack_reach(spec: DeploymentSpec, anchor: Vector2i, placement_id: StringName) -> int:
+	if spec.id == SCOUT_ID:
+		var tower := _completed_tower(anchor)
+		if tower != null and (tower.mounted_ranger.is_empty() or tower.mounted_ranger == placement_id):
+			return spec.attack_range + tower.facility.mount_range_bonus
+	return spec.attack_range
 
 func quick_tap(id: StringName, resolve: Callable = Callable()) -> bool:
 	var unit: Placement = placed.get(id)

@@ -247,7 +247,6 @@ func _deployed(unit: DeploymentState.Placement) -> void:
 		var actor := _make_actor(scene)
 		actor.unit = unit
 		actor.rig.set_facing(unit.facing)
-		actor.rig.facing_locked = unit.spec.requires_facing()
 		_attach_companion(actor, registration.get("companion_attachment", {}))
 		rangers[unit.id] = actor
 		_play(actor, &"Deploy")
@@ -313,6 +312,10 @@ func _ranger_attack(unit: DeploymentState.Placement, target_id: int, clip: Strin
 		return
 	_play(actor, clip)
 	var position := target.grid_position()
+	if unit.spec.is_melee():
+		var midpoint: float = (unit.anchor.x + unit.spec.footprint(unit.anchor).back().x) * 0.5
+		if not is_equal_approx(position.x, midpoint):
+			actor.rig.set_facing(-1 if position.x < midpoint else 1)
 	if unit.spec.id == &"ranger.scout_sniper":
 		actor.rig.set_facing(-1 if position.x < unit.anchor.x else 1)
 		var effect := _effect("shot", Vector2(unit.anchor), 18)
@@ -325,7 +328,7 @@ func _ranger_attack(unit: DeploymentState.Placement, target_id: int, clip: Strin
 		var muzzle: Vector2 = actor.rig.get_global_transform().affine_inverse() * (bone.global_transform * effect.socket_offset)
 		effect.origin = Vector2(unit.anchor) + Vector2(0.5, 0.5 + _foot_offset(actor)) + muzzle / 80.0
 	elif (full_pack or unit.ranger.has_expanded_field_kit()) and unit.spec.id != &"ranger.patrolman":
-		if not unit.spec.requires_facing():
+		if not unit.spec.is_melee() and not is_equal_approx(position.x, unit.anchor.x):
 			actor.rig.set_facing(-1 if position.x < unit.anchor.x else 1)
 		_socket_effect(actor, "enemy_hit", Vector2(unit.anchor), "attack_fx", 18)
 		if unit.spec.id in [&"ranger.k9_ranger", &"ranger.kenyalang_seer"]:

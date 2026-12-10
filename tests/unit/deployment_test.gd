@@ -51,9 +51,9 @@ func _placements() -> void:
 	clock.paused = true
 	for frame in 160:
 		clock.advance_frame()
-	_check(state.cooldown_ticks(&"two_cell") == 300, "Redeploy cooldown freezes with combat")
+	_check(state.cooldown_ticks(&"two_cell") == 900, "Redeploy cooldown freezes with combat")
 	clock.paused = false
-	for frame in 149:
+	for frame in 449:
 		clock.advance_frame()
 	_check(state.cooldown_ticks(&"two_cell") == 2, "Redeploy cooldown uses 2× combat time")
 	clock.advance_frame()
@@ -69,9 +69,9 @@ func _repeat_type() -> void:
 	clock.set_speed(2)
 	clock.dialogue_open = true
 	clock.advance_frame()
-	_check(clock.tick == 0 and state.cooldown_ticks(&"two_cell") == 300, "Dialogue holds the repeat cooldown")
+	_check(clock.tick == 0 and state.cooldown_ticks(&"two_cell") == 900, "Dialogue holds the repeat cooldown")
 	clock.dialogue_open = false
-	for frame in 150:
+	for frame in 450:
 		clock.advance_frame()
 	_check(_deploy(state, PAIR, second, -1) and state.tokens == 72, "Same card buys another unit at the 2× deadline")
 	var original := state.interaction_id(first + Vector2i.RIGHT)
@@ -80,8 +80,8 @@ func _repeat_type() -> void:
 	state.receive_hit(duplicate, 10, EnemyAttackProfile.Kind.MELEE)
 	_check(state.placed[original].hp == 100 and state.placed[duplicate].hp == 90, "Damage is applied to one placement, not the type")
 	_check(state.retreat(duplicate) and not state.occupancy.has(second) and state.occupancy.has(first)
-		and state.cooldown_ticks(&"two_cell") == 300, "Retreat releases only the selected copy and tracks readiness by type")
-	for frame in 150:
+		and state.cooldown_ticks(&"two_cell") == 900, "Retreat releases only the selected copy and tracks readiness by type")
+	for frame in 450:
 		clock.advance_frame()
 	_check(_deploy(state, PAIR, second) and state.interaction_id(second) != duplicate and state.placed.size() == 2, "A later copy receives a fresh interaction ID")
 
@@ -93,8 +93,8 @@ func _attacks_and_skills() -> void:
 	var pair: DeploymentState.Placement = state.placed[&"two_cell"]
 	var patrol: DeploymentState.Placement = state.placed[&"patrolman"]
 	var scout: DeploymentState.Placement = state.placed[&"scout"]
-	_check(pair.facing == 1 and state.can_attack(pair, Vector2i(8, 3), false) and not state.can_attack(pair, Vector2i(4, 3), false), "Right-facing pair attacks from its front occupied cell")
-	_check(patrol.facing == -1 and state.can_attack(patrol, Vector2i(8, 3), false) and not state.can_attack(patrol, Vector2i(10, 3), false), "Left-facing melee excludes the rear")
+	_check(state.can_attack(pair, Vector2i(8, 3), false) and state.can_attack(pair, Vector2i(4, 3), false), "Both cells of a melee pair contribute to its radial range")
+	_check(state.can_attack(patrol, Vector2i(8, 3), false) and state.can_attack(patrol, Vector2i(9, 4), false), "Melee can reach horizontal and vertical tiles")
 	_check(not state.can_attack(patrol, Vector2i(8, 3), true), "Ground melee excludes aerial targets")
 	_check(state.can_attack(scout, Vector2i(10, 4), true) and not state.can_attack(scout, Vector2i(11, 4), true), "Scout uses square coverage and accepts eligible aerial targets")
 
@@ -142,11 +142,8 @@ func _touch_scene() -> void:
 	_drag(start, elevated)
 	_check(state.tokens == 60 and state.occupancy.is_empty(), "Wrong-tile native touch release preserves budget and board")
 	_drag(start, ground)
-	_check(state.tokens == 60 and state.occupancy.is_empty(), "Valid drop awaits explicit facing without spending")
-	scene.find_child("FaceLeft", true, false).pressed.emit()
-	scene.find_child("ConfirmDeploy", true, false).pressed.emit()
 	var patrol: DeploymentState.Placement = state.placed.get(&"patrolman")
-	_check(patrol != null and patrol.facing == -1 and state.tokens == 50, "Native touch press, drag and release deploy with locked facing")
+	_check(patrol != null and state.tokens == 50, "Native touch press, drag and release deploy immediately")
 	if patrol == null:
 		scene.queue_free()
 		return
@@ -160,7 +157,7 @@ func _touch_scene() -> void:
 	_check(retreat.visible, "Holding touch on the placed actor reveals nearby Retreat")
 	_touch(ground, false)
 	retreat.pressed.emit()
-	_check(not state.placed.has(&"patrolman") and state.cooldown_ticks(&"patrolman") == 300, "Nearby Retreat action starts redeploy cooldown")
+	_check(not state.placed.has(&"patrolman") and state.cooldown_ticks(&"patrolman") == 900, "Nearby Retreat action starts redeploy cooldown")
 
 	card = tray.get_child(SCOUT)
 	_drag(card.get_global_rect().get_center(), elevated)

@@ -26,8 +26,8 @@ func _run() -> void:
 	_late_policy = "heat"
 	_trial_buffs = [&"B02", &"B07"]
 	var normal := _play(foreman, false)
-	_check(normal.outcome == BattleSimulation.Outcome.WON and not normal.perfect and normal.escaped == 1
-		and normal.integrity > 0 and normal.heat_overflows == 5, "Lv.1 Post plan clears C2-08 with an ordinary escape and real Heat loss")
+	_check(normal.outcome == BattleSimulation.Outcome.WON and not normal.perfect and normal.escaped == 3
+		and normal.integrity > 0 and normal.heat_overflows == 6, "Lv.1 Post plan clears C2-08 with an ordinary escape and real Heat loss")
 	var perfect := _play(foreman, true)
 	_check(perfect.perfect and perfect.defeated == 102 and perfect.heat_overflows > 0
 		and perfect.boss_phase_ticks.size() == 1 and FIREBREAK not in perfect.loadout, "C2-08 perfect uses ordinary owned equipment and the Foreman phase")
@@ -41,7 +41,7 @@ func _run() -> void:
 	if not _captures.is_empty():
 		await _native(foreman, true, perfect)
 	_late_policy = "convoy"
-	_trial_buffs = [&"B05", &"B07"]
+	_trial_buffs = [&"B05", &"B13"]
 	perfect = _play(convoy, true)
 	_check(perfect.perfect and perfect.defeated == 138 and perfect.integrity == 100 and perfect.wave == 4
 		and perfect.wave_peaks[3] >= perfect.wave_peaks[0], "Progressed C2-09 earns a perfect across all four waves")
@@ -49,7 +49,7 @@ func _run() -> void:
 		await _native(convoy, true, perfect)
 	_hold_rangers_seconds = 80.0
 	normal = _play(convoy, false)
-	_check(normal.outcome == BattleSimulation.Outcome.WON and normal.escaped == 6 and normal.integrity == 10
+	_check(normal.outcome == BattleSimulation.Outcome.WON and normal.escaped == 5 and normal.integrity == 25
 		and not normal.perfect and normal.fatal_escape == "", "A later legal opening can clear C2-09 with ordinary escapes")
 	_check(normal.settled and normal.funds_credited == 720000 and perfect.settled and perfect.funds_credited == 960000,
 		"C2-09 settles both outcome records with approved awards")

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Growth"]
 script = ExtResource("GrowthScript")
 hp = 163
-attack_damage = 22
+attack_damage = 25
 field_damage = 24
 
 [resource]
@@ -17,7 +17,7 @@ label = "Saboteurist"
 ranger_class = 3
 kind = 0
 max_hp = 130
-attack_damage = 18
+attack_damage = 21
 attack_seconds = 2.3
 recruitment_stage = &"C2-05"
 cost = 12
@@ -26,6 +26,7 @@ attack_range = 1
 technological_only = true
 field_kit = 2
 pulse_seconds = 2.0
+max_interference_radius = 4
 field_radius = 1
 field_status_seconds = 2.0
 field_damage = 20

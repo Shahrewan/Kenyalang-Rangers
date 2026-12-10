@@ -119,7 +119,7 @@ func _exercise_field(field: CampaignBattle) -> void:
 	_check(tower.mode == BattleSkillStatus.Mode.RECOVERING
 		and BattleSkillOrb.ring_sweep(tower) > 0.0, "Built Calltower shows radial recovery before its first stock")
 	await _capture(field, "facility-replenishment", visible_ids)
-	_advance_to(field, 1922)
+	_advance_to(field, 2522)
 	_drop(field, GUARD, Vector2i(4, 3))
 	_drop(field, SCOUT, Vector2i(9, 4))
 	_drop(field, CROWD, Vector2i(1, 4))
@@ -136,20 +136,22 @@ func _exercise_field(field: CampaignBattle) -> void:
 	await _capture(field, "crowded-finale", visible_ids)
 	var used_guard := false
 	var used_crowd := false
-	while (not used_guard or not used_crowd) and sim.clock.tick < 2550 and not sim.clock.stopped:
+	var emp_recovering := false
+	while (not used_guard or not used_crowd) and sim.clock.tick < 3150 and not sim.clock.stopped:
 		if not used_guard:
 			used_guard = sim.tap_unit(GUARD)
 		if not used_crowd:
 			used_crowd = sim.tap_unit(CROWD)
+			if used_crowd:
+				emp_recovering = BattleSkillStatus.read(state.placed[CROWD], state).mode == BattleSkillStatus.Mode.RECOVERING
 		_advance_to(field, sim.clock.tick + 1)
-	_advance_to(field, 2350)
+	_advance_to(field, 2950)
 	_check(used_guard and used_crowd, "Guard and EMP activate on enemies from the authored wave")
 	var partly := BattleSkillStatus.read(state.placed[GUARD], state)
 	_check(partly.mode == BattleSkillStatus.Mode.READY and partly.charges == 3
 		and BattleSkillStatus.read(state.placed[GUARD_COPY], state).charges == 4
 		and BattleSkillOrb.ring_sweep(partly) > 0.0, "Adjacent Guard copies show independent charges and refill")
-	var crowd := BattleSkillStatus.read(state.placed[CROWD], state)
-	_check(crowd.mode == BattleSkillStatus.Mode.RECOVERING, "EMP is visibly recovering after live activation")
+	_check(emp_recovering, "EMP is visibly recovering after live activation")
 	var sweep := BattleSkillOrb.ring_sweep(partly)
 	sim.clock.paused = true
 	sim.clock.advance_frame()

@@ -13,6 +13,8 @@ func render(battle: BattleSimulation, total: int, tokens: int) -> void:
 	_wave.text = "Wave %d/%d" % [battle.wave_number, battle.wave_count]
 	_defeated.text = "Defeated %d/%d" % [battle.defeated, total]
 	_integrity.text = "Integrity %d" % battle.integrity
+	if battle.integrity_shields > 0:
+		_integrity.text += " · Shields %d" % battle.integrity_shields
 	_tokens.text = "%d Tokens" % tokens
 
 var _illustrated_panel: StyleBoxTexture

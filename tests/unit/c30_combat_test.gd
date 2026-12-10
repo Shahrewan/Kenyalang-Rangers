@@ -20,7 +20,7 @@ func _run() -> void:
 	_defender(PATROL, 12, 90)
 	_defender(BARRICADE, 8, 132)
 	_defender(GUARD, 32, 120)
-	_facing()
+	_radial_attack()
 	_charges()
 	_facility_stock()
 	_chaos_values()
@@ -69,21 +69,30 @@ func _defender(id: StringName, damage: int, interval: int) -> void:
 	_check(not hits.is_empty() and hits[0][1] == damage and hits[0][2] == 400 - damage,
 		spec.label + " removes the true amount of HP from E01")
 	_check(hits.any(func(hit: Array) -> bool: return hit[3] == id), spec.label + " damages an enemy it is actually blocking")
-	if id != PATROL:
-		_check(hits.size() > clocks.size(), spec.label + " frontal attack can damage multiple enemies")
-	else:
-		_check(hits.size() == clocks.size(), spec.label + " hits one enemy per attack even with multiple held targets")
+	_check(hits.size() > clocks.size(), spec.label + " deals area damage on the target tile")
 
-func _facing() -> void:
-	var sim := _battle([], 2)
+func _radial_attack() -> void:
+	var sim := _battle([], 8, 0.14, true)
 	var state := sim.deployment
 	var patrol := DeployableLevels.definition(PATROL)
-	state.deploy(patrol, Vector2i(6, 3), 1)
-	while sim.clock.tick < 2500:
-		sim.clock.advance_frame()
-	var unit := state.placed[PATROL]
-	_check(unit.blocking_count == 2 and sim.active[1].hp == E01.max_hp and sim.active[2].hp == E01.max_hp,
-		"An away-facing Patrolman still blocks but never attacks behind itself")
+	var anchor := Vector2i(6, 3)
+	state.deploy(patrol, anchor, 1)
+	var definition := E01.duplicate() as BattleEnemyDefinition
+	definition.tiles_per_second = 0
+	var vertical := BattleRoute.new()
+	vertical.cells = [anchor + Vector2i.UP, anchor, anchor + Vector2i.DOWN]
+	var horizontal := BattleRoute.new()
+	horizontal.cells = [anchor + Vector2i.LEFT, anchor, anchor + Vector2i.RIGHT]
+	var near := BattleEnemy.new(definition, vertical)
+	near.distance = 0.49
+	var same := BattleEnemy.new(definition, vertical)
+	var second_direction := BattleEnemy.new(definition, horizontal)
+	sim.active[100] = near
+	sim.active[101] = same
+	sim.active[102] = second_direction
+	sim.clock.advance_frame()
+	_check(near.hp == 88 and same.hp == 88 and second_direction.hp == 100,
+		"Patrolman turns upward and hits both enemies on the closest tile, leaving the other direction alone")
 
 func _charges() -> void:
 	var sim := _battle([], 24)
@@ -100,7 +109,7 @@ func _charges() -> void:
 	_check(locked.mode == BattleSkillStatus.Mode.LOCKED and locked.reason.contains("Records"),
 		"Locked Scout shows its Records prerequisite")
 	var early := state.deploy(guard, Vector2i(8, 3), -1)
-	_check(not early.is_empty() and state.cooldown_ticks(GUARD) == 1920, "Repeat Guard waits 32 combat seconds")
+	_check(not early.is_empty() and state.cooldown_ticks(GUARD) == 2520, "Repeat Guard waits 42 combat seconds")
 	while state.cooldown_ticks(GUARD) > 0:
 		sim.clock.advance_frame()
 	_check(state.deploy(guard, Vector2i(8, 3), -1).is_empty(), "Same type can deploy again legally")
@@ -139,7 +148,7 @@ func _charges() -> void:
 	var spent := BattleSkillStatus.read(trained, state)
 	_check(spent.mode == BattleSkillStatus.Mode.SPENT and spent.progress < 0.0 and spent.charges == 0,
 		"One-use Medic skill shows spent with no invented recovery")
-	_check(state.retreat(unit.id) and state.cooldown_ticks(GUARD) == 1920 and state.placed.has(copy.id),
+	_check(state.retreat(unit.id) and state.cooldown_ticks(GUARD) == 2520 and state.placed.has(copy.id),
 		"Retreat keeps the other copy and restarts the shared type cooldown")
 
 func _facility_stock() -> void:
@@ -154,9 +163,9 @@ func _facility_stock() -> void:
 	state.deploy(cabin, Vector2i(5, 0), 1)
 	var unit := state.placed[CABIN]
 	_check(BattleSkillStatus.read(unit, state).mode == BattleSkillStatus.Mode.LOCKED
-		and state.cooldown_ticks(CABIN) == 2640 and state.build_ticks_left(CABIN) == 360,
+		and state.cooldown_ticks(CABIN) == 3240 and state.build_ticks_left(CABIN) == 360,
 		"Facility stock stays locked during the unchanged construction time")
-	_check(state.cancel_construction(CABIN) and state.tokens == paid and state.cooldown_ticks(CABIN) == 2640,
+	_check(state.cancel_construction(CABIN) and state.tokens == paid and state.cooldown_ticks(CABIN) == 3240,
 		"Cancel refunds paid Tokens and retains the per-type cooldown")
 	while state.cooldown_ticks(CABIN) > 0 and not sim.clock.stopped:
 		sim.clock.advance_frame()
@@ -179,7 +188,7 @@ func _chaos_values() -> void:
 		"Chapter 2 pacing does not change standalone arena preparation")
 	var state := DeploymentState.new(T01.map, CombatClock.new(), 100, null, [], effects)
 	state.deploy(guard, Vector2i(6, 3), -1)
-	_check(state.cooldown_ticks(GUARD) == 1248, "B15 composes with the shared new Ranger cooldown")
+	_check(state.cooldown_ticks(GUARD) == 1638, "B15 composes with the shared new Ranger cooldown")
 
 func _check(ok: bool, message: String) -> void:
 	_checks += 1

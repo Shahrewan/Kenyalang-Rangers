@@ -190,7 +190,7 @@ func _play_fixture(app: Control) -> void:
 		and states.has(&"Defeat") and vertical_facing and faction_facing.has(1.0) and near_fist,
 		"E02 walks, holds its facing through the turn, blocks, strikes from the fist, takes hits and falls")
 	_check(queue.is_empty() and battle.integrity == 90 and battle.defeated == 17 and battle.escaped == 1
-		and battle.clock.tick == 7749 and battle.outcome == BattleSimulation.Outcome.WON and not battle.is_perfect(),
+		and battle.clock.tick == 7629 and battle.outcome == BattleSimulation.Outcome.WON and not battle.is_perfect(),
 		"Fixture resolves at tick %d with %d defeated, %d escaped and %d Integrity" % [battle.clock.tick, battle.defeated, battle.escaped, battle.integrity])
 	_check(terminal.size() == 18 and not terminal.values().has(false) and tested_occlusion,
 		"All 18 enemies receive exactly one matching terminal visual")
@@ -323,10 +323,6 @@ func _drop(field: CampaignBattle, id: StringName, cell: Vector2i) -> void:
 	motion.relative = target - point
 	root.push_input(motion, true)
 	_touch(target, false)
-	var facing := field.find_child("FaceLeft", true, false) as Button
-	if facing.is_visible_in_tree():
-		facing.pressed.emit()
-		field.find_child("ConfirmDeploy", true, false).pressed.emit()
 
 func _hold(field: CampaignBattle, cell: Vector2i) -> void:
 	var point := field._board.get_global_transform_with_canvas() * field._board.cell_center(cell)

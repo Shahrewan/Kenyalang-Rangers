@@ -77,7 +77,7 @@ func _deployed(unit: DeploymentState.Placement) -> void:
 
 func _ranger_committed(unit: DeploymentState.Placement) -> void:
 	# The simulation handles Ranger placement before this listener. A successful net already landed.
-	if unit.net_landed:
+	if unit.net_targets > 0:
 		_emit("ranger_woods_tracker_net")
 	elif not unit.mount_tower.is_empty():
 		_emit("facility_sentry_tower_mount")
