@@ -78,7 +78,7 @@ For intake, attach one source receipt per asset family with author, origin, URL 
 
 ## Verification
 
-Run `python3 docs/production/w21/validate.py`. The optional `--design-archive` argument adds checks for the external W08 package. The validator checks stable IDs, required family counts, file evidence, scene media references, procedural draw sites, literal labels and ticket coverage. C22 can rerun it when binding imports and update the rows that change.
+To reproduce this historical inventory, run `python3 docs/production/w21/validate.py` in a checkout of [the W21 audit commit](https://github.com/Shahrewan/Kenyalang-Rangers/tree/07205a72706dc29ea5e7432c82fe681c5441a41a). Its checks expect the eight upload JPEGs and the media inventory from that revision. The optional `--design-archive` argument adds checks for the external W08 package. The validator checks stable IDs, required family counts, file evidence, scene media references, procedural draw sites, literal labels and ticket coverage. C22 can rerun it when binding imports and update the rows that change.
 
 | Check | Observed result |
 |---|---|

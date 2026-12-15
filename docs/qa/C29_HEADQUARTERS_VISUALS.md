@@ -8,12 +8,12 @@ Room artwork and touch targets use the same transform. A scrollable viewport kee
 
 | Profile | 1280 × 720 | 960 × 540 |
 | --- | --- | --- |
-| Opening day | [Fresh Headquarters](c29/fresh-headquarters-1280x720.png) | [Fresh Headquarters](c29/fresh-headquarters-960x540.png) |
-| All 11 rooms constructed | [Developed Headquarters](c29/developed-headquarters-1280x720.png) | [Developed Headquarters](c29/developed-headquarters-960x540.png) |
+| Opening day | [Fresh Headquarters](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/fresh-headquarters-1280x720.png) | [Fresh Headquarters](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/fresh-headquarters-960x540.png) |
+| All 11 rooms constructed | [Developed Headquarters](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/developed-headquarters-1280x720.png) | [Developed Headquarters](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/developed-headquarters-960x540.png) |
 
-- [960 × 540 at 130% text](c29/developed-headquarters-130-percent-960x540.png)
-- [Mechanical before purchase](c29/mechanical-unbuilt-960x540.png) · [Mechanical after purchase](c29/mechanical-built-960x540.png)
-- [Staff during Work playback](c29/staff-at-work-960x540.png) · [Lobby trophy close-up](c29/trophy-lobby-960x540.png)
+- [960 × 540 at 130% text](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/developed-headquarters-130-percent-960x540.png)
+- [Mechanical before purchase](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/mechanical-unbuilt-960x540.png) · [Mechanical after purchase](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/mechanical-built-960x540.png)
+- [Staff during Work playback](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/staff-at-work-960x540.png) · [Lobby trophy close-up](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c29/trophy-lobby-960x540.png)
 
 The launcher UI test produced 22 captures. The complete local archive at `build/qa/c29/headquarters-screenshots.zip` also includes the established profile, Control, Records and R&D Crisis details, and the corresponding alternate-size frames.
 

@@ -6,12 +6,12 @@ The backdrop, tile, interface and effect textures are prepared for the Godot int
 
 | Preview | What to check |
 |---|---|
-| [Battle](first-contact-stage/battle_preview.jpg) | Continuous ground lane, raised cell edges, visible entrance and an east trail disappearing into dense woods, underfoot HP, Starter Post across two raised cells and Scout's shot. |
-| [Woodland exit detail](first-contact-stage/woodland_exit_preview.jpg) | Separate foreground foliage covers E01 progressively as it reaches the escape point. |
-| [Tutorial deployment](first-contact-stage/tutorial_preview.jpg) | The free Starter Post is available at zero Tokens. The guide calls out one valid pair from the existing map. |
-| [Opening briefing](first-contact-stage/briefing_preview.jpg) | Operations Manager, existing radio dialogue and a readable pause overlay. |
-| [Story map at Control Lv.1](first-contact-stage/story_control_1.jpg) · [Lv.5](first-contact-stage/story_control_5.jpg) | Same 15 slots throughout. Fog, previous-mission lock, focused operation and cleared stamps have distinct appearances. |
-| [Result](first-contact-stage/result_preview.jpg) | The perfect-clear emblem sits beside the operation report. Funds and bonus status come from the settled result. |
+| [Battle](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/battle_preview.jpg) | Continuous ground lane, raised cell edges, visible entrance and an east trail disappearing into dense woods, underfoot HP, Starter Post across two raised cells and Scout's shot. |
+| [Woodland exit detail](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/woodland_exit_preview.jpg) | Separate foreground foliage covers E01 progressively as it reaches the escape point. |
+| [Tutorial deployment](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/tutorial_preview.jpg) | The free Starter Post is available at zero Tokens. The guide calls out one valid pair from the existing map. |
+| [Opening briefing](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/briefing_preview.jpg) | Operations Manager, existing radio dialogue and a readable pause overlay. |
+| [Story map at Control Lv.1](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/story_control_1.jpg) · [Lv.5](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/story_control_5.jpg) | Same 15 slots throughout. Fog, previous-mission lock, focused operation and cleared stamps have distinct appearances. |
+| [Result](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/result_preview.jpg) | The perfect-clear emblem sits beside the operation report. Funds and bonus status come from the settled result. |
 
 ## Source and visual rules
 

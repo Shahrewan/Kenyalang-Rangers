@@ -14,9 +14,9 @@ The mission runner opens the actual launcher on three isolated profiles, activat
 
 ## In-game captures
 
-- [1280 × 720 battle](c28-a/battle-1280x720.png)
-- [960 × 540 briefing](c28-a/briefing-960x540.png)
-- [960 × 540 woodland at the exact escape tick](c28-a/woodland-escape-960x540.png)
+- [1280 × 720 battle](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-a/battle-1280x720.png)
+- [960 × 540 briefing](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-a/briefing-960x540.png)
+- [960 × 540 woodland at the exact escape tick](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-a/woodland-escape-960x540.png)
 
 The Godot renderer captured the frames while running the mission test. The capture run compares the frame on the real escape tick with the same frame after removing the exiting rig from the presentation registry. The comparison checks that the escape leaves no visible body, outline or HP fragment at either resolution. The separate art validator also checks the foreground mask at 80- and 60-unit tile scales.
 

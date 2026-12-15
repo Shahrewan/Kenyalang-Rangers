@@ -44,7 +44,7 @@ K9's dog still slows and reveals through Howl. Seer's Scan still reveals and mar
 
 ## Campaign balance replay
 
-The progressed C30 autonomous player ran all 15 operations with Lv.1 Rangers on main and again on C32-C. Both JSONL ledgers match exactly, including outcome, recorded deployments, boss phases and resolution ticks. The paid comparison upgrades up to the first three selected, recruit-owned Rangers to Lv.40 through the normal purchase at 191,001 Funds each. It uses a disposable pre-funded wallet and ordinary in-battle Tokens, skill actions and attacks. The runs exercised legal combat outcomes with no scene, clock or enemy tuning in this PR. [Main baseline](evidence/c32-c/campaign-baseline.jsonl) · [C32-C Lv.1 replay](evidence/c32-c/campaign-level-one.jsonl) · [C32-C paid replay](evidence/c32-c/campaign-purchased.jsonl)
+The progressed C30 autonomous player ran all 15 operations with Lv.1 Rangers on main and again on C32-C. Both JSONL ledgers match exactly, including outcome, recorded deployments, boss phases and resolution ticks. The paid comparison upgrades up to the first three selected, recruit-owned Rangers to Lv.40 through the normal purchase at 191,001 Funds each. It uses a disposable pre-funded wallet and ordinary in-battle Tokens, skill actions and attacks. The runs exercised legal combat outcomes with no scene, clock or enemy tuning in this PR. [Main baseline](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/campaign-baseline.jsonl) · [C32-C Lv.1 replay](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/campaign-level-one.jsonl) · [C32-C paid replay](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/campaign-purchased.jsonl)
 
 The broad policy cleared 13 of 15 with either investment. C2-03 improved from two escapes and 80 Integrity to one and 90. C2-04 went from 73 defeats, two escapes and 80 Integrity to 75, zero and 100. The generic opening failed C1-01 in both cases. It also failed C2-10 with either investment, including a fatal Leader escape in the paid case. The established C28-A scripted player fixtures verified all three real tutorial outcomes, and the targeted finale policy verified both boss phases and a perfect clear. The dedicated C31-C normal and perfect regressions also passed.
 
@@ -54,7 +54,7 @@ The broad policy cleared 13 of 15 with either investment. C2-03 improved from tw
 | C2-09 Desperate Convoy | Expanded convoy policy with B05/B07 | 138 / 0 / 100 · 25590 | Guard, Scout, Crowd | 138 / 0 / 100 · 25585 |
 | C2-10 finale | Tactical legacy selection with B13/B05 | 140 / 0 / 100 · 31530 | Scout, Patrolman, Guard | 140 / 0 / 100 · 31160 |
 
-C2-08 retained four Heat overflows with each loadout. The Foreman phase moved from tick 20191 to 20071. C2-10's phases ran at ticks 22291 and 27529 at Lv.1 and at 22110 and 26661 with purchases. The three targeted clears used the existing unpriced Campaign awards. [Heat before](evidence/c32-c/heat-lv1.jsonl) · [Heat after](evidence/c32-c/heat-lv40.jsonl) · [Convoy before](evidence/c32-c/convoy-lv1.jsonl) · [Convoy after](evidence/c32-c/convoy-lv40.jsonl) · [Finale before](evidence/c32-c/finale-lv1.jsonl) · [Finale after](evidence/c32-c/finale-lv40.jsonl)
+C2-08 retained four Heat overflows with each loadout. The Foreman phase moved from tick 20191 to 20071. C2-10's phases ran at ticks 22291 and 27529 at Lv.1 and at 22110 and 26661 with purchases. The three targeted clears used the existing unpriced Campaign awards. [Heat before](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/heat-lv1.jsonl) · [Heat after](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/heat-lv40.jsonl) · [Convoy before](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/convoy-lv1.jsonl) · [Convoy after](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/convoy-lv40.jsonl) · [Finale before](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/finale-lv1.jsonl) · [Finale after](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-c/finale-lv40.jsonl)
 
 ## Human Resources gallery
 
@@ -62,11 +62,11 @@ The actual Headquarters screens show Lv.20 → Lv.100. The 939,904 Funds quote l
 
 | Ranger | 1280×720 · 100% text | 960×540 · 130% text |
 | --- | --- | --- |
-| Scout Sniper | [PNG](c32-c/1280x720-text100/scout_sniper.png) | [PNG](c32-c/960x540-text130/scout_sniper.png) |
-| Combat Medic | [PNG](c32-c/1280x720-text100/combat_medic.png) | [PNG](c32-c/960x540-text130/combat_medic.png) |
-| Outpost Mechanic | [PNG](c32-c/1280x720-text100/outpost_mechanic.png) | [PNG](c32-c/960x540-text130/outpost_mechanic.png) |
-| Woods Tracker | [PNG](c32-c/1280x720-text100/woods_tracker.png) | [PNG](c32-c/960x540-text130/woods_tracker.png) |
-| Strike Team | [PNG](c32-c/1280x720-text100/strike_team.png) | [PNG](c32-c/960x540-text130/strike_team.png) |
+| Scout Sniper | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/1280x720-text100/scout_sniper.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/960x540-text130/scout_sniper.png) |
+| Combat Medic | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/1280x720-text100/combat_medic.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/960x540-text130/combat_medic.png) |
+| Outpost Mechanic | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/1280x720-text100/outpost_mechanic.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/960x540-text130/outpost_mechanic.png) |
+| Woods Tracker | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/1280x720-text100/woods_tracker.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/960x540-text130/woods_tracker.png) |
+| Strike Team | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/1280x720-text100/strike_team.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-c/960x540-text130/strike_team.png) |
 
 ## Reproduce
 

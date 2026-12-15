@@ -34,9 +34,9 @@ All 15 operations cleared using live combat and legitimate purchases on one fres
 
 | Layout | Godot window captures |
 | --- | --- |
-| 960×540, 130% text | [Story lesson](c35/story-lesson-960.png) · [First placement prompt](c35/starter-placement-960.png) |
-| 1280×720, 100% text | [Taught formation in active combat](c35/defending-the-bend-1280.png) · [HQ tutorial](c35/headquarters-tour-1280.png) |
-| 1200×540, 130% text | [First Contact briefing](c35/briefing-1200.png) · [Gold tiles during a Post drag](c35/drag-preview-1200.png) |
+| 960×540, 130% text | [Story lesson](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c35/story-lesson-960.png) · [First placement prompt](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c35/starter-placement-960.png) |
+| 1280×720, 100% text | [Taught formation in active combat](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c35/defending-the-bend-1280.png) · [HQ tutorial](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c35/headquarters-tour-1280.png) |
+| 1200×540, 130% text | [First Contact briefing](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c35/briefing-1200.png) · [Gold tiles during a Post drag](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c35/drag-preview-1200.png) |
 
 The rendered runs use Compatibility on Linux, with synthetic touchscreen events for navigation. The C35 test uses the normal deployment transaction to check coach state and the resulting clear. C34 still exercises native touch-event sequences for deployment, facing, cancellation and repeated placements. Phone touch and novice comprehension remain pending for C35.
 

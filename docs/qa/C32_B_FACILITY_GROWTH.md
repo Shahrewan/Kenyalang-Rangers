@@ -59,10 +59,10 @@ These captures run the actual Headquarters → Mechanical → Facility page with
 
 | Facility | 1280×720 · 100% text | 960×540 · 130% text |
 | --- | --- | --- |
-| Logistics Post | [PNG](c32-b/1280x720-text100/logistics_post.png) | [PNG](c32-b/960x540-text130/logistics_post.png) |
-| Electric Pulse Turret | [PNG](c32-b/1280x720-text100/electric_pulse_turret.png) | [PNG](c32-b/960x540-text130/electric_pulse_turret.png) |
-| Skill Relay Station | [PNG](c32-b/1280x720-text100/skill_relay_station.png) | [PNG](c32-b/960x540-text130/skill_relay_station.png) |
-| Disruption Beacon | [PNG](c32-b/1280x720-text100/disruption_beacon.png) | [PNG](c32-b/960x540-text130/disruption_beacon.png) |
+| Logistics Post | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/1280x720-text100/logistics_post.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/960x540-text130/logistics_post.png) |
+| Electric Pulse Turret | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/1280x720-text100/electric_pulse_turret.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/960x540-text130/electric_pulse_turret.png) |
+| Skill Relay Station | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/1280x720-text100/skill_relay_station.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/960x540-text130/skill_relay_station.png) |
+| Disruption Beacon | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/1280x720-text100/disruption_beacon.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-b/960x540-text130/disruption_beacon.png) |
 
 ## Reproduce
 

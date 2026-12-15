@@ -20,10 +20,10 @@ The separate replay test verifies the repeated Post's spend, shared cooldown, co
 
 ## Captures and tooling
 
-- [1280 × 720 mixed wave](c28-b/mixed-wave-1280x720.png)
-- [960 × 540 pause Intel](c28-b/pause-intel-960x540.png)
-- [960 × 540 repeat Post construction](c28-b/post-construction-960x540.png)
-- [960 × 540 woodland escape frame](c28-b/woodland-escape-960x540.png)
+- [1280 × 720 mixed wave](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-b/mixed-wave-1280x720.png)
+- [960 × 540 pause Intel](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-b/pause-intel-960x540.png)
+- [960 × 540 repeat Post construction](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-b/post-construction-960x540.png)
+- [960 × 540 woodland escape frame](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-b/woodland-escape-960x540.png)
 
 Pinned Godot `4.7.2.stable.official.ed1daf0bf` passed editor import and startup and 2,069 checks across 30 runners. The C1-02 runner passed 32 headless checks and 41 checks at each rendered resolution. The C1-01 runner passed 26 headless and 38 at each rendered resolution. The two missions produced 36 native screenshots across both sizes.
 

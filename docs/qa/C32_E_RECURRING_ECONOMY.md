@@ -17,15 +17,15 @@ Let `E` be configured enemy base points. The game credits `min(eligible positive
 | T05 · 31 enemies across 2 waves, with Ignition Operators and Heat | 605 | 500 → 500 | 305 / 6,100 | **305 / 6,100** | 90 · 7,410 |
 | T01 · 250 Trespassers across 5 waves | 2,500 | 1,100 → 1,100 | 3,200 / 324,000 | **3,200 / 324,000** | 100 · 34,410 |
 
-Each pair used the same legal loadout and modifiers, the real combat clock and no injected damage. The calibration profiles used purchased-spec Lv.100 equipment with original definitions. All four pairs killed every configured enemy and recorded zero escapes. The new three-enemy profile earns a best of 130 and remains unranked. The long route earns all three threshold Facilities. Its 324,000 payout reflects the existing curve. [Exact recipes and outcomes](evidence/c32-e/chaos-challenges.jsonl) · [Combat harness](../../tests/balance/c32_e_chaos_challenges.gd)
+Each pair used the same legal loadout and modifiers, the real combat clock and no injected damage. The calibration profiles used purchased-spec Lv.100 equipment with original definitions. All four pairs killed every configured enemy and recorded zero escapes. The new three-enemy profile earns a best of 130 and remains unranked. The long route earns all three threshold Facilities. Its 324,000 payout reflects the existing curve. [Exact recipes and outcomes](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-e/chaos-challenges.jsonl) · [Combat harness](../../tests/balance/c32_e_chaos_challenges.gd)
 
 The fresh Android-resource replay earned 2,600 and recorded no threshold. A save created by the C32-D APK earned 41,200, the 1,030 best, Tier 1 and Skill Relay Station through the old formula. After the update its next genuine clear paid 2,600 and its wallet rose from 51,200 to 53,800. The earlier best, tier and ownership were present on cold reload. The cap uses the existing save and settlement paths. [Packaged continuity runner](../../tests/release/player_continuity.gd)
 
 | In-game view | 1280×720 at 100% | 960×540 at 130% |
 | --- | --- | --- |
-| Modifier editor | [PNG](c32-e/1280x720-text100/modifier-cap.png) | [PNG](c32-e/960x540-text130/modifier-cap.png) |
-| Configuration, trophy and conditional reward | [PNG](c32-e/1280x720-text100/chaos-cap-preview.png) | [PNG](c32-e/960x540-text130/chaos-cap-preview.png) |
-| Actual new-profile combat receipt | [PNG](c32-e/1280x720-text100/chaos-cap-receipt.png) | [PNG](c32-e/960x540-text130/chaos-cap-receipt.png) |
+| Modifier editor | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-e/1280x720-text100/modifier-cap.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-e/960x540-text130/modifier-cap.png) |
+| Configuration, trophy and conditional reward | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-e/1280x720-text100/chaos-cap-preview.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-e/960x540-text130/chaos-cap-preview.png) |
+| Actual new-profile combat receipt | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-e/1280x720-text100/chaos-cap-receipt.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-e/960x540-text130/chaos-cap-receipt.png) |
 
 ## Outreach and the 60-day budget
 
@@ -51,13 +51,13 @@ The table shows Day 7 / 30 / 60 gross positive Funds in millions. All six scenar
 | Chaos cap + middle Outreach | 0.35 / 5.26 / 12.30 | 1.09 / 10.29 / 17.33 | 2.58 / 17.07 / 24.08 |
 | Chaos cap + original Outreach proposal | 0.35 / 5.23 / 12.17 | 1.09 / 9.97 / 16.43 | 2.58 / 15.80 / 20.76 |
 
-[2,160 daily ledger rows](evidence/c32-e/daily.csv) · [108 exact checkpoints across six profiles](evidence/c32-e/checkpoints.csv) · [HQ, unit and activity milestones](evidence/c32-e/progression.jsonl)
+[2,160 daily ledger rows](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-e/daily.csv) · [108 exact checkpoints across six profiles](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-e/checkpoints.csv) · [HQ, unit and activity milestones](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-e/progression.jsonl)
 
 Under live Chaos-only tuning, the casual profile funds Mechanical on Day 1 and Control Lv.5 on Day 47. It completes Story on Day 52 and spends 5M on Rangers and 2.39M on Facilities, ending with seven maxed units. The moderate profile completes Story on Day 35 and reaches eight maxed units on Day 49, spending 5M on Rangers, 3M on Facilities and 10.71M on HQ by Day 60. The highly active profile reaches all HQ levels plus eight maxed units and discards zero Funds, versus 2.20M discarded before the cap under the same schedule. The ordinary-only settlement test separately proves the 20,000 Mechanical gate and Control Lv.2–5 affordability without a single perfect award.
 
 **Recommendation for owner review.** Use the middle Outreach table as the next separate trial, pending live participation evidence. With the cap, casual still completes by Day 52 with seven maxed units. Moderate still reaches eight maxed units by Day 57, versus six by Day 60 on the steeper proposal. Highly active gross falls from 30.29M on Chaos-only tuning to 24.08M on the middle schedule, versus 20.76M on the original proposal. The middle schedule therefore trims upper-tier income while retaining more progression room at normal play frequency.
 
-Keep the full 24.16M spend as a stretch target. One supplemental model with the cap and middle Outreach substituted the 250-enemy challenge into the highly active schedule every two days once eligible. Seventeen long clears plus other activities led to 29.28M gross, all eight units at Lv.100 by Day 32 and all HQ levels by Day 48. That check averaged about 13.9 active minutes per day over the model and earned 5.87M from Chaos. It illustrates the impact of longer challenges and does not estimate how often players will choose that route. [Supplemental checkpoint ledger](evidence/c32-e/two-day-mix.jsonl)
+Keep the full 24.16M spend as a stretch target. One supplemental model with the cap and middle Outreach substituted the 250-enemy challenge into the highly active schedule every two days once eligible. Seventeen long clears plus other activities led to 29.28M gross, all eight units at Lv.100 by Day 32 and all HQ levels by Day 48. That check averaged about 13.9 active minutes per day over the model and earned 5.87M from Chaos. It illustrates the impact of longer challenges and does not estimate how often players will choose that route. [Supplemental checkpoint ledger](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-e/two-day-mix.jsonl)
 
 ## Habitat Restoration recommendation
 
@@ -65,7 +65,7 @@ Rebase the 60-day Garden allocation before changing payouts. The fastest repeat 
 
 ## Verification and Android
 
-The real one-save Campaign rerun matched all 15 C32-D ledger rows exactly. It cleared 15 missions, spent 4,539,879 from the starting wallet and Campaign receipts, and held 3,355,121 after the finale. The returning C2-07 replay also reproduced its 6,500 payout and recruit. The full regression suite passed **5,096 checks across 41 runners** with import and startup. The main simulation passed **32,355 checks** and the supplemental mix passed **1,171**. The two native sizes passed 21 checks each. W29 catalog and asset verification passed, including 732 assembled-art checks. [Campaign rerun summary](evidence/c32-e/campaign-rerun.jsonl)
+The real one-save Campaign rerun matched all 15 C32-D ledger rows exactly. It cleared 15 missions, spent 4,539,879 from the starting wallet and Campaign receipts, and held 3,355,121 after the finale. The returning C2-07 replay also reproduced its 6,500 payout and recruit. The full regression suite passed **5,096 checks across 41 runners** with import and startup. The main simulation passed **32,355 checks** and the supplemental mix passed **1,171**. The two native sizes passed 21 checks each. W29 catalog and asset verification passed, including 732 assembled-art checks. [Campaign rerun summary](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-e/campaign-rerun.jsonl)
 
 ```sh
 python3 -B tools/run_regression.py --logs build/qa/c32-e/regression

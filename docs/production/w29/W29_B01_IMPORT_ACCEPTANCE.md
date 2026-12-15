@@ -6,7 +6,7 @@
 
 - [Editable Inkscape source, pivot and animation manifests](../../../assets/source-art/enemies/e02/)
 - [Nine variant cutouts and the derived 96 × 96 badge](../../../assets/imported/enemies/e02/) · [Six shared E01 cutouts](../../../assets/imported/enemies/e01/)
-- [Field-scale comparison, pose samples and independent parts](w29-b01-review.png)
+- [Field-scale comparison, pose samples and independent parts](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w29/w29-b01-review.png)
 - [Exact Codex handoff](W29_C01_HOLD_THE_LINE_HANDOFF.md)
 
 ## Checks performed

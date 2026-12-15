@@ -1,8 +1,8 @@
 # W27 · First Contact cutout import acceptance
 
-**23 November 2026 · art/w27-first-contact · Godot 4.7.2.stable.official.ed1daf0bf.** The owner approved the study-matched artwork and requested a stronger red accent for enemy units. The revised masters separate the original study's visible pixels into cutouts and add joint fill behind those visible regions. Patrolman uses the approved study throughout. Forest Trespasser retains the study silhouette and receives a muted rust-red jacket and sleeves. The bare-headed edit stays in place. [Study comparison](review/study_comparison.png) · [Articulated cutout sheet](review/cutout_review.png)
+**23 November 2026 · art/w27-first-contact · Godot 4.7.2.stable.official.ed1daf0bf.** The owner approved the study-matched artwork and requested a stronger red accent for enemy units. The revised masters separate the original study's visible pixels into cutouts and add joint fill behind those visible regions. Patrolman uses the approved study throughout. Forest Trespasser retains the study silhouette and receives a muted rust-red jacket and sleeves. The bare-headed edit stays in place. [Study comparison](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w27/review/study_comparison.png) · [Articulated cutout sheet](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w27/review/cutout_review.png)
 
-![Approved study beside the reassembled parts at full and battle scale](review/study_comparison.png)
+[Approved study beside the reassembled parts at full and battle scale](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w27/review/study_comparison.png)
 
 ## Delivered source and real exports
 

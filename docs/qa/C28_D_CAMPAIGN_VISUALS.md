@@ -45,21 +45,21 @@ Both columns come from the Godot Compatibility renderer using the Story launcher
 
 | Scene | 1280×720 | 960×540 |
 | --- | --- | --- |
-| Story selection and fog | [Full](c28-d/1280x720/story-selection.png) | [Small](c28-d/960x540/story-selection.png) |
-| T01 Forgotten Patrol | [Full](c28-d/1280x720/t01-first-contact.png) | [Small](c28-d/960x540/t01-first-contact.png) |
-| T02 Gunung Mulu | [Full](c28-d/1280x720/t02-c2-01.png) | [Small](c28-d/960x540/t02-c2-01.png) |
-| T03 Batang Ai | [Full](c28-d/1280x720/t03-c2-03.png) | [Small](c28-d/960x540/t03-c2-03.png) |
-| T04 Tanjung Datu | [Full](c28-d/1280x720/t04-c2-05.png) | [Small](c28-d/960x540/t04-c2-05.png) |
-| T05 Imbak Canyon | [Full](c28-d/1280x720/t05-c2-07.png) | [Small](c28-d/960x540/t05-c2-07.png) |
-| T06 Sepilok-Kabili | [Full](c28-d/1280x720/t06-c2-09.png) | [Small](c28-d/960x540/t06-c2-09.png) |
-| Noncombat messenger | [Full](c28-d/1280x720/portrait-poacher_messenger-alert.png) | [Small](c28-d/960x540/portrait-poacher_messenger-alert.png) |
-| Captain on the board | [Full](c28-d/1280x720/c1-05-boss.png) | [Small](c28-d/960x540/c1-05-boss.png) |
-| Foreman on the board | [Full](c28-d/1280x720/c2-08-boss.png) | [Small](c28-d/960x540/c2-08-boss.png) |
-| Leader on the board | [Full](c28-d/1280x720/c2-10-boss.png) | [Small](c28-d/960x540/c2-10-boss.png) |
-| Leader portrait | [Full](c28-d/1280x720/portrait-poacher_leader-confronting.png) | [Small](c28-d/960x540/portrait-poacher_leader-confronting.png) |
-| First-clear epilogue | [Full](c28-d/1280x720/first-clear-epilogue.png) | [Small](c28-d/960x540/first-clear-epilogue.png) |
-| Foreman alternate clear | [Full](c28-d/1280x720/c2-08-alternate-result.png) | [Small](c28-d/960x540/c2-08-alternate-result.png) |
-| Finale defeat | [Full](c28-d/1280x720/c2-10-alternate-result.png) | [Small](c28-d/960x540/c2-10-alternate-result.png) |
+| Story selection and fog | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/story-selection.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/story-selection.png) |
+| T01 Forgotten Patrol | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/t01-first-contact.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/t01-first-contact.png) |
+| T02 Gunung Mulu | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/t02-c2-01.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/t02-c2-01.png) |
+| T03 Batang Ai | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/t03-c2-03.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/t03-c2-03.png) |
+| T04 Tanjung Datu | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/t04-c2-05.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/t04-c2-05.png) |
+| T05 Imbak Canyon | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/t05-c2-07.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/t05-c2-07.png) |
+| T06 Sepilok-Kabili | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/t06-c2-09.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/t06-c2-09.png) |
+| Noncombat messenger | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/portrait-poacher_messenger-alert.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/portrait-poacher_messenger-alert.png) |
+| Captain on the board | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/c1-05-boss.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/c1-05-boss.png) |
+| Foreman on the board | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/c2-08-boss.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/c2-08-boss.png) |
+| Leader on the board | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/c2-10-boss.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/c2-10-boss.png) |
+| Leader portrait | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/portrait-poacher_leader-confronting.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/portrait-poacher_leader-confronting.png) |
+| First-clear epilogue | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/first-clear-epilogue.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/first-clear-epilogue.png) |
+| Foreman alternate clear | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/c2-08-alternate-result.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/c2-08-alternate-result.png) |
+| Finale defeat | [Full](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/1280x720/c2-10-alternate-result.png) | [Small](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-d/960x540/c2-10-alternate-result.png) |
 
 ## Reproduce on PC
 

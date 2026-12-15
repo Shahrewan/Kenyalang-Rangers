@@ -74,7 +74,7 @@ The playtest runner uses the actual roster, operation planner, Token costs, shar
 - C2-07 with the stronger shipped opening cleared naturally at tick 25526 using B13, its supplied Firebreak, normal cost and by targeting near the planned block line. It defeated all 128 enemies with zero escapes and 20 Integrity. A B13/B02 line also cleared at tick 29070 with two escapes and 40 Integrity.
 - The tested C2-08 and C2-09 loadouts still lost. An experimental longer opening and slower early groups reached C2-08’s Foreman and later into C2-09, with defeat in both cases. Those extra profiles were left out of the live stages. The longer C2-09 default trial reached wave four with 119 defeats before a fatal result. Zero-escape clears for C2-04 and C2-05 also remain unverified. No blanket reduction to movement, defender damage increase or arbitrary enemy removal was used.
 
-[Before runs](evidence/c30/baseline-policy.jsonl) · [After runs](evidence/c30/tuned-policy.jsonl) · [Tactical runs](evidence/c30/tactical-final.jsonl) · [B11 trials](evidence/c30/tactical-guard-drills.jsonl) · [Pacing experiments](evidence/c30/stronger-pacing-trial.jsonl) · [Additional late-stage trials](evidence/c30/late-exact-trial.jsonl)
+[Before runs](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c30/baseline-policy.jsonl) · [After runs](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c30/tuned-policy.jsonl) · [Tactical runs](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c30/tactical-final.jsonl) · [B11 trials](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c30/tactical-guard-drills.jsonl) · [Pacing experiments](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c30/stronger-pacing-trial.jsonl) · [Additional late-stage trials](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c30/late-exact-trial.jsonl)
 
 ## Native rendered evidence
 
@@ -82,12 +82,12 @@ Each capture runner passed 15 checks on the actual launcher and Story field. The
 
 | View | 1280×720 | 960×540 |
 | --- | --- | --- |
-| Main menu | [View](c30/1280x720/home.png) | [View](c30/960x540/home.png) |
-| Ranger upgrade | [View](c30/1280x720/ranger-upgrade.png) | [View](c30/960x540/ranger-upgrade.png) |
-| Facility upgrade | [View](c30/1280x720/facility-upgrade.png) | [View](c30/960x540/facility-upgrade.png) |
-| Guard ready, 4/4 | [View](c30/1280x720/skill-ready.png) | [View](c30/960x540/skill-ready.png) |
-| Guard attack and HP loss | [View](c30/1280x720/melee-hit.png) | [View](c30/960x540/melee-hit.png) |
-| C2-01 opening, 3/4 and charging, Records-locked Scout | [View](c30/1280x720/opening-recharge-and-lock.png) | [View](c30/960x540/opening-recharge-and-lock.png) |
+| Main menu | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/1280x720/home.png) | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/960x540/home.png) |
+| Ranger upgrade | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/1280x720/ranger-upgrade.png) | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/960x540/ranger-upgrade.png) |
+| Facility upgrade | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/1280x720/facility-upgrade.png) | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/960x540/facility-upgrade.png) |
+| Guard ready, 4/4 | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/1280x720/skill-ready.png) | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/960x540/skill-ready.png) |
+| Guard attack and HP loss | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/1280x720/melee-hit.png) | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/960x540/melee-hit.png) |
+| C2-01 opening, 3/4 and charging, Records-locked Scout | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/1280x720/opening-recharge-and-lock.png) | [View](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c30/960x540/opening-recharge-and-lock.png) |
 
 ## Regression and Android
 

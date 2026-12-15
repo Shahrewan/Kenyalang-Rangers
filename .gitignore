@@ -16,6 +16,18 @@ tracking image for GitHub upload.jpg.import
 *.idsig
 *.log
 
+# Generated captures, balance runs and artwork review sheets
+/docs/qa/**/*.png
+/docs/qa/**/*.jpg
+/docs/qa/evidence/c3*/*.jsonl
+/docs/qa/evidence/**/daily.csv
+/docs/qa/evidence/**/checkpoints.csv
+/docs/production/first-contact-stage/*.jpg
+/docs/production/w19b/art_review.jpg
+/docs/production/w27/review/*.png
+/docs/production/w29/**/*.jpg
+/docs/production/w29/**/*.png
+
 # Private signing settings and keys
 export_credentials.cfg
 local.properties

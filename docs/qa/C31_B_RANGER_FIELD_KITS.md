@@ -25,7 +25,7 @@ The existing autonomous player used stage plans, selected save-owned Rangers fro
 
 For a separate balance review, test an attainable C2-08 cooling counter first. The ten overflows with zero escapes isolated Heat as the failure in the two strongest runs, and the existing Firebreak acquisition decision remains open. For C2-09, test an opening defense that protects the early route before comparing a revised timing curve. All of the tested C2-09 loadouts ended after seven escapes; the strongest survived into wave two. [Firebreak proposal](../production/w25/PROPOSALS.md)
 
-[Existing lineup](evidence/c31-b/legacy.jsonl) · [Expanded tactical](evidence/c31-b/kits.jsonl) · [Mixed](evidence/c31-b/mixed.jsonl) · [Frontline](evidence/c31-b/frontline.jsonl) · [High-Stakes Intervention](evidence/c31-b/intervention.jsonl) · [Low and progressed profiles](evidence/c31-b/low.jsonl) · [C2-04 replay](evidence/c31-b/replay-c2-04.jsonl) · [C2-05 replay](evidence/c31-b/replay-c2-05.jsonl)
+[Existing lineup](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/legacy.jsonl) · [Expanded tactical](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/kits.jsonl) · [Mixed](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/mixed.jsonl) · [Frontline](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/frontline.jsonl) · [High-Stakes Intervention](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/intervention.jsonl) · [Low and progressed profiles](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/low.jsonl) · [C2-04 replay](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/replay-c2-04.jsonl) · [C2-05 replay](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c31-b/replay-c2-05.jsonl)
 
 ## Native captures
 
@@ -33,10 +33,10 @@ Each size passed 21 checks in the actual launcher and battle scenes. The 960×54
 
 | View | 1280×720 | 960×540 |
 | --- | --- | --- |
-| Woods Tracker net in Story, C2-08 | [PNG](c31-b/1280x720/story-tracker.png) | [PNG](c31-b/960x540/story-tracker.png) |
-| Strike Team reserving two cells in Chaos | [PNG](c31-b/1280x720/chaos-strike-incoming.png) | [PNG](c31-b/960x540/chaos-strike-incoming.png) |
-| K9 companion, Scan and recovering orbs | [PNG](c31-b/1280x720/chaos-k9-seer.png) | [PNG](c31-b/960x540/chaos-k9-seer.png) |
-| Saboteurist pulse and Tracking Bots | [PNG](c31-b/1280x720/chaos-saboteur.png) | [PNG](c31-b/960x540/chaos-saboteur.png) |
+| Woods Tracker net in Story, C2-08 | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/1280x720/story-tracker.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/960x540/story-tracker.png) |
+| Strike Team reserving two cells in Chaos | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/1280x720/chaos-strike-incoming.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/960x540/chaos-strike-incoming.png) |
+| K9 companion, Scan and recovering orbs | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/1280x720/chaos-k9-seer.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/960x540/chaos-k9-seer.png) |
+| Saboteurist pulse and Tracking Bots | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/1280x720/chaos-saboteur.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c31-b/960x540/chaos-saboteur.png) |
 
 ## Verification and device handoff
 

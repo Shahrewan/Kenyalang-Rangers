@@ -13,7 +13,7 @@
 | Rainforest Chaos | Existing personal best, earned thresholds, trophies and draft are kept. A fresh profile stays unranked. |
 | Local save | The wallet, earned rewards, other activity history and pending attempts are preserved. The version 2 profile stores an optional Developer flag through the existing atomic save and backup. Applying the same unlock again with the same progression leaves the backup in place. |
 
-[Main Menu, 960×540 at 130%](developer-endgame/main-menu.png) · [Developer controls, 960×540 at 130%](developer-endgame/developer-settings.png)
+[Main Menu, 960×540 at 130%](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/developer-endgame/main-menu.png) · [Developer controls, 960×540 at 130%](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/developer-endgame/developer-settings.png)
 
 ## Verification
 

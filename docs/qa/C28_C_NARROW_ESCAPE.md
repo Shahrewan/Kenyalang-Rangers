@@ -20,14 +20,14 @@ Both clear routes verify the report and reload the original flags and unlocks. F
 
 ## Developer Funds
 
-In **Settings → Developer**, enter a positive whole amount and choose **Add Funds** or **Remove Funds**. The existing Campaign wallet saves the change immediately and stays within 0–9,999,999. The controls are also available from battle pause Settings. Invalid input is rejected, and adjustments use the same atomic profile write as other Campaign changes. [Developer Settings capture](c28-c/developer-settings-960x540.png)
+In **Settings → Developer**, enter a positive whole amount and choose **Add Funds** or **Remove Funds**. The existing Campaign wallet saves the change immediately and stays within 0–9,999,999. The controls are also available from battle pause Settings. Invalid input is rejected, and adjustments use the same atomic profile write as other Campaign changes. [Developer Settings capture](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-c/developer-settings-960x540.png)
 
 ## Captures and verification
 
-- [1280 × 720 mixed wave](c28-c/mixed-wave-1280x720.png)
-- [960 × 540 messenger alert](c28-c/messenger-alert-960x540.png)
-- [960 × 540 Combat Medic heal](c28-c/medic-healing-960x540.png)
-- [960 × 540 Sonic Turret construction](c28-c/turret-construction-960x540.png)
+- [1280 × 720 mixed wave](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-c/mixed-wave-1280x720.png)
+- [960 × 540 messenger alert](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-c/messenger-alert-960x540.png)
+- [960 × 540 Combat Medic heal](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-c/medic-healing-960x540.png)
+- [960 × 540 Sonic Turret construction](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c28-c/turret-construction-960x540.png)
 
 Pinned Godot `4.7.2.stable.official.ed1daf0bf` passed editor import, startup, 46 Narrow Escape checks headless and 56 checks at each native size. Both native runs saved ten actual gameplay or Settings frames. The full suite passed 2,115 checks across 31 runners, including 26 First Contact and 32 Hold the Line checks.
 

@@ -257,7 +257,7 @@ The owner approved the First Contact review batch for production redraw and spec
 
 ## D-012 W27 exact study fidelity — 2026-11-23
 
-The owner rejected the independently redrawn W27 actor artwork and directed the cutouts to replicate the studies. Preserve the approved image's visible pixels, including proportions, colors and shading, when separating parts. Hidden areas get the fill needed for articulation. E01 retains the bare-head direction from the preceding decision. [Study comparison](../production/w27/review/study_comparison.png) · [Rig verification](../production/w27/IMPORT_ACCEPTANCE.md)
+The owner rejected the independently redrawn W27 actor artwork and directed the cutouts to replicate the studies. Preserve the approved image's visible pixels, including proportions, colors and shading, when separating parts. Hidden areas get the fill needed for articulation. E01 retains the bare-head direction from the preceding decision. [Study comparison](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w27/review/study_comparison.png) · [Rig verification](../production/w27/IMPORT_ACCEPTANCE.md)
 
 ## D-012 W27 approved style and enemy palette — 2026-11-23
 
@@ -281,9 +281,9 @@ W29 used the existing C28-A look, scale, layer and registration as its productio
 
 ## D-012 W29 approved bases for standard units — 2026-11-24
 
-The owner declined E02 v0.1 and directed standard units to start from the approved art itself. Use Scout Sniper and Patrolman as the Ranger bases and Forest Trespasser as the human enemy base. Preserve their proportions, face treatment, line weight and finished texture wherever the role permits. Use small wardrobe and equipment changes for identification. Reserve major silhouette and proportion changes for bosses. E02 v0.2 uses the exact E01 head, limbs and pivots with a neckerchief and field satchel. Approval of the reuse rule is recorded here. The revised E02 artwork awaits visual review. [Revised art plan](../production/W29_PRODUCTION_ART.md#delivery-plan) · [Review sheet](../production/w29/w29-b01-review.png)
+The owner declined E02 v0.1 and directed standard units to start from the approved art itself. Use Scout Sniper and Patrolman as the Ranger bases and Forest Trespasser as the human enemy base. Preserve their proportions, face treatment, line weight and finished texture wherever the role permits. Use small wardrobe and equipment changes for identification. Reserve major silhouette and proportion changes for bosses. E02 v0.2 uses the exact E01 head, limbs and pivots with a neckerchief and field satchel. Approval of the reuse rule is recorded here. The revised E02 artwork awaits visual review. [Revised art plan](../production/W29_PRODUCTION_ART.md#delivery-plan) · [Review sheet](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w29/w29-b01-review.png)
 
-The owner accepted E02's shared proportions and requested a distinct hairstyle and outfit. E02 v0.3 retains the height, face proportions, rig pivots and sockets. Its short side-part and utility-vest outfit await visual review. [Current comparison](../production/w29/w29-b01-review.png)
+The owner accepted E02's shared proportions and requested a distinct hairstyle and outfit. E02 v0.3 retains the height, face proportions, rig pivots and sockets. Its short side-part and utility-vest outfit await visual review. [Current comparison](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w29/w29-b01-review.png)
 
 ## D-012 W29 full production direction — 2026-11-24
 

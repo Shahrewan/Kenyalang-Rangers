@@ -1,8 +1,8 @@
 # W19b · Habitat Restoration art
 
-**23 November 2026.** The kit has 12 tree sprites, a garden clearing, a reusable plot bed, a Rhinoceros Hornbill guide and visitor pose, a nest box, and two effects. The [art manifest](../../assets/source-art/restoration/manifest.json) maps each part to its source, texture, pivot and stable ID. [View the art review sheet](w19b/art_review.jpg)
+**23 November 2026.** The kit has 12 tree sprites, a garden clearing, a reusable plot bed, a Rhinoceros Hornbill guide and visitor pose, a nest box, and two effects. The [art manifest](../../assets/source-art/restoration/manifest.json) maps each part to its source, texture, pivot and stable ID. [View the art review sheet](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w19b/art_review.jpg)
 
-![Six-plot garden, all twelve tree stages, the hornbill visitor and the two effect strips](w19b/art_review.jpg)
+[Six-plot garden, all twelve tree stages, the hornbill visitor and the two effect strips](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w19b/art_review.jpg)
 
 ## Trees and field notes
 

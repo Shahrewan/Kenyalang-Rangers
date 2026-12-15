@@ -44,9 +44,9 @@ One new profile started with 10,000 Funds. It used the shipping operation planne
 | C2-09 | 138 | 0 | 100 | 25,560 | 960,000 | 2,907,932 |
 | C2-10 | 139 | 1 | 85 | 31,680 | 1,900,000 | 3,355,121 |
 
-The first clear funded Mechanical for 20,000 before C1-02. Control gates consumed 1,300,000 across Lv.2–5. The test bought a Lv.30 Post and upgraded Scout in time for C2-04, recruited all Story units and bought Firebreak Lv.20. Before the finale it brought Scout and Guard to Lv.80 and Patrolman to Lv.40. The earlier, lighter finale loadout lost to a Leader escape. The verified loadout earned an ordinary clear with one nonfatal escape and both Leader phases; the existing targeted C31-C/C32-C perfect fixtures remain separate evidence. The clear path used 10 perfect bonuses. The 6.6M and 8.45M totals above use deterministic settlement inputs to check the boundary cases. [Genuine combat ledger](evidence/c32-d/fresh-campaign.jsonl) · [Combat runner](../../tests/playtest/c32_d_fresh_campaign.gd)
+The first clear funded Mechanical for 20,000 before C1-02. Control gates consumed 1,300,000 across Lv.2–5. The test bought a Lv.30 Post and upgraded Scout in time for C2-04, recruited all Story units and bought Firebreak Lv.20. Before the finale it brought Scout and Guard to Lv.80 and Patrolman to Lv.40. The earlier, lighter finale loadout lost to a Leader escape. The verified loadout earned an ordinary clear with one nonfatal escape and both Leader phases; the existing targeted C31-C/C32-C perfect fixtures remain separate evidence. The clear path used 10 perfect bonuses. The 6.6M and 8.45M totals above use deterministic settlement inputs to check the boundary cases. [Genuine combat ledger](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-d/fresh-campaign.jsonl) · [Combat runner](../../tests/playtest/c32_d_fresh_campaign.gd)
 
-The same runner cloned the saved C2-07 progress with the ownership gap of a returning profile and completed a second genuine C2-07 fight. The saved perfect stayed earned and the replay paid 6,500 and recruited the Beacon. The Android cutover test separately produced its historical save under the actual C32-C APK. [Returning replay](evidence/c32-d/returning-firebreak.jsonl)
+The same runner cloned the saved C2-07 progress with the ownership gap of a returning profile and completed a second genuine C2-07 fight. The saved perfect stayed earned and the replay paid 6,500 and recruited the Beacon. The Android cutover test separately produced its historical save under the actual C32-C APK. [Returning replay](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-d/returning-firebreak.jsonl)
 
 ## Recurring income and owner decisions
 
@@ -65,7 +65,7 @@ The comparison save has all 12 Rangers and 13 Facilities at Lv.100. Outreach ran
 | T01, 2 + 1 E01 | 3 defeats, zero escapes, 3,521 ticks | 1,030 / 41,200 | 130 / 2,600 |
 | T01, 5 × 50 E01 | 250 defeats, zero escapes, 34,410 ticks | 3,200 / 324,000 | 3,200 / 324,000 |
 
-**Chaos recommendation for owner review.** Trial the positive-debuff credit cap at the greater of 200 or the configured enemy points. It moves the three-enemy configuration below the 1,000-point trophy threshold while preserving the measured 250-enemy score, payout and tier. The settled points and timings above used the real resolver and genuine combat. The alternate credit was calculated on the completed study run before settlement into a disposable profile. Current Outreach and Chaos formulas remain active. [Max-level receipts](evidence/c32-d/max-level-recurring.jsonl) · [Existing rules and sensitivities](../production/C32_ECONOMY_PROPOSAL.md#owner-decisions)
+**Chaos recommendation for owner review.** Trial the positive-debuff credit cap at the greater of 200 or the configured enemy points. It moves the three-enemy configuration below the 1,000-point trophy threshold while preserving the measured 250-enemy score, payout and tier. The settled points and timings above used the real resolver and genuine combat. The alternate credit was calculated on the completed study run before settlement into a disposable profile. Current Outreach and Chaos formulas remain active. [Max-level receipts](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-d/max-level-recurring.jsonl) · [Existing rules and sensitivities](../production/C32_ECONOMY_PROPOSAL.md#owner-decisions)
 
 ## 7-, 30- and 60-day simulations
 
@@ -80,7 +80,7 @@ The financial model sets Story outcomes and attempts as scenario inputs. It exer
 | HQ first | 0.97 / 6.63 / 12.47 | 1.17 / 11.54 / 21.86 | 1.09 / 10.08 / 16.91 |
 | Unit first | 0.97 / 5.16 / 8.22 | 1.17 / 10.31 / 18.50 | 1.09 / 9.55 / 15.32 |
 
-All installed schedules reach 15 modeled Story clears by Day 60. The installed Chaos-regular profile spends 24.16M and discards 2,203,252 above the cap. With both guardrails it spends 19.71M and discards zero on the same policy. The installed moderate profile spends 20.76M, compared with 16.08M under the guardrails. Coordinate any final reductions with expected challenge frequency and other income sources. The validator reconciled **1,080 daily ledgers and 54 checkpoints**. [Daily ledger](evidence/c32-d/daily.csv) · [7/30/60 checkpoints](evidence/c32-d/checkpoints.csv) · [Timed progression](evidence/c32-d/progression.jsonl) · [Chaos recipes](evidence/c32-d/chaos-cases.jsonl)
+All installed schedules reach 15 modeled Story clears by Day 60. The installed Chaos-regular profile spends 24.16M and discards 2,203,252 above the cap. With both guardrails it spends 19.71M and discards zero on the same policy. The installed moderate profile spends 20.76M, compared with 16.08M under the guardrails. Coordinate any final reductions with expected challenge frequency and other income sources. The validator reconciled **1,080 daily ledgers and 54 checkpoints**. [Daily ledger](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-d/daily.csv) · [7/30/60 checkpoints](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-d/checkpoints.csv) · [Timed progression](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-d/progression.jsonl) · [Chaos recipes](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/evidence/c32-d/chaos-cases.jsonl)
 
 ## Rendered receipts
 
@@ -88,12 +88,12 @@ First Contact uses a real combat win. The later Story screenshots use the establ
 
 | Receipt | 1280×720 at 100% | 960×540 at 130% |
 | --- | --- | --- |
-| First Contact first awards | [PNG](c32-d/1280x720-text100/c1-01-result.png) | [PNG](c32-d/960x540-text130/c1-01-result.png) |
-| Firebreak recruitment and first awards | [PNG](c32-d/1280x720-text100/c2-07-result.png) | [PNG](c32-d/960x540-text130/c2-07-result.png) |
-| Finale completion, clear and perfect awards | [PNG](c32-d/1280x720-text100/c2-10-first-receipt.png) | [PNG](c32-d/960x540-text130/c2-10-first-receipt.png) |
-| Records first correct | [PNG](c32-d/1280x720-text100/records-first-correct.png) | [PNG](c32-d/960x540-text130/records-first-correct.png) |
-| Records first perfect | [PNG](c32-d/1280x720-text100/records-result.png) | [PNG](c32-d/960x540-text130/records-result.png) |
-| Recruited Beacon Lv.20 quote | [PNG](c32-d/1280x720-text100/firebreak-upgrade.png) | [PNG](c32-d/960x540-text130/firebreak-upgrade.png) |
+| First Contact first awards | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/1280x720-text100/c1-01-result.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/960x540-text130/c1-01-result.png) |
+| Firebreak recruitment and first awards | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/1280x720-text100/c2-07-result.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/960x540-text130/c2-07-result.png) |
+| Finale completion, clear and perfect awards | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/1280x720-text100/c2-10-first-receipt.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/960x540-text130/c2-10-first-receipt.png) |
+| Records first correct | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/1280x720-text100/records-first-correct.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/960x540-text130/records-first-correct.png) |
+| Records first perfect | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/1280x720-text100/records-result.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/960x540-text130/records-result.png) |
+| Recruited Beacon Lv.20 quote | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/1280x720-text100/firebreak-upgrade.png) | [PNG](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/qa/c32-d/960x540-text130/firebreak-upgrade.png) |
 
 ## Verification and Android
 

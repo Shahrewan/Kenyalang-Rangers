@@ -219,17 +219,17 @@
 
 ## W27 First Contact cutout delivery — 2026-11-23
 
-- The owner approved the initial review and selected bare heads for the Trespasser and enemy art. Delivered original editable Patrolman and E01 masters, 32 independent alpha exports, measured pivots, grip sockets, and separate animation contracts. The original Scout rig and the four editable Logistics Post layers match the previous revision. [Cutout review sheet](w27/review/cutout_review.png)
+- The owner approved the initial review and selected bare heads for the Trespasser and enemy art. Delivered original editable Patrolman and E01 masters, 32 independent alpha exports, measured pivots, grip sockets, and separate animation contracts. The original Scout rig and the four editable Logistics Post layers match the previous revision. [Cutout review sheet](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w27/review/cutout_review.png)
 - Godot 4.7.2 loaded all 32 exports in an isolated rig probe. Sampled all 13 clips in both directions, checked 30 joined pivots and verified 916 neutral and animated samples. Live binding and the physical landscape check remain open. [Import acceptance](w27/IMPORT_ACCEPTANCE.md)
 
 ## W27 study-fidelity correction — 2026-11-23
 
-- The owner rejected the illustrated redraw. Rebuilt the 17 Patrolman and 15 E01 parts directly from the approved studies, with new art confined to hidden joints and E01's bare-hair patch. The neutral reassembly matches the normalized study targets within 2/255 per premultiplied channel. [Study comparison](w27/review/study_comparison.png)
+- The owner rejected the illustrated redraw. Rebuilt the 17 Patrolman and 15 E01 parts directly from the approved studies, with new art confined to hidden joints and E01's bare-hair patch. The neutral reassembly matches the normalized study targets within 2/255 per premultiplied channel. [Study comparison](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w27/review/study_comparison.png)
 - Godot loaded all 32 exports and verified 916 pose samples. The first-contact battle, Scout rig and Logistics Post retain their existing implementations. [Acceptance report](w27/IMPORT_ACCEPTANCE.md)
 
 ## W27 approved faction color — 2026-11-23
 
-- The owner approved the study-matched style. Forest Trespasser now has a muted rust jacket and sleeves. The full E01 alpha mask and all 15 part pivots match the approved kit. Use this treatment as a reference for future enemy accents. [Comparison](w27/review/study_comparison.png)
+- The owner approved the study-matched style. Forest Trespasser now has a muted rust jacket and sleeves. The full E01 alpha mask and all 15 part pivots match the approved kit. Use this treatment as a reference for future enemy accents. [Comparison](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/w27/review/study_comparison.png)
 - Re-exported and verified the 32 Patrolman and E01 transparent parts and sampled all 13 clips through 916 poses. The isolation probe also checked the four editable Logistics Post layers. Editor import, startup and 2,011 existing checks across 28 runners passed on C26 merge `8a28739`. Live Story bindings and physical Android review remain open. [Rig acceptance](w27/IMPORT_ACCEPTANCE.md)
 
 ## First Contact stage art — 2026-11-23
@@ -239,7 +239,7 @@
 
 ## First Contact woodland edge — 2026-11-23
 
-- The terminal sand trail now crosses the east edge into overlapping woodland. The trail runout, back trees and foreground trees have editable SVG sources and independent transparent exports. Foreground placement conceals the E01 art at the existing escape cell. [Woodland preview](first-contact-stage/woodland_exit_preview.jpg)
+- The terminal sand trail now crosses the east edge into overlapping woodland. The trail runout, back trees and foreground trees have editable SVG sources and independent transparent exports. Foreground placement conceals the E01 art at the existing escape cell. [Woodland preview](https://github.com/Shahrewan/Kenyalang-Rangers/blob/b6980b0d3cec2c4b3df5e384696cee98fb7e9087/docs/production/first-contact-stage/woodland_exit_preview.jpg)
 - The stage kit includes 56 individual atlas regions, four roster badges and four Post layers in draw order. The presentation manifest links the 19 Scout, 17 Patrolman and 15 Trespasser parts to their existing source manifests. [Integration handoff](FIRST_CONTACT_STAGE_ART.md#woodland-edge-and-separate-exports)
 - Godot 4.7.2 loaded 76 registered stage textures. The regression suite passed 2,011 checks and the W27 rig probe passed 916 pose samples. Foreground occlusion was checked at 80 and 60 units per cell. [Verification](FIRST_CONTACT_STAGE_ART.md#verification-and-simulation-handoff)
 
@@ -399,3 +399,9 @@
 
 - Updated Ranger and Facility Resources, battle simulation, deployment UI, tutorial copy and the affected combat fixtures. The roster reference contains the current base and max-level values. [Roster reference](../reference/ROSTER_ABILITIES.md) · [Balance decisions](../canon/DECISION_LOG.md#combat-balance--2026-12-10)
 - A fresh headless Campaign cleared all 15 operations using legal deployments and earned purchases. C1-05 completed without escapes, C2-09 cleared all 138 enemies, and the returning C2-07 replay restored Firebreak ownership and awarded 6,500 Funds. Physical Android checks are pending.
+
+## Repository cleanup · 2026-12-15
+
+- Removed 265 QA captures, 37 art previews, 52 raw simulation outputs, eight duplicate upload images and obsolete folder markers. [The previous tree](https://github.com/Shahrewan/Kenyalang-Rangers/tree/b6980b0d3cec2c4b3df5e384696cee98fb7e9087) retains these files. Keep new captures under `build/qa/`. Campaign JSON in `docs/production/w13/` ships with the game.
+- Godot 4.7.2 passed clean import, startup and all 6,162 checks in `python3 tools/run_regression.py`. The Android Debug packs exported with `--export-pack` retained all 2,074 paths. The suite checkout differed only in generated scene node IDs. A separate export also generated an audio bus UID cache entry. Host pack checks passed for Campaign, audio and save continuity from the previous pack. No APK or handset test was run.
+- One extra editor import crashed during font import. Two subsequent clean imports succeeded, including a retry with the same editor settings. The historical W21 validator passed in its original checkout at `07205a7`.
